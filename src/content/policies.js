@@ -19,7 +19,7 @@ export const privacy = [
       "Kya process hota hai",
     ],
     [
-      "When you calculate, the values you enter, including optional tax assumptions, are sent to SellBuyIt’s same-origin API hosted on Vercel. No account, PAN, bank details, broker login or OTP is required. Do not enter personal identifiers.",
+      "When you calculate, the values you enter, including optional tax assumptions, are sent to TradePhal’s same-origin API hosted on Vercel. No account, PAN, bank details, broker login or OTP is required. Do not enter personal identifiers.",
       "गणना करने पर आपकी भरी जानकारी, वैकल्पिक टैक्स अनुमान सहित, Vercel पर होस्ट किए उसी साइट के API को भेजी जाती है। खाते, PAN, बैंक विवरण, ब्रोकर लॉगिन या OTP की जरूरत नहीं। निजी पहचान की जानकारी न भरें।",
       "Calculate karne par entered values, optional tax assumptions samet, Vercel-hosted same-origin API ko jaati hain. Account, PAN, bank details, broker login ya OTP required nahi. Personal identifiers mat enter karein.",
     ],

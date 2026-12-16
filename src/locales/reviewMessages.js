@@ -181,10 +181,10 @@ export const reviewMessages = {
     "कैलेंडर रिमाइंडर जोड़ें",
     "Calendar reminder add karein",
   ],
-  "Choose your own review date. The calendar file contains only a generic event title and date. No alerts are sent by SellBuyIt; your calendar controls notifications.":
+  "Choose your own review date. The calendar file contains only a generic event title and date. No alerts are sent by TradePhal; your calendar controls notifications.":
     [
-      "अपनी समीक्षा तारीख चुनें। कैलेंडर फ़ाइल में सिर्फ सामान्य शीर्षक और तारीख है। SellBuyIt अलर्ट नहीं भेजता; सूचनाएँ आपका कैलेंडर नियंत्रित करता है।",
-      "Apni review date choose karein. Calendar file mein sirf generic title aur date hain. SellBuyIt alerts nahi bhejta; notifications calendar control karta hai.",
+      "अपनी समीक्षा तारीख चुनें। कैलेंडर फ़ाइल में सिर्फ सामान्य शीर्षक और तारीख है। TradePhal अलर्ट नहीं भेजता; सूचनाएँ आपका कैलेंडर नियंत्रित करता है।",
+      "Apni review date choose karein. Calendar file mein sirf generic title aur date hain. TradePhal alerts nahi bhejta; notifications calendar control karta hai.",
     ],
   "Estimated long-term eligibility dates for entered remaining lots:": [
     "बचे हुए शेयर लॉट की अनुमानित लॉन्ग-टर्म पात्रता तारीखें:",

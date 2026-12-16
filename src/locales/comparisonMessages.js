@@ -145,9 +145,9 @@ export const comparisonMessages = {
     "इस बिक्री से पहले सालाना कर योग्य आय (वैकल्पिक)",
     "Sale se pehle annual taxable income (optional)",
   ],
-  "Compare brokers and exchanges | SellBuyIt": [
-    "ब्रोकर और एक्सचेंज की तुलना | SellBuyIt",
-    "Broker aur exchange comparison | SellBuyIt",
+  "Compare brokers and exchanges | TradePhal": [
+    "ब्रोकर और एक्सचेंज की तुलना | TradePhal",
+    "Broker aur exchange comparison | TradePhal",
   ],
   "Compare estimated Indian equity delivery trade costs and published broker tariffs.":
     [

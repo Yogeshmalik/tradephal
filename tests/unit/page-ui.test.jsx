@@ -12,7 +12,7 @@ describe("page loading and navigation recovery", () => {
   it("exposes an accessible loading status and the existing brand mark", () => {
     const { container } = render(<PageLoader />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading page");
-    expect(container.querySelector("img")).toHaveAttribute("src", "/sellbuyit-mark.svg");
+    expect(container.querySelector("img")).toHaveAttribute("src", "/tradephal-mark.svg");
     expect(container.querySelector("img")).toHaveAttribute("alt", "");
   });
   it("offers links to all three calculators on the not-found page", () => {

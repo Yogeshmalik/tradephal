@@ -6,14 +6,14 @@ export default function PageLoader() {
     <main className="page-loading" aria-label={t("Loading page")}>
       <div className="page-loader" role="status">
         <img
-          src="/sellbuyit-mark.svg"
+          src="/tradephal-mark.svg"
           alt=""
           width="56"
           height="56"
           className="page-loader__mark"
         />
         <span className="page-loader__name" aria-hidden="true">
-          Sell<span>Buy</span>It
+          Trade<span>Phal</span>
         </span>
         <span className="page-loader__track" aria-hidden="true" />
         <span className="page-loader__message">{t("Loading page…")}</span>

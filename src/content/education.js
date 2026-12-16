@@ -584,14 +584,14 @@ export const faqs = [
   {
     "id": "advice",
     "q": [
-      "Is SellBuyIt a SEBI-approved advisory service?",
-      "क्या SellBuyIt सेबी से अनुमोदित सलाह सेवा है?",
-      "Kya SellBuyIt SEBI-approved advisory service hai?"
+      "Is TradePhal a SEBI-approved advisory service?",
+      "क्या TradePhal सेबी से अनुमोदित सलाह सेवा है?",
+      "Kya TradePhal SEBI-approved advisory service hai?"
     ],
     "a": [
-      "No SEBI approval is claimed. SellBuyIt estimates costs and taxes; it does not place orders, predict prices, advise on securities or certify tax. Check important figures and seek qualified advice when needed.",
-      "SEBI अनुमोदन का दावा नहीं है। SellBuyIt खर्च और टैक्स का अनुमान देता है; ऑर्डर, भाव की भविष्यवाणी, शेयर सलाह या टैक्स प्रमाणन नहीं करता। ज़रूरी रकम जाँचें और जरूरत पर योग्य सलाह लें।",
-      "SEBI approval ka claim nahi hai. SellBuyIt costs aur tax estimate karta hai; orders, price prediction, stock advice ya tax certification nahi. Important figures verify karein aur zaroorat par qualified advice lein."
+      "No SEBI approval is claimed. TradePhal estimates costs and taxes; it does not place orders, predict prices, advise on securities or certify tax. Check important figures and seek qualified advice when needed.",
+      "SEBI अनुमोदन का दावा नहीं है। TradePhal खर्च और टैक्स का अनुमान देता है; ऑर्डर, भाव की भविष्यवाणी, शेयर सलाह या टैक्स प्रमाणन नहीं करता। ज़रूरी रकम जाँचें और जरूरत पर योग्य सलाह लें।",
+      "SEBI approval ka claim nahi hai. TradePhal costs aur tax estimate karta hai; orders, price prediction, stock advice ya tax certification nahi. Important figures verify karein aur zaroorat par qualified advice lein."
     ],
     "source": "terms"
   }

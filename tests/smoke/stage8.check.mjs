@@ -85,6 +85,8 @@ test("Stage 8 metadata shells cover every known route and keep asset references 
       );
       assert.ok(file.includes(`href="${origin + page.path}"`));
       assert.ok(file.includes('src="/src/main.jsx"'));
+      assert.match(file, /<h1>[^<]+<\/h1>/);
+      assert.match(file, /href="\/brand"/);
       assert.deepEqual(
         config.rewrites.find((r) => r.source === path),
         { source: path, destination: `/seo-pages/${path.slice(1)}.html` },
@@ -93,7 +95,8 @@ test("Stage 8 metadata shells cover every known route and keep asset references 
     assert.ok(
       renderMetadata(html, pages["/sources"]).includes("Sources &amp; Rules"),
     );
-    assert.equal(await readFile(join(dir, "index.html"), "utf8"), html);
+    assert.match(await readFile(join(dir, "index.html"), "utf8"), /Indian stock profit and loss calculator/);
+    assert.match(await readFile(join(dir, "404.html"), "utf8"), /noindex, follow/);
     const fallback = new RegExp(`^${config.rewrites.at(-1).source}$`);
     for (const path of [
       "/api/health",

@@ -5,7 +5,10 @@ import Brand from "./components/Brand.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import PageMetadata from "./components/PageMetadata.jsx";
 import PageLoader from "./components/PageLoader.jsx";
+import RouteOverview from "./components/RouteOverview.jsx";
 import InstallApp from "./components/InstallApp.jsx";
+
+const BrandPage = lazy(() => import("./pages/BrandPage.jsx"));
 
 const PlanningPage = lazy(() => import("./pages/PlanningPage.jsx"));
 
@@ -156,10 +159,12 @@ function App() {
             path="/terms"
             element={<EducationPage key="terms" kind="terms" />}
           />
+          <Route path="/brand" element={<BrandPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
 
+      <RouteOverview />
       <footer className="site-footer" id="about">
         <div className="site-footer__inner">
           {/* Top Row: Brand & Developer Credit */}
@@ -191,6 +196,7 @@ function App() {
             <Link to="/sources">{t("Sources & Rules")}</Link>
             <Link to="/privacy">{t("Privacy")}</Link>
             <Link to="/terms">{t("Terms")}</Link>
+            <Link to="/brand">Brand</Link>
           </nav>
 
           <InstallApp />
@@ -203,7 +209,7 @@ function App() {
               )}
             </p>
             <p className="site-footer__copyright">
-              © {new Date().getFullYear()} SellBuyIt
+              © {new Date().getFullYear()} TradePhal
             </p>
           </div>
         </div>

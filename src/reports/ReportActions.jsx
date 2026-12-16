@@ -10,14 +10,17 @@ import {
 } from "./reportModel.js";
 import { downloadFile, makeCard } from "./browserFiles.js";
 import "../styles/reports.css";
+import { origin } from "../content/pageMetadata.js";
 
 function PrintSheet({ report, t }) {
   return (
     <article className="sbi-report-sheet" lang={document.documentElement.lang}>
       <header>
-        <strong className="report-brand">
-          Sell<span>Buy</span>It
-        </strong>
+        <div className="report-brand">
+          <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path fill="#0B6B4F" d="M8 59V36C8 22 18 15 32 15c8 0 14 3 24-1v19c0 16-10 24-25 24-9 0-16 0-23 2Z"/><path fill="#16A34A" d="M35 12C25 12 21 7 21 1c8 0 14 4 14 11Zm2 0C37 5 43 1 53 1c-1 7-7 11-16 11Z"/><g fill="#D1F5E0"><path d="M20 35h5v14h-5zM21.5 31h2v7h-2zM29 29h5v13h-5zM30.5 25h2v7h-2z"/><path fill="#EF4444" d="M38 23h5v12h-5zM39.5 19h2v7h-2z"/></g><path d="M13 53 26 43l9 3 15-19m-9 2 9-2v9" fill="none" stroke="white" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <strong>Trade<span>Phal</span></strong>
+        </div>
+        <p className="report-brand-tagline">{t("Know the outcome before you trade.")}</p>
         <p>{t("Independent financial estimate")}</p>
         <h1>{report.title}</h1>
         <p>
@@ -84,7 +87,7 @@ function PrintSheet({ report, t }) {
           </table>
         </section>
       ))}
-      <footer>SellBuyIt · sellbuyit.vercel.app · {report.time.label}</footer>
+      <footer>TradePhal · {origin.replace(/^https:\/\//, "")} · {report.time.label}</footer>
     </article>
   );
 }

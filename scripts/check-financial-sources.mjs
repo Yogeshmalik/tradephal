@@ -55,7 +55,7 @@ if (args.includes("--links")) {
             method: "GET",
             signal: AbortSignal.timeout(10000),
             redirect: "follow",
-            headers: { "User-Agent": "SellBuyIt-source-review/1.0" },
+            headers: { "User-Agent": "TradePhal-source-review/1.0" },
           });
           await response.body?.cancel();
           console.log(

@@ -42,6 +42,9 @@ describe("Stage 6 report controls", () => {
       const sheet = document.body.querySelector(".sbi-report-sheet");
       expect(sheet).toHaveTextContent("₹1000.01");
       expect(sheet).toHaveTextContent("test-v1");
+      expect(sheet).toHaveTextContent("TradePhal");
+      expect(sheet.querySelector(".report-brand svg")).toBeInTheDocument();
+      expect(document.title).toMatch(/^TradePhal-/);
       expect(document.body).toHaveClass("sbi-printing");
     });
     show();

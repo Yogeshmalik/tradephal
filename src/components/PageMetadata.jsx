@@ -19,14 +19,14 @@ export default function PageMetadata() {
     const title =
       translate(
         language,
-        (page?.title ?? "Page not found | SellBuyIt").replace(
-          " | SellBuyIt",
+        (page?.title ?? "Page not found | TradePhal").replace(
+          " | TradePhal",
           "",
         ),
-      ) + " | SellBuyIt";
+      ) + " | TradePhal";
     const description = translate(
       language,
-      page?.description ?? "Find the right SellBuyIt calculator.",
+      page?.description ?? "Find the right TradePhal calculator.",
     );
     document.title = title;
     setMeta("name", "description", description);

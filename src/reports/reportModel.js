@@ -50,7 +50,7 @@ export function reportFilename(kind, time, extension) {
     !["pdf", "csv", "png", "json"].includes(extension)
   )
     throw new Error("Unsupported report format.");
-  return `SellBuyIt-${reportNames[kind][1]}-${time.stamp}.${extension}`;
+  return `TradePhal-${reportNames[kind][1]}-${time.stamp}.${extension}`;
 }
 const labels = {
   transaction: "Trade details",
@@ -555,7 +555,7 @@ export function csvCell(value) {
 }
 export function reportCsv(report) {
   const rows = [
-    ["SellBuyIt", report.title],
+    ["TradePhal", report.title],
     ["Generated", report.time.label],
     ["Report format", report.version],
     ...report.notices.map((n) => ["Notice", n]),

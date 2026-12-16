@@ -1,26 +1,26 @@
 import { useLanguage } from "../locales/Language.jsx";
 import { Link } from "react-router-dom";
 
-/** Shared SellBuyIt wordmark for the responsive header and footer. */
+/** Shared TradePhal wordmark for the responsive header and footer. */
 export default function Brand({ location = "header", onClick }) {
   const { t } = useLanguage();
   const isFooter = location === "footer";
 
   return (
     <Link
-      to="/calculator"
+      to="/"
       onClick={onClick}
       className={`brand brand--${location}`}
-      aria-label={t("SellBuyIt home")}
+      aria-label={t("TradePhal home")}
     >
-      <img className="brand__mark" src="/sellbuyit-mark.svg" alt="" />
+      <img className="brand__mark" src="/tradephal-mark.svg" alt="" />
       <span className="brand__copy">
         <span className="brand__name">
-          Sell<span>Buy</span>It
+          Trade<span>Phal</span>
         </span>
         {isFooter && (
           <span className="brand__tagline">
-            {t("Trade smarter. Calculate clearer.")}
+            {t("Know the outcome before you trade.")}
           </span>
         )}
       </span>

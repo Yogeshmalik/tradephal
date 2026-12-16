@@ -33,13 +33,10 @@ export async function makeCard({ title, metrics, time, t }) {
   c.fillRect(40, 40, 920, canvas.height - 80);
   c.font = "bold 65px system-ui, sans-serif";
   c.fillStyle = "#f5f8fa";
-  c.fillText("Sell", 80, 145);
-  const w = c.measureText("Sell").width;
+  c.fillText("Trade", 80, 145);
+  const w = c.measureText("Trade").width;
   c.fillStyle = "#13d18a";
-  c.fillText("Buy", 80 + w, 145);
-  const w2 = c.measureText("Buy").width;
-  c.fillStyle = "#f5f8fa";
-  c.fillText("It", 80 + w + w2, 145);
+  c.fillText("Phal", 80 + w, 145);
   c.font = "bold 43px system-ui, sans-serif";
   let y = wrapped(c, title, 80, 240, 840, 55, 3) + 22;
   for (const [label, value] of metrics) {

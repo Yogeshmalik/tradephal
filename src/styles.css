@@ -1,4 +1,4 @@
-/* SellBuyIt stylesheet entry point.
+/* TradePhal stylesheet entry point.
    Keep this import order to preserve the existing CSS cascade. */
 @import "./styles/calculator-layout.css";
 @import "./styles/branding.css";
@@ -10,3 +10,9 @@
 @import "./styles/calculator-experience.css";
 
 @import "./styles/reliability.css";
+
+/* Shared, visible page summaries also rendered in static HTML. */
+.route-overview { width: min(100% - 32px, 1050px); margin: 24px auto; padding: 16px; border-top: 1px solid #344250; color: #bdcbd4; line-height: 1.65; }
+.route-overview h2 { color: #f3f7f9; font-size: 1.15rem; }
+.route-overview a { color: #8ce6c1; text-underline-offset: 3px; }
+.route-overview nav { display: flex; flex-wrap: wrap; gap: 8px; }

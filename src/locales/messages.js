@@ -21,6 +21,8 @@ export const messages = {
   "Stock Sale": ["शेयर बिक्री", "Stock Sale"],
   "Target Profit": ["लक्ष्य मुनाफ़ा", "Target Profit"],
   "Maximum Buy": ["अधिकतम खरीद भाव", "Maximum Buy"],
+  "Brand Assets & Guidelines": ["ब्रांड संसाधन और दिशानिर्देश", "Brand assets aur guidelines"],
+  "Download official TradePhal logos, app icons, brand colours, typography guidelines and the complete media kit.": ["TradePhal के आधिकारिक लोगो, ऐप आइकन, ब्रांड रंग, फ़ॉन्ट दिशानिर्देश और मीडिया किट डाउनलोड करें।", "TradePhal ke official logos, app icons, brand colours, typography guidelines aur media kit download karein."],
   About: ["जानकारी", "Jaankari"],
   "Main navigation": ["मुख्य नेविगेशन", "Main menu"],
   "Close navigation menu": ["मेनू बंद करें", "Menu band karein"],
@@ -30,7 +32,7 @@ export const messages = {
     "निर्माता Yogesh SM का Instagram (नया टैब)",
     "Yogesh SM ka Instagram (new tab)",
   ],
-  "SellBuyIt home": ["SellBuyIt मुख्य पेज", "SellBuyIt home"],
+  "TradePhal home": ["TradePhal मुख्य पेज", "TradePhal home"],
   Broker: ["ब्रोकर", "Broker"],
   Exchange: ["एक्सचेंज", "Exchange"],
   "BSE fee category": ["BSE शुल्क श्रेणी", "BSE fee category"],
@@ -276,10 +278,10 @@ export const messages = {
     "इस डिवाइस पर स्टोरेज उपलब्ध नहीं है। गणना फिर भी कर सकते हैं।",
     "Storage available nahi hai. Calculation kar sakte hain.",
   ],
-  "Could not clear saved inputs. Clear SellBuyIt's site data in your browser.":
+  "Could not clear saved inputs. Clear TradePhal's site data in your browser.":
     [
-      "सहेजी जानकारी मिट नहीं सकी। ब्राउज़र में SellBuyIt का साइट डेटा मिटाएँ।",
-      "Saved inputs delete nahi hue. Browser mein SellBuyIt site data clear karein.",
+      "सहेजी जानकारी मिट नहीं सकी। ब्राउज़र में TradePhal का साइट डेटा मिटाएँ।",
+      "Saved inputs delete nahi hue. Browser mein TradePhal site data clear karein.",
     ],
   "INDIAN EQUITY - DELIVERY": [
     "भारतीय शेयर - डिलीवरी",
@@ -581,14 +583,14 @@ export const messages = {
     "Maximum Buy Price Calculator",
   ],
   "Page not found": ["पेज नहीं मिला", "Page nahi mila"],
-  "Find the right SellBuyIt calculator.": [
-    "सही SellBuyIt कैलकुलेटर चुनें।",
-    "Sahi SellBuyIt calculator chunien.",
+  "Find the right TradePhal calculator.": [
+    "सही TradePhal कैलकुलेटर चुनें।",
+    "Sahi TradePhal calculator chunien.",
   ],
-  "Estimate Indian stock sale charges, taxes and the amount you keep after selling.":
+  "Estimate stock profit or loss, brokerage, STT, capital gains tax and break-even prices for Indian equity delivery trades.":
     [
-      "भारतीय शेयर बिक्री के शुल्क, कर और बची रकम का अनुमान।",
-      "Indian stock sale ke charges, tax aur bachi amount ka estimate.",
+      "भारतीय डिलीवरी शेयर ट्रेड में लाभ या हानि, ब्रोकरेज, एसटीटी, पूंजीगत लाभ कर और ब्रेक-ईवन भाव का अनुमान।",
+      "Indian equity delivery trades ke profit ya loss, brokerage, STT, capital gains tax aur break-even price ka estimate.",
     ],
   "Find the selling price needed to reach your desired net profit after estimated Indian equity trading charges and tax.":
     [

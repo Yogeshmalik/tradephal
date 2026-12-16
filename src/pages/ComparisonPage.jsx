@@ -264,7 +264,7 @@ export default function ComparisonPage() {
   return (
     <main className="comparison-page">
       <div className="page-title">
-        <p>SELLBUYIT</p>
+        <p>TRADEPHAL</p>
         <h1>{t("Compare brokers and exchanges")}</h1>
         <p>
           {t(

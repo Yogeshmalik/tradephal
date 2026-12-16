@@ -11,7 +11,7 @@ export default class AppErrorBoundary extends Component {
   componentDidCatch(error) {
     // Keep diagnostics local; never send calculator entries to a logging service.
     globalThis.console.error(
-      "SellBuyIt could not render:",
+      "TradePhal could not render:",
       error?.name || "Error",
     );
   }
@@ -28,7 +28,7 @@ function Recovery() {
     <main className="app-recovery">
       <section className="panel" aria-labelledby="app-recovery-title">
         <header className="page-title">
-          <p>SELLBUYIT</p>
+          <p>TRADEPHAL</p>
           <h1 id="app-recovery-title">{t("Something went wrong.")}</h1>
           <p>{t("Reload the page to get back to your calculation.")}</p>
         </header>

@@ -157,17 +157,17 @@ test("friendly errors and field messages preserve user-facing information", () =
 test("SPA rewrite supports direct calculator routes without swallowing APIs or assets", () => {
   const config = JSON.parse(read("vercel.json"));
   const rule = config.rewrites.find(
-    (entry) => entry.destination === "/index.html",
+    (entry) => entry.destination === "/404.html",
   );
   const regex = new RegExp(`^${rule.source}$`);
   for (const path of [
-    "/",
     "/calculator",
     "/target-profit",
     "/maximum-buy-price",
     "/missing",
   ])
     assert.ok(regex.test(path), path);
+  assert.equal(regex.test("/"), false, "Home must use index.html, not 404.html");
   for (const path of [
     "/api",
     "/api/health",
@@ -195,7 +195,7 @@ test("startup and lazy page loading share branded accessible markup", () => {
   const loader = read("src/components/PageLoader.jsx");
   for (const source of [html, loader]) {
     assert.match(source, /role="status"/);
-    assert.match(source, /sellbuyit-mark\.svg/);
+    assert.match(source, /tradephal-mark\.svg/);
     assert.match(source, /page-loader__track/);
   }
   assert.match(read("src/App.jsx"), /fallback=\{<PageLoader\s*\/>\}/);
@@ -342,7 +342,7 @@ test("Stage 3 education routes are linked, indexed and supported by SPA routing"
     metadata = read("src/content/pageMetadata.js"),
     sitemap = read("public/sitemap.xml");
   const rewrite = JSON.parse(read("vercel.json")).rewrites.find(
-    (rule) => rule.destination === "/index.html",
+    (rule) => rule.destination === "/404.html",
   );
   const pattern = new RegExp(`^${rewrite.source}$`);
   for (const path of [
@@ -434,7 +434,7 @@ test("Stage 4 route and endpoint are included without changing SPA rewrites", ()
   assert.match(read("src/content/pageMetadata.js"), /"\/compare"/);
   assert.match(read("public/sitemap.xml"), /sellbuyit\.vercel\.app\/compare/);
   const rewrite = JSON.parse(read("vercel.json")).rewrites.find(
-    (r) => r.destination === "/index.html",
+    (r) => r.destination === "/404.html",
   );
   const re = new RegExp(`^${rewrite.source}$`);
   assert.ok(re.test("/compare"));
@@ -499,7 +499,7 @@ test("Stage 5 routes, shared endpoint and private input safeguards", () => {
     meta = read("src/content/pageMetadata.js"),
     sitemap = read("public/sitemap.xml");
   const rewrite = JSON.parse(read("vercel.json")).rewrites.find(
-    (r) => r.destination === "/index.html",
+    (r) => r.destination === "/404.html",
   );
   const re = new RegExp(`^${rewrite.source}$`);
   for (const path of ["/trade-planning", "/sell-or-wait"]) {
@@ -585,7 +585,7 @@ test("Stage 6 report preserves server amounts, line-item sources, dates and sepa
   assert.equal(reportTime(time).stamp, "2026-11-27_01-30-00-IST");
   assert.equal(
     reportFilename("sale", r.time, "pdf"),
-    "SellBuyIt-Stock-Sale-2026-11-27_01-30-00-IST.pdf",
+    "TradePhal-Stock-Sale-2026-11-27_01-30-00-IST.pdf",
   );
   for (const value of [
     "₹1570.07",
@@ -820,7 +820,7 @@ test("Stage 7: calendar validates real dates and creates generic all-day events"
   );
   assert.match(ics, /DTSTART;VALUE=DATE:20280229\r\n/);
   assert.match(ics, /DTSTAMP:20261127T000000Z/);
-  assert.match(ics, /SUMMARY:SellBuyIt - Review trade/);
+  assert.match(ics, /SUMMARY:TradePhal - Review trade/);
   assert.doesNotMatch(ics, /VALARM|₹|PAN/);
   assert.throws(() => calendarEvent("2026-11-27", "Injected\r\nSUMMARY:bad"));
   assert.ok(ics.split("\r\n").every((line) => line.length <= 75));

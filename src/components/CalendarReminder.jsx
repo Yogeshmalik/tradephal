@@ -21,7 +21,7 @@ export default function CalendarReminder({ eligibilityDates = [] }) {
         new globalThis.Blob([calendarEvent(date, type)], {
           type: "text/calendar;charset=utf-8",
         }),
-        `SellBuyIt-Reminder-${date}.ics`,
+        `TradePhal-Reminder-${date}.ics`,
       );
       setStatus(
         "Calendar file created. Open it in your calendar and choose whether to save it.",
@@ -37,7 +37,7 @@ export default function CalendarReminder({ eligibilityDates = [] }) {
       <summary>{t("Add a calendar reminder")}</summary>
       <p>
         {t(
-          "Choose your own review date. The calendar file contains only a generic event title and date. No alerts are sent by SellBuyIt; your calendar controls notifications.",
+          "Choose your own review date. The calendar file contains only a generic event title and date. No alerts are sent by TradePhal; your calendar controls notifications.",
         )}
       </p>
       {dates.length > 0 && (

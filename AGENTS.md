@@ -1,10 +1,10 @@
-# AGENTS.md - SellBuyIt
+# AGENTS.md - TradePhal
 
 Repository instructions for AI coding agents, automated reviewers and human contributors.
 
 ## 1. Read first - mission and non-negotiable rules
 
-SellBuyIt (https://sellbuyit.vercel.app/) is a fast, accessible, mobile-first financial calculator for Indian listed-equity delivery trades. It helps retail investors understand trading charges, estimated taxes, net profit/loss, break-even prices, target selling prices and maximum buying prices. It is a decision-support tool, not a trading platform or an investment recommendation service.
+TradePhal (https://sellbuyit.vercel.app/) is a fast, accessible, mobile-first financial calculator for Indian listed-equity delivery trades. It helps retail investors understand trading charges, estimated taxes, net profit/loss, break-even prices, target selling prices and maximum buying prices. It is a decision-support tool, not a trading platform or an investment recommendation service.
 
 Priorities, in order: **financial correctness → security and privacy → reliability → accessibility and cross-browser compatibility → performance → maintainability → visual polish**.
 
@@ -66,7 +66,7 @@ Supported scope: resident individual, Indian listed-equity delivery (CNC), NSE/B
 
 ## 4. Frontend and user experience
 
-- Keep the existing dark SellBuyIt design, brand/logo/favicon, typography, spacing, color language, navigation and footer credit. Do not redesign working screens without an explicit request. Preserve all three calculators and their distinctions.
+- Keep the existing dark app design, TradePhal brand/logo/favicon, typography, spacing, color language, navigation and footer credit. Do not redesign working screens without an explicit request. Preserve all three calculators and their distinctions.
 - Use small focused components and existing shared helpers. Keep financial logic out of JSX. Preserve route-level lazy loading and meaningful loading, empty, success and error states; avoid premature abstraction or giant components.
 - Keep the app easy for ordinary investors, not just finance or technology experts. Labels, hints, errors, tooltips and guides should explain what to enter, why it matters, and what to do next. Preserve input values when a request fails.
 - `TradeReview.jsx` ("Explain my result") must use the actual result, not invented calculations or generic jargon. Walk through the story: what the shares cost → what selling brings in → apparent profit/loss → trading fees → estimated tax → what remains → what that means for the user. Explain target and break-even outcomes in plain language where relevant. Use conditional wording for hypothetical trades, meaningful rupee values, and clear distinctions between loss, profit and zero. If information is missing, do not invent it. Keep the insight deterministic, instant and free of external AI calls by default.
@@ -101,7 +101,7 @@ Keep `src/styles.css` as the CSS entry point and retain deliberate import order.
 - Keep SPA rewrites from swallowing `/api`, generated `/assets`, public icons, manifest, sitemap, robots or other real static resources. Confirm static assets return their correct content types, not `index.html`. Unrecognized API routes must return JSON errors rather than HTML. Test the actual Vercel configuration and deployed preview, not just a JavaScript regex approximation.
 - A client-rendered 404 may have HTTP 200 under SPA rewrites. Do not claim a true HTTP 404 unless verified. Keep `noindex` handling for unknown pages and recovery states as appropriate.
 - Keep `vercel.json` minimal and valid; `$schema` is optional editor metadata and is intentionally omitted. Do not add configuration, change regions, build commands, plan-dependent features or hosting settings without a concrete benefit and compatibility check.
-- Keep route metadata, canonical URLs, sitemap, robots, manifest shortcuts, branding and navigation synchronized when routes change. The production origin is `https://sellbuyit.vercel.app/` unless explicitly changed. Avoid duplicate canonical entries for `/` and `/calculator` and avoid indexing error pages. Client-side metadata does not guarantee crawler indexing or route-specific social previews; static metadata remains useful.
+- Keep route metadata, canonical URLs, sitemap, robots, manifest shortcuts, branding and navigation synchronized when routes change. The production origin is `https://sellbuyit.vercel.app/` unless explicitly changed. Keep the legacy local-storage keys to preserve saved inputs and language preferences. Avoid duplicate canonical entries for `/` and `/calculator` and avoid indexing error pages. Client-side metadata does not guarantee crawler indexing or route-specific social previews; static metadata remains useful.
 - Keep the web app manifest and existing app icons working. Installation/Add to Home Screen availability varies by browser and OS. Preserve normal browser access for users who cannot install it. Calculations require a live backend; clearly communicate that limitation.
 - Do not add offline service-worker caching of HTML, calculation responses or financial rules by default. Do not promise offline calculations, automatic installation or app-store availability. If offline support is later authorized, design and test versioning, invalidation, update recovery and data privacy first.
 

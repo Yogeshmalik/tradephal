@@ -18,13 +18,13 @@ export const educationMessages = {
     "आधिकारिक स्रोत, निर्धारित नियम तारीखें और गणना की सीमाएँ।",
     "Official references, configured rule dates aur calculation limits.",
   ],
-  "How SellBuyIt processes calculation inputs and local preferences.": [
-    "SellBuyIt गणना की जानकारी और स्थानीय पसंद कैसे इस्तेमाल करता है।",
-    "SellBuyIt calculation inputs aur local preferences kaise process karta hai.",
+  "How TradePhal processes calculation inputs and local preferences.": [
+    "TradePhal गणना की जानकारी और स्थानीय पसंद कैसे इस्तेमाल करता है।",
+    "TradePhal calculation inputs aur local preferences kaise process karta hai.",
   ],
-  "Scope, limitations and terms for using SellBuyIt.": [
-    "SellBuyIt के उपयोग का दायरा, सीमाएँ और शर्तें।",
-    "SellBuyIt use ka scope, limits aur terms.",
+  "Scope, limitations and terms for using TradePhal.": [
+    "TradePhal के उपयोग का दायरा, सीमाएँ और शर्तें।",
+    "TradePhal use ka scope, limits aur terms.",
   ],
   "Start here": ["यहाँ से शुरू करें", "Yahan se start karein"],
   "Pick the calculator that answers your question.": [

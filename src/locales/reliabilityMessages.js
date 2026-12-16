@@ -1,9 +1,9 @@
 export const reliabilityMessages = {
-  "Install SellBuyIt": ["SellBuyIt इंस्टॉल करें", "SellBuyIt install karein"],
-  "Keep SellBuyIt on your home screen or in your app list, where supported. Internet is still required for calculations.":
+  "Install TradePhal": ["TradePhal इंस्टॉल करें", "TradePhal install karein"],
+  "Keep TradePhal on your home screen or in your app list, where supported. Internet is still required for calculations.":
     [
-      "जहाँ सुविधा उपलब्ध हो, SellBuyIt को होम स्क्रीन या ऐप सूची में रखें। गणना के लिए इंटरनेट ज़रूरी है।",
-      "Jahan support ho, SellBuyIt ko home screen ya app list mein rakhein. Calculation ke liye internet chahiye.",
+      "जहाँ सुविधा उपलब्ध हो, TradePhal को होम स्क्रीन या ऐप सूची में रखें। गणना के लिए इंटरनेट ज़रूरी है।",
+      "Jahan support ho, TradePhal ko home screen ya app list mein rakhein. Calculation ke liye internet chahiye.",
     ],
   "Install using browser": [
     "ब्राउज़र से इंस्टॉल करें",

@@ -27,8 +27,8 @@ const descriptions = {
   faq: "Answers about equity delivery, charges, tax, FIFO and settlement.",
   sources:
     "Official references, configured rule dates and calculation limitations.",
-  privacy: "How SellBuyIt processes calculation inputs and local preferences.",
-  terms: "Scope, limitations and terms for using SellBuyIt.",
+  privacy: "How TradePhal processes calculation inputs and local preferences.",
+  terms: "Scope, limitations and terms for using TradePhal.",
 };
 function SourceLink({ id }) {
   const { t } = useLanguage();

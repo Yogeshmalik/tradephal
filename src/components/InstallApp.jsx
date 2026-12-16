@@ -52,7 +52,7 @@ export default function InstallApp() {
   }
   return (
     <details className="install-app stage8-panel">
-      <summary>{t("Install SellBuyIt")}</summary>
+      <summary>{t("Install TradePhal")}</summary>
       {installed ? (
         <p>
           {t(
@@ -63,7 +63,7 @@ export default function InstallApp() {
         <>
           <p>
             {t(
-              "Keep SellBuyIt on your home screen or in your app list, where supported. Internet is still required for calculations.",
+              "Keep TradePhal on your home screen or in your app list, where supported. Internet is still required for calculations.",
             )}
           </p>
           {prompt && (

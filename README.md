@@ -1,11 +1,11 @@
 <div align="center">
   <a href="https://sellbuyit.vercel.app/">
-    <img src="public/sellbuyit-mark.svg" alt="SellBuyIt logo" width="84" height="84" />
+    <img src="public/tradephal-mark.svg" alt="TradePhal logo" width="84" height="84" />
   </a>
-  <h1>SellBuyIt</h1>
-  <p>Trade smarter. Calculate clearer.</p>
+  <h1>TradePhal</h1>
+  <p>Know the outcome before you trade.</p>
   <p>Indian equity delivery calculators for trading costs, estimated taxes and net returns.</p>
-  <p><a href="https://sellbuyit.vercel.app/">Open SellBuyIt →</a></p>
+  <p><a href="https://sellbuyit.vercel.app/">Open TradePhal →</a></p>
   <p><code>React</code> · <code>Vite</code> · <code>Express</code> · <code>decimal.js</code> · <code>Vercel</code></p>
 </div>
 
@@ -101,7 +101,7 @@ Read [AGENTS.md](AGENTS.md) before modifying the repository. Preserve calculatio
 
 ## Disclaimer
 
-SellBuyIt is an educational decision-support tool, not a broker, investment adviser or tax-filing service. Actual charges and tax may vary with contract-note aggregation, rounding, applicable rules and individual circumstances. Verify final amounts with your broker and applicable tax rules. This application does not provide buy/sell recommendations or guarantee returns.
+TradePhal is an educational decision-support tool, not a broker, investment adviser or tax-filing service. Actual charges and tax may vary with contract-note aggregation, rounding, applicable rules and individual circumstances. Verify final amounts with your broker and applicable tax rules. This application does not provide buy/sell recommendations or guarantee returns.
 
 ### Stage 2 - languages and everyday controls
 
@@ -148,7 +148,7 @@ Run from the project root: `npm run test:smoke`, `npm test`, `npm run lint`, `np
 
 After a successful calculation, open **Reports and sharing**. The comparison pricing view and the How It Works charges glossary also offer exports for the currently visible filtered rows (reset filters to include all). Reports use the returned API values, not a second calculation engine. They include inputs, transaction-side fees, tax reserve, sources, recorded rule dates, rule IDs where returned, assumptions, FIFO allocations where applicable, and separately identified account/transfer tariff references. Unknown fees remain unknown; they are not added to the trade totals.
 
-- **Print / Save as PDF** opens a white A4 print sheet. Choose Save as PDF (or the platform's equivalent) in the browser dialog. The suggested filename uses the report type and an IST timestamp, e.g. `SellBuyIt-Stock-Sale-2026-11-27_01-30-00-IST.pdf`. Browser/OS controls the actual filename, page numbering and save options. This is not a direct binary PDF library; verify native Safari/iOS printing, Hindi font availability and multi-page output before release.
+- **Print / Save as PDF** opens a white A4 print sheet. Choose Save as PDF (or the platform's equivalent) in the browser dialog. The suggested filename uses the report type and an IST timestamp, e.g. `TradePhal-Stock-Sale-2026-11-27_01-30-00-IST.pdf`. Browser/OS controls the actual filename, page numbering and save options. This is not a direct binary PDF library; verify native Safari/iOS printing, Hindi font availability and multi-page output before release.
 - **Download CSV** exports the same report sections, with UTF-8 BOM, quoted values and formula-injection mitigation. Values are presentation strings, not a spreadsheet calculation model.
 - **Shareable image** defaults to no financial figures. Select up to five figures and preview the PNG before download or native sharing. Native share and download availability depend on the browser. No upload, account, new service, storage backend or paid package is used. Full files may contain private financial details; keep them private.
 
@@ -170,7 +170,7 @@ Run `npm run test:smoke` for dependency-free money-flow, reconciliation, benchma
 
 ## Stage 8 - reliability, installation and ongoing maintenance
 
-- **Install SellBuyIt** in the footer gives browser-specific manual instructions and offers the native install prompt only if the browser supplies it. Existing app icons and the manifest are used; Trade Planning and Compare shortcuts are added. This is an online web app, not a guaranteed installation or offline calculator. No service worker, analytics or third-party monitoring has been added.
+- **Install TradePhal** in the footer gives browser-specific manual instructions and offers the native install prompt only if the browser supplies it. Existing app icons and the manifest are used; Trade Planning and Compare shortcuts are added. This is an online web app, not a guaranteed installation or offline calculator. No service worker, analytics or third-party monitoring has been added.
 - **SEO:** route-specific English HTML metadata shells are generated after Vite builds. Runtime metadata continues to support local language preference. Vercel rewrites the eleven known non-root routes to those shells, then retains the SPA fallback, excluding APIs and static assets. `/calculator` remains canonical to `/`. This improves non-JavaScript link previews, not full server-rendering or guaranteed ranking. Unknown routes still use the client-side 404 and may return HTTP 200. Vercel must run `npm run build` (specified in `vercel.json`). Verify direct links, all assets, and raw response metadata in a preview deployment before promoting to production.
 - **Performance:** existing route-level lazy imports remain. The PNG drawing module now loads only on explicit image export. Run the local gzip-size report after building; compare real measurements rather than claim a speed improvement. No user-performance telemetry is transmitted.
 - **Source review:** `/sources` flags missing/invalid/future dates or references at least 90 calendar days old (IST). This is a maintenance reminder, not proof of incorrect or correct rates. Check official publications and preserve unresolved exceptions. Never refresh a verification date without an actual review. No formula or rate has changed in Stage 8.

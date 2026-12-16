@@ -1,4 +1,4 @@
-# SellBuyIt release checklist
+# TradePhal release checklist
 
 This is an operator checklist, not a certification. The Stage 13 review was prepared on 2 December 2026. No financial rate, broker tariff, tax formula, or supported calculator scope was changed in this patch.
 

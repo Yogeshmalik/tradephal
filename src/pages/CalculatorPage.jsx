@@ -135,7 +135,7 @@ function Calculator({ kind = "sale" }) {
       setStorageError(
         enabled
           ? "Storage is unavailable on this device. You can still calculate normally."
-          : "Could not clear saved inputs. Clear SellBuyIt's site data in your browser.",
+          : "Could not clear saved inputs. Clear TradePhal's site data in your browser.",
       );
     }
   };

@@ -106,13 +106,17 @@
     position: static;
   }
   .sbi-report-sheet .report-brand {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
     font-size: 23pt;
     color: #111827;
     letter-spacing: -0.6pt;
   }
   .sbi-report-sheet .report-brand span {
-    color: #15803d;
+    color: #0b6b4f;
   }
+  .sbi-report-sheet .report-brand-tagline { font-size: 10pt; color: #475569; }
   .sbi-report-sheet h1 {
     font-size: 18pt;
     margin: 5pt 0;

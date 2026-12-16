@@ -27,6 +27,7 @@ const routes = [
   "/sources",
   "/privacy",
   "/terms",
+  "/brand",
 ];
 async function ready() {
   for (let i = 0; i < 40; i++) {
@@ -61,12 +62,13 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         for (const path of routes) {
           const response = await page.goto(`${base}${path}`);
           assert.ok(response?.ok(), path);
+          await page.locator("header.topbar").waitFor({ state: "visible" });
           await page.locator("main h1").first().waitFor({ state: "visible" });
-          assert.match(await page.title(), /SellBuyIt/);
+          assert.match(await page.title(), /TradePhal/);
           assert.ok(await page.locator("header.topbar").isVisible());
           assert.ok(await page.locator("footer.site-footer").isVisible());
           const links = await page
-            .locator('a[href^="/"]:not([href^="//"])')
+            .locator('a[href^="/"]:not([href^="//"]):not([download])')
             .evaluateAll((nodes) =>
               nodes.map((node) => new URL(node.href).pathname),
             );
@@ -76,6 +78,13 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
               `${path} unknown internal link ${link}`,
             );
         }
+        await page.goto(`${base}/brand`);
+        await page.locator(".brand-page h1").waitFor();
+        assert.equal(await page.locator('#primary-navigation a[href="/brand"]').count(), 0);
+        assert.equal(await page.locator('footer.site-footer a[href="/brand"]').count(), 1);
+        const pdf = await page.request.get(`${base}/brand-assets/tradephal-brand-guidelines.pdf`);
+        assert.ok(pdf.ok());
+        assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
         for (const [route, endpoint] of [
           ["/target-profit", "target-profit"],
           ["/maximum-buy-price", "maximum-buy-price"],
@@ -112,7 +121,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
             if (!sheet || !document.body.classList.contains("sbi-printing"))
               throw new Error("Missing print sheet");
             document.body.dataset.testPrint = sheet.textContent.includes(
-              "SellBuyIt",
+              "TradePhal",
             )
               ? "ready"
               : "bad";
@@ -134,7 +143,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page
           .getByRole("button", { name: t("Download CSV"), exact: true })
           .click();
-        assert.match((await csv).suggestedFilename(), /SellBuyIt.*\.csv$/i);
+        assert.match((await csv).suggestedFilename(), /TradePhal.*\.csv$/i);
         await page.locator(".report-image-options summary").click();
         const fields = page.locator(
           ".report-image-options input[type=checkbox]",
@@ -153,7 +162,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page
           .getByRole("button", { name: t("Download image"), exact: true })
           .click();
-        assert.match((await image).suggestedFilename(), /SellBuyIt.*\.png$/i);
+        assert.match((await image).suggestedFilename(), /TradePhal.*\.png$/i);
         // An upgrade removes old history and ignores old scenario URLs.
         await page.evaluate(() => {
           localStorage.setItem("sellbuyit.scenario-history.v1", "obsolete");

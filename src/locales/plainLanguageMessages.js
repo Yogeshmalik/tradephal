@@ -256,10 +256,10 @@ export const plainLanguageMessages = {
     "केवल अनुमान। ब्रोकर स्टेटमेंट और लागू टैक्स नियम जाँचें।",
     "Sirf estimates. Broker statement aur applicable tax rules check karein."
   ],
-  "Trade smarter. Calculate clearer.": [
-    "Stock trade costs and tax estimates",
-    "शेयर ट्रेड खर्च और टैक्स अनुमान",
-    "Stock trade costs aur tax estimates"
+  "Know the outcome before you trade.": [
+    "Know the outcome before you trade.",
+    "ट्रेड से पहले नतीजा जानें।",
+    "Trade se pehle nateeja jaanein."
   ],
   "Estimated broker proceeds (before income tax)": [
     "Money from selling (before income tax)",

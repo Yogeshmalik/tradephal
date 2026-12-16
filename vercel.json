@@ -46,8 +46,12 @@
       "destination": "/seo-pages/terms.html"
     },
     {
-      "source": "/((?!api(?:/|$)|assets(?:/|$)|_vercel(?:/|$)|icons(?:/|$)|seo-pages(?:/|$)|favicon\\.svg$|favicon-32\\.png$|apple-touch-icon\\.png$|sellbuyit-logo\\.svg$|sellbuyit-mark\\.svg$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$).*)",
-      "destination": "/index.html"
+      "source": "/brand",
+      "destination": "/seo-pages/brand.html"
+    },
+    {
+      "source": "/((?!api(?:/|$)|assets(?:/|$)|_vercel(?:/|$)|icons(?:/|$)|brand-assets(?:/|$)|404\\.html$|seo-pages(?:/|$)|favicon\\.ico$|favicon\\.svg$|favicon-32\\.png$|apple-touch-icon\\.png$|tradephal-logo\\.svg$|tradephal-mark\\.svg$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$).+)",
+      "destination": "/404.html"
     }
   ],
   "headers": [
@@ -80,6 +84,14 @@
           "value": "no-store"
         }
       ]
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
