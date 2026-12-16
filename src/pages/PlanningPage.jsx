@@ -176,11 +176,11 @@ function TradeResult({ title, data }) {
           </table>
         </div>
       </details>
-        <ul>
-          {c.transaction.warnings.map((w) => (
-            <li key={w}>{t(w)}</li>
-          ))}
-        </ul>
+      <ul>
+        {c.transaction.warnings.map((w) => (
+          <li key={w}>{t(w)}</li>
+        ))}
+      </ul>
       <details>
         <summary>{t("View full breakdown")}</summary>
         <Figures
@@ -690,12 +690,16 @@ export default function PlanningPage({ initialMode = "fifo" }) {
             >
               <optgroup label={t("Trade Planning")}>
                 {modes.slice(0, 3).map(([id, label]) => (
-                  <option key={id} value={id}>{t(label)}</option>
+                  <option key={id} value={id}>
+                    {t(label)}
+                  </option>
                 ))}
               </optgroup>
               <optgroup label={t("Advanced tools")}>
                 {modes.slice(3).map(([id, label]) => (
-                  <option key={id} value={id}>{t(label)}</option>
+                  <option key={id} value={id}>
+                    {t(label)}
+                  </option>
                 ))}
               </optgroup>
             </select>
@@ -707,7 +711,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
               )}
             >
               <input
-                required {...field("transactionDate", "date")}
+                required
+                {...field("transactionDate", "date")}
                 onChange={(e) => change("transactionDate", e.target.value)}
               />
             </Field>
@@ -766,7 +771,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                     {mode !== "prices" && (
                       <Field label={t("Selling price")}>
                         <input
-                          required {...field("sellPrice")}
+                          required
+                          {...field("sellPrice")}
                           onChange={(e) => change("sellPrice", e.target.value)}
                         />
                       </Field>
@@ -812,13 +818,15 @@ export default function PlanningPage({ initialMode = "fifo" }) {
               <>
                 <Field label={t("Annual eligible short-term gains")}>
                   <input
-                    required {...field("shortGain")}
+                    required
+                    {...field("shortGain")}
                     onChange={(e) => change("shortGain", e.target.value)}
                   />
                 </Field>
                 <Field label={t("Annual eligible long-term gains")}>
                   <input
-                    required {...field("longGain")}
+                    required
+                    {...field("longGain")}
                     onChange={(e) => change("longGain", e.target.value)}
                   />
                 </Field>
@@ -848,7 +856,9 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                       <input
                         required
                         {...lotField(l, "acquisitionDate", "date")}
-                        onChange={(e) => lotChange(l.id, "acquisitionDate", e.target.value)}
+                        onChange={(e) =>
+                          lotChange(l.id, "acquisitionDate", e.target.value)
+                        }
                       />
                     </Field>
                     <Field
@@ -859,26 +869,36 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                     >
                       <input
                         {...lotField(l, "creditDate", "date")}
-                        onChange={(e) => lotChange(l.id, "creditDate", e.target.value)}
+                        onChange={(e) =>
+                          lotChange(l.id, "creditDate", e.target.value)
+                        }
                       />
                     </Field>
                     <Field label={t("Shares remaining")}>
                       <input
                         required
                         {...lotField(l, "quantity", "text", "numeric")}
-                        onChange={(e) => lotChange(l.id, "quantity", e.target.value)}
+                        onChange={(e) =>
+                          lotChange(l.id, "quantity", e.target.value)
+                        }
                       />
                     </Field>
                     <Field label={t("Remaining purchase value")}>
                       <input
-                        required {...lotField(l, "buyValue")}
-                        onChange={(e) => lotChange(l.id, "buyValue", e.target.value)}
+                        required
+                        {...lotField(l, "buyValue")}
+                        onChange={(e) =>
+                          lotChange(l.id, "buyValue", e.target.value)
+                        }
                       />
                     </Field>
                     <Field label={t("Remaining purchase expenses")}>
                       <input
-                        required {...lotField(l, "buyCharges")}
-                        onChange={(e) => lotChange(l.id, "buyCharges", e.target.value)}
+                        required
+                        {...lotField(l, "buyCharges")}
+                        onChange={(e) =>
+                          lotChange(l.id, "buyCharges", e.target.value)
+                        }
                       />
                     </Field>
                     <Field
@@ -888,7 +908,13 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                       <input
                         required
                         {...lotField(l, "deductibleBuyCharges")}
-                        onChange={(e) => lotChange(l.id, "deductibleBuyCharges", e.target.value)}
+                        onChange={(e) =>
+                          lotChange(
+                            l.id,
+                            "deductibleBuyCharges",
+                            e.target.value,
+                          )
+                        }
                       />
                     </Field>
                     <Field
@@ -899,7 +925,9 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                     >
                       <input
                         {...lotField(l, "taxBasis")}
-                        onChange={(e) => lotChange(l.id, "taxBasis", e.target.value)}
+                        onChange={(e) =>
+                          lotChange(l.id, "taxBasis", e.target.value)
+                        }
                       />
                     </Field>
                   </div>
@@ -949,13 +977,15 @@ export default function PlanningPage({ initialMode = "fifo" }) {
               <div className="form-grid planning-grid">
                 <Field label={t("Future sale date")}>
                   <input
-                    required {...field("futureDate", "date")}
+                    required
+                    {...field("futureDate", "date")}
                     onChange={(e) => change("futureDate", e.target.value)}
                   />
                 </Field>
                 <Field label={t("Future selling price")}>
                   <input
-                    required {...field("futurePrice")}
+                    required
+                    {...field("futurePrice")}
                     onChange={(e) => change("futurePrice", e.target.value)}
                   />
                 </Field>
@@ -994,7 +1024,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
               {mode === "cash" && (
                 <Field label={t("Desired cash amount")}>
                   <input
-                    required {...field("cashTarget")}
+                    required
+                    {...field("cashTarget")}
                     onChange={(e) => change("cashTarget", e.target.value)}
                   />
                 </Field>
@@ -1008,7 +1039,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                 {mode === "repurchase" && (
                   <Field label={t("New purchase date")}>
                     <input
-                      required {...field("newDate", "date")}
+                      required
+                      {...field("newDate", "date")}
                       onChange={(e) => change("newDate", e.target.value)}
                     />
                   </Field>
@@ -1020,7 +1052,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
                 ].map(([key, label, im]) => (
                   <Field key={key} label={t(label)}>
                     <input
-                      required {...field(key, "text", im)}
+                      required
+                      {...field(key, "text", im)}
                       onChange={(e) => change(key, e.target.value)}
                     />
                   </Field>

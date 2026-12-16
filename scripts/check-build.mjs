@@ -62,7 +62,10 @@ export async function checkBuild(
   for (const [, page] of Object.entries(pages))
     assert.ok(sitemap.includes(`<loc>${origin + page.path}</loc>`), page.path);
   await file("/robots.txt");
-  assert.match(await readFile(await file("/404.html"), "utf8"), /noindex, follow/);
+  assert.match(
+    await readFile(await file("/404.html"), "utf8"),
+    /noindex, follow/,
+  );
   await file("/brand-assets/tradephal-brand-kit.zip");
   await file("/brand-assets/tradephal-brand-guidelines.pdf");
   return checked;

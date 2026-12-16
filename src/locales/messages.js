@@ -17,14 +17,22 @@ export const messages = {
   ...reliabilityMessages,
   ...Object.fromEntries(
     Object.entries(plainLanguageMessages).map(([key, [, hi, hinglish]]) => [
-      key, [hi, hinglish],
+      key,
+      [hi, hinglish],
     ]),
   ),
   "Stock Sale": ["शेयर बिक्री", "Stock Sale"],
   "Target Profit": ["लक्ष्य मुनाफ़ा", "Target Profit"],
   "Maximum Buy": ["अधिकतम खरीद भाव", "Maximum Buy"],
-  "Brand Assets & Guidelines": ["ब्रांड संसाधन और दिशानिर्देश", "Brand assets aur guidelines"],
-  "Download official TradePhal logos, app icons, brand colours, typography guidelines and the complete media kit.": ["TradePhal के आधिकारिक लोगो, ऐप आइकन, ब्रांड रंग, फ़ॉन्ट दिशानिर्देश और मीडिया किट डाउनलोड करें।", "TradePhal ke official logos, app icons, brand colours, typography guidelines aur media kit download karein."],
+  "Brand Assets & Guidelines": [
+    "ब्रांड संसाधन और दिशानिर्देश",
+    "Brand assets aur guidelines",
+  ],
+  "Download official TradePhal logos, app icons, brand colours, typography guidelines and the complete media kit.":
+    [
+      "TradePhal के आधिकारिक लोगो, ऐप आइकन, ब्रांड रंग, फ़ॉन्ट दिशानिर्देश और मीडिया किट डाउनलोड करें।",
+      "TradePhal ke official logos, app icons, brand colours, typography guidelines aur media kit download karein.",
+    ],
   About: ["जानकारी", "Jaankari"],
   "Main navigation": ["मुख्य नेविगेशन", "Main menu"],
   "Close navigation menu": ["मेनू बंद करें", "Menu band karein"],
@@ -609,6 +617,12 @@ export const messages = {
     "दिखाई गई संख्या चुनकर कॉपी करें।",
     "Displayed number select karke manually copy karein.",
   ],
-  "Purchase charge difference": ["खरीद शुल्क का अंतर", "Buy charges ka difference"],
-  "Sale charge difference": ["बिक्री शुल्क का अंतर", "Sell charges ka difference"],
+  "Purchase charge difference": [
+    "खरीद शुल्क का अंतर",
+    "Buy charges ka difference",
+  ],
+  "Sale charge difference": [
+    "बिक्री शुल्क का अंतर",
+    "Sell charges ka difference",
+  ],
 };

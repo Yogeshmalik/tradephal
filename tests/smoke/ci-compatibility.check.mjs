@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const read = (path) => readFile(new URL(`../../${path}`, import.meta.url), "utf8");
+const read = (path) =>
+  readFile(new URL(`../../${path}`, import.meta.url), "utf8");
 
 test("CI pins a compatible Linux runner and uses Node-24 actions", async () => {
   for (const name of ["quality.yml", "financial-source-review.yml"]) {
@@ -21,7 +22,10 @@ test("CI pins a compatible Linux runner and uses Node-24 actions", async () => {
 test("CI retains all three browser engines and the full release checks", async () => {
   const workflow = await read(".github/workflows/quality.yml");
   assert.match(workflow, /playwright@1\.56\.1\b/);
-  assert.match(workflow, /playwright install --with-deps chromium firefox webkit/);
+  assert.match(
+    workflow,
+    /playwright install --with-deps chromium firefox webkit/,
+  );
   assert.match(workflow, /npm ci\b/);
   assert.match(workflow, /npm run verify\b/);
   assert.match(workflow, /npm audit --audit-level=high\b/);

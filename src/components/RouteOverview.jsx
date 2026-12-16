@@ -9,5 +9,10 @@ export default function RouteOverview() {
   const page = Object.hasOwn(pages, path) ? pages[path] : null;
   const overview = page && routeOverview[page.path];
   if (!overview || page.path === "/brand") return null;
-  return <section className="route-overview" aria-label={t("About this page")}><h2>{t(overview[0])}</h2><p>{t(overview[1])}</p></section>;
+  return (
+    <section className="route-overview" aria-label={t("About this page")}>
+      <h2>{t(overview[0])}</h2>
+      <p>{t(overview[1])}</p>
+    </section>
+  );
 }

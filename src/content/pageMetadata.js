@@ -8,7 +8,8 @@ const sale = {
 export const pages = {
   "/brand": {
     title: "Brand Assets & Guidelines | TradePhal",
-    description: "Download official TradePhal logos, app icons, brand colours, typography guidelines and the complete media kit.",
+    description:
+      "Download official TradePhal logos, app icons, brand colours, typography guidelines and the complete media kit.",
     path: "/brand",
   },
   "/trade-planning": {

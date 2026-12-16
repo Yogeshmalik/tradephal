@@ -95,8 +95,14 @@ test("Stage 8 metadata shells cover every known route and keep asset references 
     assert.ok(
       renderMetadata(html, pages["/sources"]).includes("Sources &amp; Rules"),
     );
-    assert.match(await readFile(join(dir, "index.html"), "utf8"), /Indian stock profit and loss calculator/);
-    assert.match(await readFile(join(dir, "404.html"), "utf8"), /noindex, follow/);
+    assert.match(
+      await readFile(join(dir, "index.html"), "utf8"),
+      /Indian stock profit and loss calculator/,
+    );
+    assert.match(
+      await readFile(join(dir, "404.html"), "utf8"),
+      /noindex, follow/,
+    );
     const fallback = new RegExp(`^${config.rewrites.at(-1).source}$`);
     for (const path of [
       "/api/health",

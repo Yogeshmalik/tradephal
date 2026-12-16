@@ -546,8 +546,7 @@ export function csvCell(value) {
     start += 1;
   }
   const safe =
-    (/^[=+\-@＝＋－＠]/.test(text.slice(start)) ||
-      /^[\t\r\n]/.test(text)) &&
+    (/^[=+\-@＝＋－＠]/.test(text.slice(start)) || /^[\t\r\n]/.test(text)) &&
     !numeric.test(text)
       ? `'${text}`
       : text;

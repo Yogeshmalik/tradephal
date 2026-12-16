@@ -312,13 +312,15 @@ export default function ComparisonPage() {
             <div className="form-grid comparison-grid">
               <Field label={t("Average buy price")}>
                 <input
-                  required {...field("buyPrice")}
+                  required
+                  {...field("buyPrice")}
                   onChange={(e) => update("buyPrice", e.target.value)}
                 />
               </Field>
               <Field label={t("Selling price")}>
                 <input
-                  required {...field("sellPrice")}
+                  required
+                  {...field("sellPrice")}
                   onChange={(e) => update("sellPrice", e.target.value)}
                 />
               </Field>
@@ -352,14 +354,16 @@ export default function ComparisonPage() {
               ) : (
                 <Field label={t("Number of shares")}>
                   <input
-                    required {...field("quantity", "text", "numeric")}
+                    required
+                    {...field("quantity", "text", "numeric")}
                     onChange={(e) => update("quantity", e.target.value)}
                   />
                 </Field>
               )}
               <Field label={t("Sale / expected sale date")}>
                 <input
-                  required {...field("transactionDate", "date")}
+                  required
+                  {...field("transactionDate", "date")}
                   onChange={(e) => update("transactionDate", e.target.value)}
                 />
               </Field>
@@ -394,13 +398,15 @@ export default function ComparisonPage() {
               </Field>
               <Field label={t("Buy orders")}>
                 <input
-                  required {...field("buyOrders", "text", "numeric")}
+                  required
+                  {...field("buyOrders", "text", "numeric")}
                   onChange={(e) => update("buyOrders", e.target.value)}
                 />
               </Field>
               <Field label={t("Sell orders")}>
                 <input
-                  required {...field("sellOrders", "text", "numeric")}
+                  required
+                  {...field("sellOrders", "text", "numeric")}
                   onChange={(e) => update("sellOrders", e.target.value)}
                 />
               </Field>
@@ -427,7 +433,9 @@ export default function ComparisonPage() {
               >
                 <input
                   {...field("annualTaxableIncome")}
-                  onChange={(e) => update("annualTaxableIncome", e.target.value)}
+                  onChange={(e) =>
+                    update("annualTaxableIncome", e.target.value)
+                  }
                 />
               </Field>
             </div>

@@ -293,8 +293,16 @@ function FAQ() {
           <details className="education-faq" key={item.id}>
             <summary>{l(item.q)}</summary>
             <p>{l(item.a)}</p>
-            {item.id === "wait" && <p><Link to="/sell-or-wait">{t("Sell Today or Wait")}</Link></p>}
-            {item.id === "fifo" && <p><Link to="/trade-planning">{t("Trade Planning")}</Link></p>}
+            {item.id === "wait" && (
+              <p>
+                <Link to="/sell-or-wait">{t("Sell Today or Wait")}</Link>
+              </p>
+            )}
+            {item.id === "fifo" && (
+              <p>
+                <Link to="/trade-planning">{t("Trade Planning")}</Link>
+              </p>
+            )}
             <SourceLink id={item.source} />
           </details>
         ))
