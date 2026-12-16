@@ -82,6 +82,31 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page.locator(".brand-page h1").waitFor();
         assert.equal(await page.locator('#primary-navigation a[href="/brand"]').count(), 0);
         assert.equal(await page.locator('footer.site-footer a[href="/brand"]').count(), 1);
+        // Check the new resource centre at narrow, tablet and desktop widths.
+        for (const language of ["en", "hi", "hinglish"]) {
+          await page.locator(".language-switch").selectOption(language);
+          assert.equal(await page.locator(".brand-page h1").textContent(), translate(language, "Brand"));
+          for (const width of [320, 390, 768, 1024, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const layout = await page.locator(".brand-page").evaluate(el => {
+              const cards = [...el.querySelectorAll(".brand-asset")];
+              const groups = new Map();
+              for (const card of cards) {
+                const r = card.getBoundingClientRect();
+                const key = Math.round(r.top);
+                const peer = groups.get(key) || [];
+                peer.push({height:r.height, bottom:card.querySelector(".brand-downloads").getBoundingClientRect().bottom});
+                groups.set(key, peer);
+              }
+              return { overflow: document.documentElement.scrollWidth > innerWidth + 1,
+                aligned: [...groups.values()].every(row=>row.every(r=>Math.abs(r.height-row[0].height)<2 && Math.abs(r.bottom-row[0].bottom)<2)) };
+            });
+            assert.equal(layout.overflow, false, `${language} ${width} Brand overflow`);
+            assert.ok(layout.aligned, `${language} ${width} Brand card alignment`);
+          }
+        }
+        await page.locator(".language-switch").selectOption("en");
+        await page.setViewportSize({width:1440,height:900});
         const pdf = await page.request.get(`${base}/brand-assets/tradephal-brand-guidelines.pdf`);
         assert.ok(pdf.ok());
         assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");

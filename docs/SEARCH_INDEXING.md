@@ -35,3 +35,6 @@ Add the verified site at https://www.bing.com/webmasters/ (or import it from Sea
 If you purchase a TradePhal domain, first connect it in Vercel and verify it works. In one coordinated release update `origin` in `src/content/pageMetadata.js`, `index.html` absolute metadata, source public sitemap/robots, legacy displayed links, and any public PDF URLs. Redirect old URLs path-for-path to the new canonical host. Verify both Search Console properties. Re-generate the brand kit PDF if its URL changes.
 
 Official guidance: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics ; https://support.google.com/webmasters/answer/12482179 ; https://developers.google.com/search/help/crawling-index-faq
+
+## Language behavior
+The static HTML is English and corresponds to the default public route. The React overview and Brand page translate using the selected local device language. There are no separate localized URLs, so no hreflang tags or duplicate language sitemaps are generated. This is not separate Hindi/Hinglish keyword indexing. If multilingual search landing pages are later required, introduce stable localized URLs with matching content, canonicals and reciprocal hreflang after planning and testing.

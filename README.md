@@ -277,3 +277,11 @@ npm audit --audit-level=high
 Then install the isolated Playwright tools as described above, start the local API and preview, and run `npm run test:browser`. The browser tests exercise all three main calculators, internal links, translated responsive layouts, retired-history removal, print preparation, CSV/PNG downloads and installation instructions. They do not open a native print dialog or install the app.
 
 Before public release, follow [the release and legal review checklist](docs/RELEASE_CHECKLIST.md). Do not treat the smoke suite, a successful build or an official-source timestamp as certification of financial accuracy. Confirm the Vercel project uses Node 24.x and verify deployed routes and headers with synthetic inputs.
+
+## Brand centre and localization
+
+The footer-only `/brand` page provides official assets, colour tokens, font links and the brand kit. The interactive page and shared route summaries support English, Hindi and Hinglish through the existing translation provider. Brand names, asset filenames, file-format names, numeric values and font names remain unchanged. The downloadable brand guidelines and packaged artwork are English-language master assets; the PDF link identifies its language. No font files or new external font requests are added.
+
+Static crawler HTML, sitemap and canonical URLs remain English on the single public URL per route. The language switch is a device preference, not a separate URL; do not add hreflang until actual localized URLs exist. See `docs/SEARCH_INDEXING.md`.
+
+Run `npm run test:smoke` and the documented full local verification and browser suite. The Brand layout checks cover five widths and three languages, but adding these assertions does not prove they pass until the browser suite executes.

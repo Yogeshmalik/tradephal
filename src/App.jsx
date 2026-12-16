@@ -196,7 +196,7 @@ function App() {
             <Link to="/sources">{t("Sources & Rules")}</Link>
             <Link to="/privacy">{t("Privacy")}</Link>
             <Link to="/terms">{t("Terms")}</Link>
-            <Link to="/brand">Brand</Link>
+            <Link to="/brand">{t("Brand")}</Link>
           </nav>
 
           <InstallApp />

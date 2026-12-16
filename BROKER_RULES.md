@@ -12,7 +12,6 @@ The figures below model standard pricing, reviewed 26 November 2026; see [Financ
 | **Groww**     | Lower of ₹20 or 0.1% per executed order, minimum ₹5, subject to the 2.5% delivery brokerage cap       | Per sell transaction. ₹20 male / ₹19.75 female for debit value of ₹100 or more; ₹3.50 / ₹3.25 below ₹100 because Groww waives its component |
 | **Upstox**    | ₹20 per executed order, subject to the applicable delivery brokerage cap                              | ₹20 per scrip per day, sell only                                                                                                            |
 | **Angel One** | Lower of ₹20 or 0.1% per executed order, minimum ₹5, subject to the applicable delivery brokerage cap | ₹20 per scrip/ISIN transaction, sell only                                                                                                   |
-
 | **FYERS** | Lower of ₹20 or 0.3% per executed delivery order | ₹12.50 before GST per scrip/day |
 
 FYERS coverage begins 2026-11-27 (review/coverage date, not a historical tariff start). [Pricing](https://fyers.in/charges-list), [DP aggregation](https://support.fyers.in/portal/en/kb/articles/how-are-dp-charges-levied-in-fyers). Existing broker rules remain unchanged.

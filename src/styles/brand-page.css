@@ -28,3 +28,26 @@
 .brand-type-heading { font-family: Manrope, system-ui, sans-serif; }
 .brand-type-body { font-family: Inter, system-ui, sans-serif; }
 .brand-page :focus-visible { outline: 2px solid #65c8ef; outline-offset: 3px; }
+/* Stable columns and equal-height peer cards, including longer Hindi labels. */
+.brand-page { max-width: 1120px; padding: 46px 5vw 64px; gap: 24px; }
+.brand-page > section { padding: clamp(16px, 3vw, 28px); background: #111820; border: 1px solid #26313d; border-radius: 8px; }
+.brand-hero { border-radius: 8px; }
+.brand-page h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
+.brand-mark-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brand-color-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.brand-icon-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.brand-asset, .brand-type { display: flex; flex-direction: column; gap: 12px; border-radius: 8px; }
+.brand-asset-preview { height: 156px; min-height: 156px; }
+.brand-asset-preview img { max-height: 128px; }
+.brand-asset h3, .brand-type h3 { margin: 0; overflow-wrap: anywhere; }
+.brand-asset .brand-downloads, .brand-type > a { margin-top: auto; }
+.brand-type p { margin: 0; flex: 1; }
+.brand-downloads a, .brand-icon-list a { display: flex; align-items: center; min-height: 44px; }
+.brand-downloads a { justify-content: center; text-align: center; }
+.brand-asset .brand-downloads a { flex: 1 1 0; }
+.brand-swatch { grid-template-rows: 64px 1fr auto; width: 100%; margin: 0; overflow-wrap: anywhere; }
+.brand-page [role="status"] { min-height: 1.65em; }
+@media (max-width: 980px) { .brand-page { padding: 32px 16px; } }
+@media (max-width: 700px) { .brand-mark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand-color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .brand-grid:not(.brand-color-grid), .brand-icon-list { grid-template-columns: minmax(0, 1fr); } .brand-hero .brand-downloads a { width: 100%; } }

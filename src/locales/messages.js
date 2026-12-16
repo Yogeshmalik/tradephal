@@ -1,3 +1,4 @@
+import { brandMessages } from "./brandMessages.js";
 import { plainLanguageMessages } from "./plainLanguageMessages.js";
 // Local translations. Financial values and API enums are never translated.
 import { reliabilityMessages } from "./reliabilityMessages.js";
@@ -7,6 +8,7 @@ import { planningMessages } from "./planningMessages.js";
 import { comparisonMessages } from "./comparisonMessages.js";
 import { educationMessages } from "./educationMessages.js";
 export const messages = {
+  ...brandMessages,
   ...educationMessages,
   ...comparisonMessages,
   ...planningMessages,

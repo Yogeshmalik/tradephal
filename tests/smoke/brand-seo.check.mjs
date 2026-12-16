@@ -16,7 +16,7 @@ test("Brand downloads exist, stay outside SPA rewrites, and use footer navigatio
   assert.ok(!primaryLinks.some(([path]) => path === "/brand"));
   assert.ok(footerLinks.some(([path]) => path === "/brand"));
   const app = read("src/App.jsx");
-  assert.match(app, /<footer[\s\S]*<Link to="\/brand">Brand<\/Link>/);
+  assert.match(app, /<footer[\s\S]*<Link to="\/brand">\{t\("Brand"\)\}<\/Link>/);
   assert.doesNotMatch(app.split("<footer")[0], /<Link to="\/brand"/);
 });
 test("All canonical pages have meaningful visible static content, not a loader-only shell", () => {
