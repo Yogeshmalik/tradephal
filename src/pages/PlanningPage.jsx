@@ -44,6 +44,11 @@ export default function PlanningPage({ initialMode = "fifo" }) {
     invalidate();
     setLots((ls) => ls.map((l) => (l.id === id ? { ...l, [key]: value } : l)));
   };
+  function addLot() {
+    invalidate();
+    const id = nextId.current++;
+    setLots((ls) => [...ls, blankLot(id)]);
+  }
   const setTax = (value, isFuture = false) => {
     invalidate();
     if (isFuture) setFutureContext(value);
@@ -191,7 +196,7 @@ export default function PlanningPage({ initialMode = "fifo" }) {
           draft,
           lots,
           setLots,
-          nextId,
+          addLot,
           context,
           futureContext,
           setTax,

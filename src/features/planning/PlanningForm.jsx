@@ -9,7 +9,7 @@ import {
 import { allBrokers } from "../../content/comparisonTariffs.js";
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 import { fieldProps } from "../../utils/fieldProps.js";
-import { modeGroups, contexts, blankLot } from "./config.js";
+import { modeGroups, contexts } from "./config.js";
 function TaxContext({
   context,
   onChange,
@@ -56,7 +56,7 @@ export default function PlanningForm({
   draft,
   lots,
   setLots,
-  nextId,
+  addLot,
   context,
   futureContext,
   setTax,
@@ -379,11 +379,7 @@ export default function PlanningForm({
               type="button"
               className="secondary-action"
               disabled={lots.length >= 30}
-              onClick={() => {
-                invalidate();
-                const id = nextId.current++;
-                setLots((ls) => [...ls, blankLot(id)]);
-              }}
+              onClick={addLot}
             >
               {t("Add purchase lot")} ({lots.length}/30)
             </button>

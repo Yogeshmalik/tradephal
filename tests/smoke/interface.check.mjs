@@ -3,6 +3,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { test } from "node:test";
 import { modeGroups } from "../../src/features/planning/config.js";
 
+// Source-contract checks must tolerate Prettier line breaks in CSS and JSX.
+// Preserve actual values, attributes and validation behavior in the assertions.
+
 {
   const read = (path) =>
     readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -141,7 +144,10 @@ import { modeGroups } from "../../src/features/planning/config.js";
     const css = read("src/styles/calculator-layout.css");
     assert.match(css, /--control-height: 32px/);
     assert.match(css, /--control-font-size: 13px/);
-    assert.match(css, /--control-height: 36px; --control-font-size: 16px/);
+    assert.match(
+      css,
+      /@media\s*\(max-width:\s*980px\)\s*,\s*\(any-pointer:\s*coarse\)\s*\{\s*:root\s*\{[^}]*--control-height:\s*36px\s*;[^}]*--control-font-size:\s*16px\s*;/,
+    );
     assert.doesNotMatch(
       read("index.html"),
       /user-scalable=no|maximum-scale=1(?:[", ]|$)/i,
@@ -181,7 +187,7 @@ test("Shell links, decorative visuals and motion respect brand and user settings
   assert.match(read("src/pages/EducationPage.jsx"), /<RepositoryLink \/>/);
   assert.match(
     read("src/styles/header-footer.css"),
-    /\.brand--footer \.brand__copy \{ display: flex; \}/,
+    /\.brand--footer\s+\.brand__copy\s*\{[^}]*\bdisplay:\s*flex\s*;/,
   );
   assert.match(
     read("src/styles/compact-workspace.css"),
@@ -237,12 +243,12 @@ test("App dropdowns, inline validation and trade settings preserve form behavior
     /ArrowDown/,
     /Escape/,
     /createPortal/,
-    /select hidden/,
+    /<select\b[^>]*\s+hidden\b/,
   ])
     assert.match(select, pattern);
   assert.match(
     read("src/components/FormField.jsx"),
-    /<form[^>]*noValidate onSubmit=\{\(event\) => submitValidated/,
+    /<form\b[^>]*\bnoValidate\b\s+onSubmit\s*=\s*\{\s*\(event\)\s*=>\s*submitValidated/,
   );
   const validator = read("src/utils/formValidation.js");
   assert.match(validator, /control.checkValidity\(\)/);
@@ -254,7 +260,7 @@ test("App dropdowns, inline validation and trade settings preserve form behavior
   ]) {
     assert.match(
       read(path),
-      /<ValidatedForm submit=\{submit\} reset=\{reset\} fieldErrors=\{fieldErrors\}>/,
+      /<ValidatedForm\s+submit=\{submit\}\s+reset=\{reset\}\s+fieldErrors=\{fieldErrors\}\s*>/,
     );
     assert.match(
       read(path),

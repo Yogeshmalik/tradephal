@@ -29,9 +29,36 @@ const routes = [
   "/terms",
   "/brand",
 ];
+// Wait for the actual React screen, not the crawler's static HTML shell.
+async function waitForApp(page) {
+  await page.locator("header.topbar").waitFor({ state: "visible" });
+  await page
+    .locator("main:not(.route-overview) h1")
+    .first()
+    .waitFor({ state: "visible" });
+}
 async function chooseLanguage(page, value) {
   await page.locator(".language-switch .app-select__trigger").click();
-  await page.locator(`.app-select__popup [data-value="${value}"]`).click();
+  const popup = page.locator(".app-select__popup");
+  await popup.locator(`[data-value="${value}"]`).click();
+  await popup.waitFor({ state: "detached" });
+  await page.waitForFunction((selected) => {
+    const native = document.querySelector(".language-switch select");
+    const expected = selected === "hinglish" ? "hi-Latn" : selected;
+    return (
+      native?.value === selected && document.documentElement.lang === expected
+    );
+  }, value);
+}
+async function settleLayout(page) {
+  await page.evaluate(
+    () =>
+      new Promise((done) => {
+        globalThis.requestAnimationFrame(() =>
+          globalThis.requestAnimationFrame(done),
+        );
+      }),
+  );
 }
 async function ready() {
   for (let i = 0; i < 40; i++) {
@@ -66,8 +93,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         for (const path of routes) {
           const response = await page.goto(`${base}${path}`);
           assert.ok(response?.ok(), path);
-          await page.locator("header.topbar").waitFor({ state: "visible" });
-          await page.locator("main h1").first().waitFor({ state: "visible" });
+          await waitForApp(page);
           assert.match(await page.title(), /TradePhal/);
           assert.ok(await page.locator("header.topbar").isVisible());
           assert.ok(await page.locator("footer.site-footer").isVisible());
@@ -101,10 +127,12 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           );
           for (const width of [320, 390, 768, 1024, 1440]) {
             await page.setViewportSize({ width, height: 900 });
+            await settleLayout(page);
             const layout = await page.locator(".brand-page").evaluate((el) => {
               const cards = [...el.querySelectorAll(".brand-asset")].filter(
                 (card) =>
-                  card.getClientRects().length &&
+                  !card.closest("details:not([open])") &&
+                  card.getClientRects().length > 0 &&
                   card.getBoundingClientRect().height > 0,
               );
               const groups = new Map();
@@ -121,7 +149,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                 groups.set(key, peer);
               }
               return {
-                overflow: document.documentElement.scrollWidth > innerWidth + 1,
+                overflow:
+                  document.documentElement.scrollWidth >
+                  globalThis.innerWidth + 1,
                 aligned: [...groups.values()].every((row) =>
                   row.every(
                     (r) =>
@@ -339,9 +369,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         );
         await languageControl.focus();
         await languageControl.press("ArrowDown");
-        assert.ok(await page.getByRole("listbox").isVisible());
+        await page.getByRole("listbox").waitFor({ state: "visible" });
         await languageControl.press("Escape");
-        assert.equal(await page.getByRole("listbox").count(), 0);
+        await page.getByRole("listbox").waitFor({ state: "detached" });
         assert.ok(await page.locator("footer .brand__tagline").isVisible());
         const manifest = await page.request.get(`${base}/manifest.webmanifest`);
         assert.ok(manifest.ok());
@@ -380,9 +410,11 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           viewport: { width: 1440, height: 900 },
         });
         await page.goto(`${base}/calculator`);
+        await waitForApp(page);
         const tools = page.locator(".tools-trigger");
         const drawer = page.locator(".tools-dialog");
         // The arithmetic UI exists before the first open, rather than resizing after a lazy import.
+        await drawer.locator("output").waitFor({ state: "attached" });
         assert.equal(await drawer.locator("output").count(), 1);
         assert.equal(await drawer.locator("output").isVisible(), false);
         await tools.click();
@@ -393,9 +425,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         assert.equal(await drawer.locator("output").textContent(), "5");
         await page.keyboard.press("Escape");
         await drawer.waitFor({ state: "hidden" });
-        assert.equal(
-          await tools.evaluate((el) => document.activeElement === el),
-          true,
+        await page.waitForFunction(
+          () =>
+            document.activeElement === document.querySelector(".tools-trigger"),
         );
         await tools.click();
         assert.equal(await drawer.locator("output").textContent(), "5");
@@ -433,7 +465,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           "/brand",
         ]) {
           await page.goto(`${base}${route}`);
-          await page.locator("main h1").first().waitFor({ state: "visible" });
+          await waitForApp(page);
           for (const language of ["en", "hi", "hinglish"]) {
             await chooseLanguage(page, language);
             for (const width of [320, 390, 768, 1024, 1025, 1440]) {
@@ -451,6 +483,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                     .join("|") === expected.join("|")
                 );
               }, width <= 620);
+              await settleLayout(page);
               const shell = await page.evaluate(() => {
                 const footer = document.querySelector(".site-footer");
                 const mark = footer
@@ -517,7 +550,25 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                 );
               else assert.equal(shell.iconOnly, false);
               const layout = await page.evaluate(() => {
-                const visible = (el) => el.getClientRects().length > 0;
+                const visible = (el) => {
+                  if (el.closest("[hidden], dialog:not([open])")) return false;
+                  for (
+                    let parent = el.parentElement;
+                    parent;
+                    parent = parent.parentElement
+                  ) {
+                    if (
+                      parent.tagName === "DETAILS" &&
+                      !parent.open &&
+                      !parent.querySelector(":scope > summary")?.contains(el)
+                    )
+                      return false;
+                  }
+                  return (
+                    el.getClientRects().length > 0 &&
+                    el.getBoundingClientRect().height > 0
+                  );
+                };
                 const controls = [
                   ...document.querySelectorAll(
                     "input:not([type=checkbox]):not([type=radio]), .app-select__trigger, textarea",
@@ -739,10 +790,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           await trigger.tap();
           await mobile.locator("[role=tooltip]:visible").waitFor();
           await trigger.tap();
-          assert.equal(
-            await mobile.locator("[role=tooltip]:visible").count(),
-            0,
-          );
+          await mobile
+            .locator("[role=tooltip]:visible")
+            .waitFor({ state: "hidden" });
         } finally {
           await touch.close();
         }
