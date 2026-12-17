@@ -1,6 +1,6 @@
-# TradePhal — localization, layout and repository audit
+# TradePhal - localization, layout and repository audit
 
-Reviewed baseline: supplied sellbuyit(1).zip overlaid with TradePhal-Complete-Update-v2.zip. The actual current Git checkout and live deployment were not supplied. This is a patch to that reconstructed baseline, not proof of deployment.
+Reviewed baseline: original project overlaid with TradePhal V2. The actual current Git checkout and live deployment were not supplied. This is a patch to that reconstructed baseline, not proof of deployment.
 
 ## Fixed in V3
 
@@ -25,7 +25,7 @@ Reviewed baseline: supplied sellbuyit(1).zip overlaid with TradePhal-Complete-Up
 | P2 media kit         | Static PDF guidelines, fixed artwork taglines and kit readme are English master assets.                                                                                                                                          | Now PDF link identifies English. Separate translated document editions remain optional, not delivered.                                                                                        |
 | P2 architecture      | `README.md` and `AGENTS.md` contain historical Stage 1–13 notes mixed with current instructions, including old patch-deletion directives and time-specific verification claims.                                                  | Treat earlier stages as history, current source and latest instructions as authoritative. Consolidate historical material separately if desired, preserving financial rationale.              |
 | P2 reports           | Browser Save as PDF uses native print, not direct embedded PDF generation; page-break behavior and Devanagari font coverage depend on device.                                                                                    | Native A4/print check in actual Chrome and Safari. Keep file naming, current logo and privacy boundaries.                                                                                     |
-| P3 brand consistency | `src/reports/cardImage.js` draws the wordmark, not the full leaf symbol. Legacy `sbi-*` CSS classes and storage keys remain internal; hostname is intentionally retained.                                                        | Optional future shared brand symbol renderer; do not rename storage keys or canonical domain blindly.                                                                                         |
+| P3 brand consistency | `src/reports/cardImage.js` draws the wordmark, not the full leaf symbol. At that review, the report classes, storage keys and former hostname had not yet been migrated.                                                         | Optional future shared brand symbol renderer; The subsequent migration updates these together; check current release notes.                                                                   |
 
 ## Verification
 
@@ -39,5 +39,5 @@ Reviewed baseline: supplied sellbuyit(1).zip overlaid with TradePhal-Complete-Up
 
 1. Apply V3 patch to V2; use cumulative package instead if starting from the original upload. Back up the current checkout and review diffs first.
 2. Node 24 LTS: npm ci; npm run verify; npm audit --audit-level=high.
-3. Follow README browser tool setup and run npm run test:browser against local API and preview. Check all routes, 3 languages, long labels, native print, table scrolling, date controls and focus at 320–1440 px and on physical iOS devices.
+3. Follow docs/RELEASE_CHECKLIST.md browser tool setup and run npm run test:browser against local API and preview. Check all routes, 3 languages, long labels, native print, table scrolling, date controls and focus at 320–1440 px and on physical iOS devices.
 4. Deploy to preview then production. Follow docs/SEARCH_INDEXING.md and inspect Google Search Console. No deployment or index submission was performed here.

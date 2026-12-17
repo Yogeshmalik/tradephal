@@ -24,7 +24,7 @@ const keys = [
   "=",
 ];
 const initial = { display: "0", left: null, op: null, fresh: true };
-export default function QuickCalculator() {
+export default function QuickCalculator({ embedded = false }) {
   const { t } = useLanguage();
   const [state, setState] = useState(initial);
   const [copyStatus, setCopyStatus] = useState("");
@@ -74,6 +74,7 @@ export default function QuickCalculator() {
     });
   };
   const keyboard = (event) => {
+    if (embedded && event.key === "Escape") return;
     const key =
       {
         "*": "×",
@@ -91,53 +92,58 @@ export default function QuickCalculator() {
       press(key);
     }
   };
-  return (
+  const body = (
+    <div className="quick-calculator__body" onKeyDown={keyboard}>
+      <p>
+        {t(
+          "Basic arithmetic only. Percent divides the displayed number by 100.",
+        )}
+      </p>
+      <output aria-live="polite" className="quick-calculator__display">
+        {state.display === "Error" ? t("Invalid calculation") : state.display}
+      </output>
+      <div className="quick-calculator__keys">
+        {keys.map((key) => (
+          <button
+            type="button"
+            key={key}
+            aria-label={
+              key === "AC"
+                ? t("Clear calculator")
+                : key === "⌫"
+                  ? t("Delete digit")
+                  : key
+            }
+            onClick={() => press(key)}
+          >
+            {key}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="secondary-action"
+        onClick={async () => {
+          try {
+            await globalThis.navigator.clipboard.writeText(state.display);
+            setCopyStatus("Copied");
+          } catch {
+            setCopyStatus("Select and copy the displayed number manually.");
+          }
+        }}
+        disabled={state.display === "Error"}
+      >
+        {t("Copy result")}
+      </button>
+      <small role="status">{t(copyStatus)}</small>
+    </div>
+  );
+  return embedded ? (
+    body
+  ) : (
     <details className="quick-calculator">
       <summary>{t("Open quick calculator")}</summary>
-      <div className="quick-calculator__body" onKeyDown={keyboard}>
-        <p>
-          {t(
-            "Basic arithmetic only. Percent divides the displayed number by 100.",
-          )}
-        </p>
-        <output aria-live="polite" className="quick-calculator__display">
-          {state.display === "Error" ? t("Invalid calculation") : state.display}
-        </output>
-        <div className="quick-calculator__keys">
-          {keys.map((key) => (
-            <button
-              type="button"
-              key={key}
-              aria-label={
-                key === "AC"
-                  ? t("Clear calculator")
-                  : key === "⌫"
-                    ? t("Delete digit")
-                    : key
-              }
-              onClick={() => press(key)}
-            >
-              {key}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="secondary-action"
-          onClick={async () => {
-            try {
-              await globalThis.navigator.clipboard.writeText(state.display);
-              setCopyStatus("Copied");
-            } catch {
-              setCopyStatus("Select and copy the displayed number manually.");
-            }
-          }}
-          disabled={state.display === "Error"}
-        >
-          {t("Copy result")}
-        </button>
-        <small role="status">{t(copyStatus)}</small>
-      </div>
+      {body}
     </details>
   );
 }

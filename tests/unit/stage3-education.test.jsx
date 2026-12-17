@@ -62,7 +62,7 @@ describe("Stage 3 educational pages", () => {
     expect(screen.getByText("Questions found: 15 / 15")).toBeInTheDocument();
   });
   it("renders Hindi FAQ content using the stored language", () => {
-    globalThis.localStorage.setItem("sellbuyit.language.v1", "hi");
+    globalThis.localStorage.setItem("tradephal.language.v1", "hi");
     show("faq", "/faq");
     expect(
       screen.getByRole("heading", { name: translate("hi", "FAQs") }),

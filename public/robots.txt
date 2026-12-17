@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://sellbuyit.vercel.app/sitemap.xml
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://tradephal.vercel.app/sitemap.xml

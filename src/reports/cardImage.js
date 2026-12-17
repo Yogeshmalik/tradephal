@@ -1,3 +1,4 @@
+import { hostname } from "../content/site.js";
 // Loaded only when the user requests a shareable image.
 function wrapped(ctx, text, x, y, width, lineHeight, maxLines = 5) {
   let line = "",
@@ -31,12 +32,24 @@ export async function makeCard({ title, metrics, time, t }) {
   c.fillRect(0, 0, canvas.width, canvas.height);
   c.fillStyle = "#14222b";
   c.fillRect(40, 40, 920, canvas.height - 80);
+  // The same public SVG is used in the header and footer. Export still works
+  // when the image cannot be decoded (for example on a restricted browser).
+  let brandX = 80;
+  try {
+    const mark = document.createElement("img");
+    mark.src = "/tradephal-mark.svg";
+    await mark.decode();
+    c.drawImage(mark, 80, 76, 80, 80);
+    brandX = 178;
+  } catch {
+    // Keep the text wordmark as a fallback.
+  }
   c.font = "bold 65px system-ui, sans-serif";
   c.fillStyle = "#f5f8fa";
-  c.fillText("Trade", 80, 145);
+  c.fillText("Trade", brandX, 145);
   const w = c.measureText("Trade").width;
   c.fillStyle = "#13d18a";
-  c.fillText("Phal", 80 + w, 145);
+  c.fillText("Phal", brandX + w, 145);
   c.font = "bold 43px system-ui, sans-serif";
   let y = wrapped(c, title, 80, 240, 840, 55, 3) + 22;
   for (const [label, value] of metrics) {
@@ -53,7 +66,7 @@ export async function makeCard({ title, metrics, time, t }) {
   y = wrapped(c, t("Estimate. Not investment advice."), 80, y, 840, 36, 3);
   c.font = "24px system-ui, sans-serif";
   c.fillText(time.label, 80, y + 20);
-  c.fillText("sellbuyit.vercel.app", 80, y + 60);
+  c.fillText(hostname, 80, y + 60);
   return new Promise((resolve, reject) =>
     canvas.toBlob(
       (blob) =>

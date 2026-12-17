@@ -50,7 +50,7 @@
       "destination": "/seo-pages/brand.html"
     },
     {
-      "source": "/((?!api(?:/|$)|assets(?:/|$)|_vercel(?:/|$)|icons(?:/|$)|brand-assets(?:/|$)|404\\.html$|seo-pages(?:/|$)|favicon\\.ico$|favicon\\.svg$|favicon-32\\.png$|apple-touch-icon\\.png$|tradephal-logo\\.svg$|tradephal-mark\\.svg$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$).+)",
+      "source": "/((?!api(?:/|$)|assets(?:/|$)|_vercel(?:/|$)|icons(?:/|$)|brand-assets(?:/|$)|404\\.html$|seo-pages(?:/|$)|favicon\\.ico$|favicon\\.svg$|favicon-32\\.png$|apple-touch-icon\\.png$|tradephal-logo\\.svg$|tradephal-mark\\.svg$|google[a-fA-F0-9]+\\.html$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$).+)",
       "destination": "/404.html"
     }
   ],

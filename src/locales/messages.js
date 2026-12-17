@@ -8,6 +8,28 @@ import { planningMessages } from "./planningMessages.js";
 import { comparisonMessages } from "./comparisonMessages.js";
 import { educationMessages } from "./educationMessages.js";
 export const messages = {
+  "Same-day credits: enter lots in original credit order. Older credits sell first.":
+    [
+      "एक ही दिन जमा हुए शेयरों को मूल जमा क्रम में दर्ज करें। पुराने जमा शेयर पहले बिकते हैं।",
+      "Same-day credits ko original credit order mein enter karein. Purane credits pehle bikte hain.",
+    ],
+  "Review example or saved values before calculating.": [
+    "गणना से पहले उदाहरण या सेव की गई जानकारी जाँचें।",
+    "Calculate karne se pehle example ya saved values check karein.",
+  ],
+  "These values still apply when this section is closed.": [
+    "यह भाग बंद होने पर भी ये मान लागू रहते हैं।",
+    "Section band hone par bhi ye values apply hoti hain.",
+  ],
+  "What is saved?": ["क्या सेव होता है?", "Kya save hota hai?"],
+  "Advanced values apply only while this section is open. Closing it restores simple-mode assumptions.":
+    [
+      "अतिरिक्त मान केवल यह भाग खुला रहने पर लागू होते हैं। इसे बंद करने पर सामान्य मान्यताएँ लागू होंगी।",
+      "Advanced values sirf section khula hone par apply hoti hain. Band karne par simple-mode assumptions wapas aati hain.",
+    ],
+  "More logo variations": ["लोगो के अन्य रूप", "Aur logo variations"],
+  "View all icon sizes": ["आइकन के सभी आकार देखें", "Saare icon sizes dekhein"],
+  Close: ["बंद करें", "Band karein"],
   ...brandMessages,
   ...educationMessages,
   ...comparisonMessages,

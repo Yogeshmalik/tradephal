@@ -1,4 +1,4 @@
-export const origin = "https://sellbuyit.vercel.app";
+export { origin } from "./site.js";
 const sale = {
   title: "Stock Sale Calculator | TradePhal",
   description:

@@ -1,3 +1,4 @@
+import { hostname } from "../content/site.js";
 // Stage 7: display-only derivations of existing API amounts. No rates or tax formulas.
 // Reconcile integer paise rather than floating-point rupees; reject blank/invalid input.
 export function toPaise(value, signed = false) {
@@ -249,7 +250,7 @@ export function calendarEvent(date, type, now = new Date()) {
     "PRODID:-//TradePhal//Trade Review//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    `UID:${uid}@sellbuyit.vercel.app`,
+    `UID:${uid}@${hostname}`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${date.replace(/-/g, "")}`,
     `SUMMARY:TradePhal - ${type}`,

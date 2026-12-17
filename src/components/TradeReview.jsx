@@ -1,3 +1,5 @@
+import MetricGrid from "./MetricGrid.jsx";
+import SaleValueFlow from "./SaleValueFlow.jsx";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../locales/Language.jsx";
@@ -14,19 +16,6 @@ import {
 import CalendarReminder from "./CalendarReminder.jsx";
 import "../styles/trade-review.css";
 
-function Figures({ items }) {
-  const { t } = useLanguage();
-  return (
-    <dl className="review-figures">
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <dt>{t(label)}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 function StatementCheck({ calculation }) {
   const { t } = useLanguage();
   const [entries, setEntries] = useState({});
@@ -80,7 +69,8 @@ function StatementCheck({ calculation }) {
           <small role="alert">{t("Enter a valid signed rupee amount.")}</small>
         ) : (
           expected !== null && (
-            <Figures
+            <MetricGrid
+              className="review-figures"
               items={[
                 [
                   "Expected profit on selected basis",
@@ -154,14 +144,16 @@ function StatementCheck({ calculation }) {
       </p>
       {check.count > 0 && (
         <>
-          <Figures
+          <MetricGrid
+            className="review-figures"
             items={[
               ["Expected for entered lines", rupees(check.expected)],
               ["Actual for entered lines", rupees(check.actual)],
               ["Difference for entered lines", rupees(check.difference)],
             ]}
           />
-          <Figures
+          <MetricGrid
+            className="review-figures"
             items={[
               ...(check.bySide.buy.count
                 ? [
@@ -262,7 +254,8 @@ function PurchasingPower({ review }) {
         </Field>
       </div>
       {result ? (
-        <Figures
+        <MetricGrid
+          className="review-figures"
           items={[
             [
               "Sale proceeds in original purchasing power",
@@ -295,15 +288,11 @@ export default function TradeReview({
   allowStatement = true,
   allowBenchmark = true,
   kind = "sale",
+  showFlow = true,
 }) {
   const { t } = useLanguage();
   const review = moneyReview(calculation);
   if (!review || !review.reconciles) return null;
-  const legend = [
-    ["Selling charges", review.sellFees, "fees"],
-    ["Estimated tax reserve", review.reserve, "tax"],
-    ["After-tax proceeds", review.after, "remaining"],
-  ];
   return (
     <details className="trade-review" aria-label={t("Explain my result")}>
       <summary>{t("Explain my result")}</summary>
@@ -319,7 +308,8 @@ export default function TradeReview({
           "Follow the money from your original purchase to the amount left after selling. The tax reserve is an estimate, not a broker deduction or payment.",
         )}
       </p>
-      <Figures
+      <MetricGrid
+        className="review-figures"
         items={[
           ["Total acquisition cost", rupees(review.acquisitionCost)],
           ["Gross profit / loss before all costs", rupees(review.gross)],
@@ -328,44 +318,11 @@ export default function TradeReview({
           ["Net profit / loss", rupees(review.net)],
         ]}
       />
-      <h4>
-        {t("How your gross sale value is divided")} · {rupees(review.sale)}
-      </h4>
-      {review.flow && (
-        <div className="review-bar" aria-hidden="true">
-          {review.flow.map((width, i) => (
-            <span
-              key={legend[i][2]}
-              className={`review-bar--${legend[i][2]}`}
-              style={{ width: `${width}%` }}
-            />
-          ))}
-        </div>
-      )}
-      <dl className="review-legend">
-        {legend.map(([label, amount, category]) => (
-          <div key={category}>
-            <dt>
-              <span
-                className={`review-dot review-bar--${category}`}
-                aria-hidden="true"
-              />
-              {t(label)}
-            </dt>
-            <dd>{rupees(amount)}</dd>
-          </div>
-        ))}
-      </dl>
-      {!review.flow && (
-        <small>
-          {t(
-            "A proportional bar is unavailable because one or more amounts are negative or do not form a positive sale total.",
-          )}
-        </small>
-      )}
+      {showFlow && <SaleValueFlow calculation={calculation} />}
       <details className="review-section">
         <summary>{t("The real cost of a trade")}</summary>
-        <Figures
+        <MetricGrid
+          className="review-figures"
           items={[
             ["Total trading charges", rupees(review.fees)],
             [

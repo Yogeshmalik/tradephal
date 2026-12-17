@@ -11,8 +11,10 @@ export default function RouteOverview() {
   if (!overview || page.path === "/brand") return null;
   return (
     <section className="route-overview" aria-label={t("About this page")}>
-      <h2>{t(overview[0])}</h2>
-      <p>{t(overview[1])}</p>
+      <details>
+        <summary>{t(overview[0])}</summary>
+        <p>{t(overview[1])}</p>
+      </details>
     </section>
   );
 }

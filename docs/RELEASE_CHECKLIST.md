@@ -30,3 +30,15 @@ Existing design: no dedicated financial database or analytics integration, optio
 The dependency-free checks exercise security boundary behavior and the deployment checker with synthetic built-file fixtures. They are not evidence that the complete React application builds or renders correctly. The current review environment has Node 22.16.0, below the minimum for some locked packages, and dependency installation could not complete. Full Vitest, ESLint, production build, dependency advisories, browser integration, native PDF/install behavior and deployed Vercel checks remain release gates. Record completed local and CI outcomes here or in a release issue before deploying.
 
 Runtime reference: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
+
+## Local browser test setup
+
+After `npm ci` and `npm run build`, install isolated test tools:
+
+```bash
+npm install --prefix .browser-tools --no-package-lock --no-audit --no-fund playwright@1.56.1
+```
+
+Linux/macOS: `.browser-tools/node_modules/.bin/playwright install chromium firefox webkit` (CI may require `--with-deps`). Windows PowerShell: `& .\.browser-tools\node_modules\.bin\playwright.cmd install chromium firefox webkit`.
+
+In separate terminals run `npm start`, `npm run preview -- --port 4173 --strictPort`, and `npm run test:browser`. Tests use local servers and synthetic data. Physical Safari, native print and actual Vercel response checks remain manual release gates.

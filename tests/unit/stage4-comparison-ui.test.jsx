@@ -53,11 +53,11 @@ describe("Stage 4 comparison interface", () => {
       target: { value: "123" },
     });
     expect(
-      globalThis.localStorage.getItem("sellbuyit.trade-inputs.v1"),
+      globalThis.localStorage.getItem("tradephal.trade-inputs.v1"),
     ).toBeNull();
   });
   it("renders the Hindi title and view labels", () => {
-    globalThis.localStorage.setItem("sellbuyit.language.v1", "hi");
+    globalThis.localStorage.setItem("tradephal.language.v1", "hi");
     show();
     expect(
       screen.getByRole("heading", {

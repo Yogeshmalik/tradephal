@@ -7,10 +7,10 @@ const read = (path) =>
 
 test("Stage 10 uses one editable-control baseline and never disables zoom", () => {
   const css = read("src/styles/calculator-layout.css");
-  assert.match(css, /--control-height:\s*46px/);
+  assert.match(css, /--control-height:\s*36px/);
   assert.match(
     css,
-    /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*18px/,
+    /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*var\(--control-font-size\)/,
   );
   assert.match(css, /height:\s*var\(--control-height\)/);
   for (const name of [

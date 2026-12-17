@@ -2,13 +2,13 @@
 .draft-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 18px;
+  gap: 6px;
+  margin: 8px 0 12px;
 }
 .secondary-action {
   width: auto;
   margin: 0;
-  padding: 9px 12px;
+  padding: 6px 10px;
   color: #d6dbe2;
   background: #17232d;
   border: 1px solid #344250;
@@ -22,9 +22,9 @@
 .field-help {
   display: inline-grid;
   place-items: center;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -161,4 +161,12 @@ summary:focus-visible {
   display: block;
   margin-top: 8px;
   color: #aab6c2;
+}
+
+@media (any-pointer: coarse) {
+  .field-help {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
 }

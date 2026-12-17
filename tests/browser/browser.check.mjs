@@ -1,17 +1,17 @@
 // Local integration tests (synthetic inputs only). Start API and Vite preview first.
-// Install isolated browser tools as documented in README, then npm run test:browser.
+// Install isolated browser tools as documented in docs/RELEASE_CHECKLIST.md, then npm run test:browser.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { translate } from "../../src/locales/translate.js";
 const t = (key) => translate("en", key);
-const base = process.env.SBI_TEST_URL || "http://127.0.0.1:4173";
+const base = process.env.TRADEPHAL_TEST_URL || "http://127.0.0.1:4173";
 const url = new URL(base);
 if (!["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))
   throw new Error("Browser tests run against local servers only.");
 const modulePath =
-  process.env.SBI_PLAYWRIGHT_MODULE ||
+  process.env.TRADEPHAL_PLAYWRIGHT_MODULE ||
   ".browser-tools/node_modules/playwright/index.mjs";
 const playwright = await import(pathToFileURL(resolve(modulePath)).href);
 const routes = [
@@ -98,7 +98,11 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           for (const width of [320, 390, 768, 1024, 1440]) {
             await page.setViewportSize({ width, height: 900 });
             const layout = await page.locator(".brand-page").evaluate((el) => {
-              const cards = [...el.querySelectorAll(".brand-asset")];
+              const cards = [...el.querySelectorAll(".brand-asset")].filter(
+                (card) =>
+                  card.getClientRects().length &&
+                  card.getBoundingClientRect().height > 0,
+              );
               const groups = new Map();
               for (const card of cards) {
                 const r = card.getBoundingClientRect();
@@ -173,8 +177,11 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         // Exercise the print component without opening an OS dialog. Native PDF saving is a manual check.
         await page.evaluate(() => {
           globalThis.print = () => {
-            const sheet = document.querySelector(".sbi-report-sheet");
-            if (!sheet || !document.body.classList.contains("sbi-printing"))
+            const sheet = document.querySelector(".tradephal-report-sheet");
+            if (
+              !sheet ||
+              !document.body.classList.contains("tradephal-printing")
+            )
               throw new Error("Missing print sheet");
             document.body.dataset.testPrint = sheet.textContent.includes(
               "TradePhal",
@@ -194,7 +201,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           await page.locator("body").getAttribute("data-test-print"),
           "ready",
         );
-        assert.equal(await page.locator("body.sbi-printing").count(), 0);
+        assert.equal(await page.locator("body.tradephal-printing").count(), 0);
         const csv = page.waitForEvent("download");
         await page
           .getByRole("button", { name: t("Download CSV"), exact: true })
@@ -221,7 +228,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         assert.match((await image).suggestedFilename(), /TradePhal.*\.png$/i);
         // An upgrade removes old history and ignores old scenario URLs.
         await page.evaluate(() => {
-          localStorage.setItem("sellbuyit.scenario-history.v1", "obsolete");
+          localStorage.setItem("tradephal.scenario-history.v1", "obsolete");
         });
         await page.goto(`${base}/calculator#scenario=%7B%7D`);
         await page.reload();
@@ -232,7 +239,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         );
         assert.equal(
           await page.evaluate(() =>
-            localStorage.getItem("sellbuyit.scenario-history.v1"),
+            localStorage.getItem("tradephal.scenario-history.v1"),
           ),
           null,
         );
@@ -242,6 +249,17 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page.locator(".mobile-nav-toggle").click();
         await page
           .locator("#primary-navigation")
+          .getByRole("link", { name: "Compare", exact: true })
+          .click();
+        await page.locator(".comparison-page h1").waitFor();
+        assert.equal(
+          await page
+            .locator(".mobile-nav-toggle")
+            .getAttribute("aria-expanded"),
+          "false",
+        );
+        await page
+          .locator(".site-footer__resources")
           .getByRole("link", { name: "FAQs", exact: true })
           .click();
         await page
@@ -306,6 +324,24 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           viewport: { width: 1440, height: 900 },
         });
         await page.goto(`${base}/calculator`);
+        const tools = page.locator(".tools-trigger");
+        const drawer = page.locator(".tools-dialog");
+        await tools.click();
+        await drawer.waitFor({ state: "visible" });
+        for (const key of ["2", "+", "3", "="]) {
+          await drawer.getByRole("button", { name: key, exact: true }).click();
+        }
+        assert.equal(await drawer.locator("output").textContent(), "5");
+        await page.keyboard.press("Escape");
+        await drawer.waitFor({ state: "hidden" });
+        assert.equal(
+          await tools.evaluate((el) => document.activeElement === el),
+          true,
+        );
+        await tools.click();
+        assert.equal(await drawer.locator("output").textContent(), "5");
+        await page.keyboard.press("Escape");
+        await drawer.waitFor({ state: "hidden" });
         const help = page.locator(".field-help").first();
         await help.waitFor({ state: "visible" });
         const tipId = await help.getAttribute("aria-describedby");
@@ -333,6 +369,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           "/trade-planning",
           "/compare",
           "/faq",
+          "/sell-or-wait",
+          "/how-it-works",
+          "/brand",
         ]) {
           await page.goto(`${base}${route}`);
           await page.locator("main h1").first().waitFor({ state: "visible" });
@@ -347,11 +386,26 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                     "input:not([type=checkbox]):not([type=radio]), select, textarea",
                   ),
                 ].filter(visible);
+                const touch = globalThis.matchMedia(
+                  "(max-width: 980px), (any-pointer: coarse)",
+                ).matches;
+                const font =
+                  touch ||
+                  globalThis.CSS.supports("-webkit-touch-callout", "none")
+                    ? 16
+                    : 14;
+                const height = touch ? 44 : 36;
                 const undersized = controls
                   .filter(
                     (el) =>
-                      parseFloat(getComputedStyle(el).fontSize) < 18 ||
-                      el.getBoundingClientRect().height < 45,
+                      Math.abs(
+                        parseFloat(getComputedStyle(el).fontSize) - font,
+                      ) > 0.1 ||
+                      (el.tagName !== "TEXTAREA" &&
+                        Math.abs(el.getBoundingClientRect().height - height) >
+                          0.5) ||
+                      (el.tagName === "TEXTAREA" &&
+                        el.getBoundingClientRect().height < 76),
                   )
                   .map((el) => el.id || el.tagName);
                 const misaligned = [];

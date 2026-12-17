@@ -36,6 +36,19 @@ export async function checkBuild(
       html.includes(`href="${origin + page.path}"`),
       `canonical: ${route}`,
     );
+    for (const property of ["og:image", "twitter:image"]) {
+      const tag = html.match(
+        new RegExp(
+          `<meta\\s+(?:name|property)="${property}"\\s+content="([^"]+)"`,
+          "i",
+        ),
+      );
+      assert.equal(
+        tag?.[1],
+        origin + "/icons/social-preview.png",
+        `${route}: ${property}`,
+      );
+    }
     assert.doesNotMatch(html, /(?:src|href)=["']\/src\//i, route);
     for (const match of html.matchAll(
       /<(?:script|link|img)\b[^>]*?\b(?:src|href)=["'](\/[^"'#?]+)["']/gi,
@@ -61,7 +74,24 @@ export async function checkBuild(
   const sitemap = await readFile(await file("/sitemap.xml"), "utf8");
   for (const [, page] of Object.entries(pages))
     assert.ok(sitemap.includes(`<loc>${origin + page.path}</loc>`), page.path);
-  await file("/robots.txt");
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (m) => m[1],
+  );
+  assert.deepEqual(
+    new Set(locations),
+    new Set(Object.values(pages).map((page) => origin + page.path)),
+  );
+  assert.equal(
+    locations.length,
+    new Set(locations).size,
+    "Duplicate sitemap URLs",
+  );
+  const robots = await readFile(await file("/robots.txt"), "utf8");
+  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+  assert.match(
+    robots,
+    /User-agent: OAI-SearchBot\s+Allow: \/\s+Disallow: \/api\//,
+  );
   assert.match(
     await readFile(await file("/404.html"), "utf8"),
     /noindex, follow/,

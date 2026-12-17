@@ -63,7 +63,7 @@
 .report-image-options fieldset {
   margin-top: 8px;
 }
-.sbi-report-sheet {
+.tradephal-report-sheet {
   display: none;
 }
 @media print {
@@ -71,17 +71,17 @@
     size: A4;
     margin: 14mm 12mm;
   }
-  html.sbi-printing,
-  body.sbi-printing {
+  html.tradephal-printing,
+  body.tradephal-printing {
     background: #fff !important;
     color: #111827 !important;
     display: block !important;
     min-height: 0 !important;
   }
-  body.sbi-printing > #root {
+  body.tradephal-printing > #root {
     display: none !important;
   }
-  body.sbi-printing > .sbi-report-sheet {
+  body.tradephal-printing > .tradephal-report-sheet {
     display: block !important;
     background: white !important;
     color: #111827 !important;
@@ -99,13 +99,13 @@
     -webkit-print-color-adjust: exact;
     overflow: visible !important;
   }
-  .sbi-report-sheet header {
+  .tradephal-report-sheet header {
     border-bottom: 2px solid #15803d;
     margin-bottom: 10pt;
     padding-bottom: 8pt;
     position: static;
   }
-  .sbi-report-sheet .report-brand {
+  .tradephal-report-sheet .report-brand {
     display: flex;
     align-items: center;
     gap: 8pt;
@@ -113,19 +113,19 @@
     color: #111827;
     letter-spacing: -0.6pt;
   }
-  .sbi-report-sheet .report-brand span {
+  .tradephal-report-sheet .report-brand span {
     color: #0b6b4f;
   }
-  .sbi-report-sheet .report-brand-tagline {
+  .tradephal-report-sheet .report-brand-tagline {
     font-size: 10pt;
     color: #475569;
   }
-  .sbi-report-sheet h1 {
+  .tradephal-report-sheet h1 {
     font-size: 18pt;
     margin: 5pt 0;
     color: #111827;
   }
-  .sbi-report-sheet h2 {
+  .tradephal-report-sheet h2 {
     font-size: 12pt;
     margin: 14pt 0 5pt;
     color: #1d4ed8;
@@ -133,14 +133,14 @@
     page-break-after: avoid;
     overflow-wrap: anywhere;
   }
-  .sbi-report-sheet p {
+  .tradephal-report-sheet p {
     margin: 4pt 0;
     color: #334155;
   }
-  .sbi-report-sheet .report-notice {
+  .tradephal-report-sheet .report-notice {
     font-size: 9pt;
   }
-  .sbi-report-sheet table {
+  .tradephal-report-sheet table {
     display: table !important;
     overflow: visible !important;
     width: 100%;
@@ -151,15 +151,15 @@
     color: #111827;
     font-size: 9pt;
   }
-  .sbi-report-sheet table thead {
+  .tradephal-report-sheet table thead {
     display: table-header-group;
   }
-  .sbi-report-sheet table tr {
+  .tradephal-report-sheet table tr {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .sbi-report-sheet table th,
-  .sbi-report-sheet table td {
+  .tradephal-report-sheet table th,
+  .tradephal-report-sheet table td {
     position: static !important;
     background: #fff;
     color: #111827;
@@ -171,23 +171,23 @@
     overflow-wrap: anywhere;
     word-break: normal;
   }
-  .sbi-report-sheet table thead th {
+  .tradephal-report-sheet table thead th {
     background: #eaf3f0;
     color: #14532d;
     font-weight: 700;
   }
-  .sbi-report-sheet table td.report-source,
-  .sbi-report-sheet a.report-source {
+  .tradephal-report-sheet table td.report-source,
+  .tradephal-report-sheet a.report-source {
     color: #1d4ed8;
   }
-  .sbi-report-sheet table td.report-positive {
+  .tradephal-report-sheet table td.report-positive {
     color: #15803d;
     font-weight: 700;
   }
-  .sbi-report-sheet table td.report-negative {
+  .tradephal-report-sheet table td.report-negative {
     color: #b91c1c;
   }
-  .sbi-report-sheet footer {
+  .tradephal-report-sheet footer {
     color: #475569;
     border-top: 1px solid #d1d5db;
     margin-top: 10pt;

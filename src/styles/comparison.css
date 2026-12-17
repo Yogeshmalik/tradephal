@@ -3,7 +3,7 @@
   overflow-wrap: anywhere;
 }
 .comparison-panel {
-  margin-top: 24px;
+  margin-top: 14px;
   min-width: 0;
 }
 .comparison-panel p,
@@ -14,8 +14,8 @@
 .comparison-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0 0;
+  gap: 6px;
+  margin: 12px 0 0;
 }
 .comparison-tabs button {
   width: auto;
@@ -27,8 +27,8 @@
 }
 .comparison-grid {
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  margin: 18px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  margin: 10px 0;
 }
 .comparison-table {
   overflow-x: auto;
@@ -51,7 +51,7 @@
 }
 .comparison-table th,
 .comparison-table td {
-  padding: 12px;
+  padding: 9px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid #344250;
@@ -106,7 +106,7 @@
 .comparison-details summary {
   cursor: pointer;
   color: #8ddcf7;
-  min-height: 44px;
+  min-height: var(--control-height);
 }
 .comparison-details dl {
   margin: 12px 0;
@@ -128,34 +128,19 @@
 .comparison-notice {
   margin: 24px 0;
 }
-.comparison-statutory {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 12px;
-}
-.comparison-statutory div {
-  background: #0b1118;
-  border: 1px solid #344250;
-  padding: 12px;
-  border-radius: 6px;
-}
-.comparison-statutory dd {
-  margin: 6px 0 0;
-  font-weight: 700;
-}
 
 .comparison-tax-context {
   min-width: 0;
   max-width: 100%;
   border: 1px solid #344250;
   border-radius: 6px;
-  padding: 12px;
+  padding: 9px;
   margin: 14px 0;
 }
 .comparison-tax-context summary {
   cursor: pointer;
   color: #d6dbe2;
-  min-height: 36px;
+  min-height: var(--control-height);
 }
 
 /* Narrow comparison forms do not need multi-column subgrid alignment.
@@ -163,7 +148,7 @@
    Keep the page fluid; only the comparison table scrolls horizontally. */
 @media (max-width: 620px) {
   .comparison-panel {
-    padding: 16px;
+    padding: 12px;
   }
   .comparison-panel form {
     min-width: 0;
@@ -187,4 +172,18 @@
   .comparison-statutory > div {
     min-width: 0;
   }
+}
+
+.comparison-table--compact table {
+  min-width: 690px;
+}
+.comparison-table--compact th,
+.comparison-table--compact td {
+  min-width: 92px;
+}
+.comparison-table--compact .comparison-details {
+  min-width: 120px;
+}
+.comparison-table--compact .comparison-details[open] {
+  min-width: min(340px, 75vw);
 }

@@ -10,20 +10,22 @@
 @import "./styles/calculator-experience.css";
 
 @import "./styles/reliability.css";
+@import "./styles/compact-workspace.css";
 
 /* Shared, visible page summaries also rendered in static HTML. */
 .route-overview {
   width: calc(100% - 32px);
   max-width: 1050px;
-  margin: 24px auto;
-  padding: 16px;
+  margin: 6px auto;
+  padding: 6px 12px;
   border-top: 1px solid #344250;
   color: #bdcbd4;
   line-height: 1.65;
 }
-.route-overview h2 {
+.route-overview h2,
+.route-overview summary {
   color: #f3f7f9;
-  font-size: 1.15rem;
+  font-size: 0.86rem;
 }
 .route-overview a {
   color: #8ce6c1;

@@ -1,7 +1,7 @@
 {
   "name": "tradephal",
   "version": "1.0.0",
-  "description": "",
+  "description": "Indian equity delivery calculators for estimated net profit, brokerage, charges and capital gains tax.",
   "private": true,
   "type": "module",
   "scripts": {
@@ -23,7 +23,14 @@
     "check:build": "node scripts/check-build.mjs",
     "verify": "npm run test && npm run lint && npm run typecheck && npm run build && npm run check:build && npm run check:bundle && npm run check:rules"
   },
-  "keywords": [],
+  "keywords": [
+    "india",
+    "stock-market",
+    "equity-delivery",
+    "brokerage-calculator",
+    "capital-gains",
+    "profit-calculator"
+  ],
   "dependencies": {
     "cors": "^2.8.6",
     "decimal.js": "^10.6.0",
@@ -49,5 +56,6 @@
   },
   "engines": {
     "node": "24.x"
-  }
+  },
+  "homepage": "https://tradephal.vercel.app/"
 }

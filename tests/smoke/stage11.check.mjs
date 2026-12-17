@@ -71,7 +71,7 @@ test("Stage 11 main result retains warnings, totals, full breakdown and one expl
   assert.match(results, /<details className="audit result-breakdown">/);
   assert.match(results, /<ResultRows calculation=\{calculation\}/);
   assert.match(results, /transaction\.sources/);
-  assert.equal((results.match(/<TradeReview /g) || []).length, 1);
+  assert.equal((results.match(/<TradeReview\s/g) || []).length, 1);
   assert.doesNotMatch(results, /TradeInsights/);
   assert.match(review, /<details className="trade-review"/);
   assert.match(review, /<summary>\{t\("Explain my result"\)\}<\/summary>/);

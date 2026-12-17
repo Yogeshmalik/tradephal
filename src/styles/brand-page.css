@@ -2,9 +2,10 @@
 .brand-page {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(18px, 4vw, 48px);
+  padding: clamp(14px, 3vw, 30px);
   display: grid;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 .brand-page section {
   min-width: 0;
@@ -26,9 +27,10 @@
   line-height: 1.65;
 }
 .brand-hero {
+  min-width: 0;
   background: #0b151c;
   border: 1px solid #344250;
-  padding: clamp(20px, 4vw, 48px);
+  padding: clamp(16px, 3vw, 30px);
   border-radius: 16px;
 }
 .brand-hero img {

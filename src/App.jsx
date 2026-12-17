@@ -1,3 +1,4 @@
+import ToolsDrawer from "./components/ToolsDrawer.jsx";
 import { useLanguage } from "./locales/Language.jsx";
 import {
   BrowserRouter,
@@ -52,8 +53,6 @@ const navigation = [
   ["/maximum-buy-price", "Maximum Buy"],
   ["/trade-planning", "Trade Planning", ["/sell-or-wait"]],
   ["/compare", "Compare"],
-  ["/how-it-works", "How It Works"],
-  ["/faq", "FAQs"],
 ];
 function SiteHeader() {
   const { t, language, setLanguage } = useLanguage();
@@ -85,6 +84,7 @@ function SiteHeader() {
           <option value="hi">हिन्दी</option>
           <option value="hinglish">Hinglish</option>
         </select>
+        <ToolsDrawer onOpen={closeMobileNav} />
         <button
           className="mobile-nav-toggle"
           ref={menuButton}

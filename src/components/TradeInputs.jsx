@@ -213,6 +213,11 @@ function Inputs({
         }}
       >
         <summary>{t("Advanced estimation inputs")}</summary>
+        <p className="advanced-note">
+          {t(
+            "Advanced values apply only while this section is open. Closing it restores simple-mode assumptions.",
+          )}
+        </p>
         <div className="advanced-grid">
           {values.holdingType !== "mixed" && (
             <Field

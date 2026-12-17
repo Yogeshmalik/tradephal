@@ -3,7 +3,7 @@ import { BSE_CATEGORIES } from "./bseCategories.js";
 
 // Explicit opt-in only. Keep results, dates, tax details and target settings out
 // of persistent storage so they cannot become stale or be exposed on this device.
-const key = "sellbuyit.trade-inputs.v1";
+const key = "tradephal.trade-inputs.v1";
 const choices = {
   broker: BROKER_IDS,
   exchange: ["NSE", "BSE"],

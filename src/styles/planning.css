@@ -1,6 +1,6 @@
 /* Stage 5 uses existing panels, fields and dark theme; tables scroll independently. */
 .planning-panel {
-  margin-top: 24px;
+  margin-top: 14px;
   min-width: 0;
 }
 .planning-panel p,
@@ -11,13 +11,13 @@
   overflow-wrap: anywhere;
 }
 .planning-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  margin: 10px 0;
 }
 .planning-lot {
   min-width: 0;
-  margin: 14px 0;
-  padding: 14px;
+  margin: 10px 0;
+  padding: 10px;
   border: 1px solid #344250;
   border-radius: 8px;
 }
@@ -29,42 +29,18 @@
 .planning-outcome {
   min-width: 0;
   border: 1px solid #344250;
-  padding: 14px;
-  margin: 16px 0;
+  padding: 10px;
+  margin: 10px 0;
   border-radius: 8px;
 }
 .planning-context > summary,
 .planning-panel > details > summary,
 .planning-outcome > details > summary {
-  min-height: 44px;
+  min-height: var(--control-height);
   display: list-item;
   cursor: pointer;
   color: #8ddcf7;
-  padding: 10px 0;
-}
-.planning-figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-.planning-figures > div {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #344250;
-  background: #0b1118;
-  border-radius: 6px;
-}
-.planning-figures dt {
-  color: #b9c5ce;
-  font-size: 0.85rem;
-}
-.planning-figures dd {
-  margin: 6px 0 0;
-  font-weight: 700;
-  color: #f3f4f6;
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
+  padding: 6px 0;
 }
 .planning-table {
   max-width: 100%;
@@ -78,7 +54,7 @@
 }
 .planning-table th,
 .planning-table td {
-  padding: 12px;
+  padding: 9px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid #344250;
@@ -104,7 +80,7 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .planning-actions button {
   width: auto;
@@ -115,7 +91,7 @@
 }
 @media (max-width: 620px) {
   .planning-panel {
-    padding: 16px;
+    padding: 12px;
   }
   .planning-lot,
   .planning-outcome {

@@ -81,10 +81,22 @@ export default function BrandPage() {
           )}
         </p>
         <div className="brand-grid">
-          {brandLogos.map((item) => (
-            <AssetCard key={item[1]} item={item} png />
-          ))}
+          {brandLogos
+            .filter((_, i) => i === 0 || i === 2)
+            .map((item) => (
+              <AssetCard key={item[1]} item={item} png />
+            ))}
         </div>
+        <details className="compact-disclosure brand-variants">
+          <summary>{t("More logo variations")}</summary>
+          <div className="brand-grid">
+            {brandLogos
+              .filter((_, i) => i !== 0 && i !== 2)
+              .map((item) => (
+                <AssetCard key={item[1]} item={item} png />
+              ))}
+          </div>
+        </details>
       </section>
       <section>
         <h2>{t("Symbols and micro marks")}</h2>
@@ -101,13 +113,16 @@ export default function BrandPage() {
       </section>
       <section>
         <h2>{t("App icons, favicons and social assets")}</h2>
-        <div className="brand-icon-list">
-          {brandIcons.map(([name, url]) => (
-            <a key={url} href={url} download>
-              {t(name)} <span aria-hidden="true">↓</span>
-            </a>
-          ))}
-        </div>
+        <details className="compact-disclosure">
+          <summary>{t("View all icon sizes")}</summary>
+          <div className="brand-icon-list">
+            {brandIcons.map(([name, url]) => (
+              <a key={url} href={url} download>
+                {t(name)} <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </div>
+        </details>
       </section>
       <section>
         <h2>{t("Colour palette")}</h2>

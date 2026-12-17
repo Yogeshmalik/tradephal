@@ -39,28 +39,39 @@ function show() {
 describe("Stage 6 report controls", () => {
   it("prints the originating report directly and keeps image fields opt-in", () => {
     const print = vi.spyOn(globalThis, "print").mockImplementation(() => {
-      const sheet = document.body.querySelector(".sbi-report-sheet");
+      const sheet = document.body.querySelector(".tradephal-report-sheet");
       expect(sheet).toHaveTextContent("₹1000.01");
       expect(sheet).toHaveTextContent("test-v1");
       expect(sheet).toHaveTextContent("TradePhal");
       expect(sheet.querySelector(".report-brand svg")).toBeInTheDocument();
       expect(document.title).toMatch(/^TradePhal-/);
-      expect(document.body).toHaveClass("sbi-printing");
+      expect(document.body).toHaveClass("tradephal-printing");
     });
     show();
-    fireEvent.click(screen.getByRole("button", { name: "Reports and sharing" }));
-    expect(screen.queryByRole("button", { name: "Create link" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Save scenario file" })).not.toBeInTheDocument();
-    expect(screen.getByText("Shareable image").closest("details").open).toBe(false);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Reports and sharing" }),
+    );
+    expect(
+      screen.queryByRole("button", { name: "Create link" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Save scenario file" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Shareable image").closest("details").open).toBe(
+      false,
+    );
     fireEvent.click(screen.getByText("Shareable image"));
-    for (const box of screen.getAllByRole("checkbox")) expect(box).not.toBeChecked();
-    fireEvent.click(screen.getByRole("button", { name: "Print / Save as PDF" }));
+    for (const box of screen.getAllByRole("checkbox"))
+      expect(box).not.toBeChecked();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Print / Save as PDF" }),
+    );
     expect(print).toHaveBeenCalledOnce();
     globalThis.dispatchEvent(new globalThis.Event("afterprint"));
-    expect(document.body).not.toHaveClass("sbi-printing");
+    expect(document.body).not.toHaveClass("tradephal-printing");
   });
   it("localizes the export controls", () => {
-    globalThis.localStorage.setItem("sellbuyit.language.v1", "hi");
+    globalThis.localStorage.setItem("tradephal.language.v1", "hi");
     show();
     expect(
       screen.getByRole("button", {

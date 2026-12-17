@@ -2,7 +2,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { origin, pages } from "../src/content/pageMetadata.js";
+import { pages } from "../src/content/pageMetadata.js";
+import { origin, siteName } from "../src/content/site.js";
 import {
   routeOverview,
   primaryLinks,
@@ -30,6 +31,8 @@ export function renderMetadata(html, page) {
     "og:title": page.title,
     "og:description": page.description,
     "og:url": origin + page.path,
+    "og:image": origin + "/icons/social-preview.png",
+    "twitter:image": origin + "/icons/social-preview.png",
     "twitter:title": page.title,
     "twitter:description": page.description,
   })) {
@@ -82,7 +85,8 @@ export async function generateSeo(directory = "dist") {
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "TradePhal",
+    name: siteName,
+    inLanguage: "en-IN",
     url: origin + "/",
     description: pages["/"].description,
   });
@@ -113,7 +117,7 @@ export async function generateSeo(directory = "dist") {
   );
   await writeFile(
     resolve(directory, "robots.txt"),
-    `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`,
   );
   console.log(
     `Generated ${Object.keys(pages).length - 1} route-specific HTML metadata shells.`,

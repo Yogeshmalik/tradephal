@@ -14,7 +14,10 @@ import { origin } from "../content/pageMetadata.js";
 
 function PrintSheet({ report, t }) {
   return (
-    <article className="sbi-report-sheet" lang={document.documentElement.lang}>
+    <article
+      className="tradephal-report-sheet"
+      lang={document.documentElement.lang}
+    >
       <header>
         <div className="report-brand">
           <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
@@ -124,11 +127,11 @@ function printReport(report) {
     /\.pdf$/,
     "",
   );
-  document.body.classList.add("sbi-printing");
-  document.documentElement.classList.add("sbi-printing");
+  document.body.classList.add("tradephal-printing");
+  document.documentElement.classList.add("tradephal-printing");
   const restore = () => {
-    document.body.classList.remove("sbi-printing");
-    document.documentElement.classList.remove("sbi-printing");
+    document.body.classList.remove("tradephal-printing");
+    document.documentElement.classList.remove("tradephal-printing");
     if (
       document.title ===
       reportFilename(report.kind, report.time, "pdf").replace(/\.pdf$/, "")

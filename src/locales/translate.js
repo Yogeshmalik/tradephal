@@ -1,6 +1,6 @@
 import { plainLanguageMessages } from "./plainLanguageMessages.js";
 import { messages } from "./messages.js";
-const key = "sellbuyit.language.v1";
+const key = "tradephal.language.v1";
 const supported = ["en", "hi", "hinglish"];
 export function translate(language, text) {
   if (typeof text !== "string") return text;

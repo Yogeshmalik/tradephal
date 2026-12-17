@@ -1,3 +1,4 @@
+import PageHeading from "../components/PageHeading.jsx";
 import ReportActions from "../reports/ReportActions.jsx";
 import { displayValue } from "../reports/reportModel.js";
 import { useLanguage } from "../locales/Language.jsx";
@@ -11,8 +12,6 @@ import {
 import { Field } from "../components/FormField.jsx";
 import Inputs from "../components/TradeInputs.jsx";
 import Results from "../components/Results.jsx";
-import QuickCalculator from "../components/QuickCalculator.jsx";
-import PageGuide from "../components/PageGuide.jsx";
 import {
   toFieldErrors,
   friendlyNetworkError,
@@ -247,47 +246,46 @@ function Calculator({ kind = "sale" }) {
 
   return (
     <main>
-      <header className="page-title">
-        <p>{t("INDIAN EQUITY - DELIVERY")}</p>
-        <h1>{titles[kind][0]}</h1>
-        <p>{titles[kind][1]}</p>
-      </header>
+      <PageHeading
+        eyebrow={t("INDIAN EQUITY - DELIVERY")}
+        title={titles[kind][0]}
+        description={titles[kind][1]}
+      />
       <div className="workspace">
         <form className="panel" onSubmit={submit} noValidate>
-          <h2>{kind === "sale" ? t("Trade details") : t("Required inputs")}</h2>
-          <p>
-            <small>
-              {t(
-                "Review prefilled values (examples or saved inputs) before calculating. For an older purchase, enter actual expenses in Advanced estimation inputs.",
-              )}
-            </small>
-          </p>
-
-          <div className="draft-actions">
-            <button
-              type="button"
-              className="secondary-action"
-              onClick={() => replaceDraft(false)}
-            >
-              {t("Reset inputs")}
-            </button>
-            <button
-              type="button"
-              className="secondary-action"
-              onClick={() => replaceDraft(true)}
-            >
-              {t("Load example")}
-            </button>
-            {undo && (
+          <div className="panel-heading">
+            <h2>
+              {kind === "sale" ? t("Trade details") : t("Required inputs")}
+            </h2>
+            <div className="draft-actions action-toolbar">
               <button
                 type="button"
                 className="secondary-action"
-                onClick={undoDraft}
+                onClick={() => replaceDraft(false)}
               >
-                {t("Undo reset / example")}
+                {t("Reset inputs")}
               </button>
-            )}
+              <button
+                type="button"
+                className="secondary-action"
+                onClick={() => replaceDraft(true)}
+              >
+                {t("Load example")}
+              </button>
+              {undo && (
+                <button
+                  type="button"
+                  className="secondary-action"
+                  onClick={undoDraft}
+                >
+                  {t("Undo reset / example")}
+                </button>
+              )}
+            </div>
           </div>
+          <p className="prefill-notice">
+            {t("Review example or saved values before calculating.")}
+          </p>
           {kind === "target" && (
             <div className="target-settings">
               <Field
@@ -403,11 +401,17 @@ function Calculator({ kind = "sale" }) {
               />
               {t("Remember trade inputs on this device")}
             </label>
-            <small id="remember-inputs-note">
-              {t(
-                "Saves broker, trade prices, quantities and order counts on this browser only. Use on a private device. Dates, tax details, targets and results are not saved. Review your entries before calculating. Uncheck to delete saved inputs.",
-              )}
-            </small>
+            <details
+              className="compact-disclosure remember-inputs__info"
+              id="remember-inputs-note"
+            >
+              <summary>{t("What is saved?")}</summary>
+              <small>
+                {t(
+                  "Saves broker, trade prices, quantities and order counts on this browser only. Use on a private device. Dates, tax details, targets and results are not saved. Review your entries before calculating. Uncheck to delete saved inputs.",
+                )}
+              </small>
+            </details>
             {storageError && <small role="status">{t(storageError)}</small>}
           </div>
 
@@ -468,8 +472,6 @@ function Calculator({ kind = "sale" }) {
           ]}
         />
       )}
-      <PageGuide kind={kind} />
-      <QuickCalculator />
     </main>
   );
 }

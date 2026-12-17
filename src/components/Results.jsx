@@ -1,3 +1,6 @@
+import { moneyReview } from "../utils/tradeReview.js";
+import MetricGrid from "./MetricGrid.jsx";
+import SaleValueFlow from "./SaleValueFlow.jsx";
 import { useLanguage } from "../locales/Language.jsx";
 import { lazy, Suspense } from "react";
 import { rupees, pct } from "../utils/formatters.js";
@@ -11,6 +14,30 @@ function Results({ data, kind }) {
   if (!data)
     return (
       <aside className="empty">
+        <svg
+          className="empty-illustration"
+          viewBox="0 0 80 64"
+          width="80"
+          height="64"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect
+            x="8"
+            y="6"
+            width="64"
+            height="52"
+            rx="8"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path
+            d="M20 45V33M32 45V25M44 45V38M56 45V18"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </svg>
         <span>{t("Calculation output")}</span>
         <p>{t("Enter the required trade details to generate an estimate.")}</p>
       </aside>
@@ -34,22 +61,36 @@ function Results({ data, kind }) {
               {t("effective net return")}
             </small>
           </div>
-          <div className="summary">
-            <span>{t("Estimated broker proceeds (before income tax)")}</span>
-            <b>{rupees(calculation.result.brokerProceeds)}</b>
-            <span>{t("Estimated income tax to reserve")}</span>
-            <b>{rupees(calculation.tax.totalTax)}</b>
-            <span>{t("Money left after tax reserve")}</span>
-            <b>{rupees(calculation.result.afterTaxProceeds)}</b>
-            <span>{t("Total charges")}</span>
-            <b>{rupees(calculation.charges.total)}</b>
-            <span>{t("Break-even selling price")}</span>
-            <b>
-              {calculation.result.breakEvenPrice == null
-                ? t("Not found within supported range")
-                : rupees(calculation.result.breakEvenPrice)}
-            </b>
-          </div>
+          <MetricGrid
+            items={[
+              [
+                "Break-even selling price",
+                calculation.result.breakEvenPrice == null
+                  ? t("Not found within supported range")
+                  : rupees(calculation.result.breakEvenPrice),
+              ],
+              [
+                "Estimated broker proceeds (before income tax)",
+                calculation.result.brokerProceeds,
+                rupees,
+              ],
+              ["Total charges", calculation.charges.total, rupees],
+              ...(!moneyReview(calculation)?.reconciles
+                ? [
+                    [
+                      "Estimated income tax to reserve",
+                      calculation.tax.totalTax,
+                      rupees,
+                    ],
+                    [
+                      "Money left after tax reserve",
+                      calculation.result.afterTaxProceeds,
+                      rupees,
+                    ],
+                  ]
+                : []),
+            ]}
+          />
         </>
       ) : (
         <>
@@ -70,19 +111,26 @@ function Results({ data, kind }) {
                   )}
             </small>
           </div>
-          <div className="summary">
-            <span>{t("Estimated net profit at this price")}</span>
-            <b>{rupees(calculation.result.netProfit)}</b>
-            <span>{t("Effective net return")}</span>
-            <b>{pct(calculation.result.returnPercentage)}</b>
-            <span>{t("Total charges")}</span>
-            <b>{rupees(calculation.charges.total)}</b>
-            <span>{t("Estimated tax")}</span>
-            <b>{rupees(calculation.tax.totalTax)}</b>
-          </div>
+          <MetricGrid
+            items={[
+              [
+                "Estimated net profit at this price",
+                calculation.result.netProfit,
+                rupees,
+              ],
+              [
+                "Effective net return",
+                calculation.result.returnPercentage,
+                pct,
+              ],
+              ["Total charges", calculation.charges.total, rupees],
+              ["Estimated tax", calculation.tax.totalTax, rupees],
+            ]}
+          />
         </>
       )}
 
+      <SaleValueFlow calculation={calculation} />
       {calculation.transaction.warnings?.map((warning) => (
         <p className="result-assumption" key={warning}>
           <small>{t(warning)}</small>
@@ -93,6 +141,7 @@ function Results({ data, kind }) {
           calculation={calculation}
           allowStatement={isSale}
           kind={kind}
+          showFlow={false}
         />
       </Suspense>
 

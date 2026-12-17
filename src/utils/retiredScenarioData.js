@@ -1,7 +1,7 @@
 // One-way migration for removed Stage 6/8 features. Never reads old trade data.
 export function clearRetiredScenarioData() {
   try {
-    globalThis.localStorage.removeItem("sellbuyit.scenario-history.v1");
+    globalThis.localStorage.removeItem("tradephal.scenario-history.v1");
   } catch {
     // Storage may be blocked. Calculations must still work.
   }

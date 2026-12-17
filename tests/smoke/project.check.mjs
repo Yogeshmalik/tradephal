@@ -22,7 +22,7 @@ import {
 
 const read = (path) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-const storageKey = "sellbuyit.trade-inputs.v1";
+const storageKey = "tradephal.trade-inputs.v1";
 
 function withStorage(run, blocked = false) {
   const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
@@ -218,7 +218,7 @@ test("mobile zoom safeguards preserve the user's ability to zoom", () => {
   );
   assert.match(
     read("src/styles/calculator-layout.css"),
-    /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*18px/,
+    /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*var\(--control-font-size\)/,
   );
   assert.match(
     read("src/styles/responsive-layout.css"),
@@ -328,7 +328,7 @@ test("Stage 2 local language choices preserve unknown authoritative text", async
     assert.equal(readLanguage(), "hi");
     assert.equal(saveLanguage("invalid"), false);
     assert.equal(store.size, 1);
-    assert.equal(store.get("sellbuyit.language.v1"), "hi");
+    assert.equal(store.get("tradephal.language.v1"), "hi");
   });
   withStorage(() => {
     assert.equal(readLanguage(), "en");
@@ -340,7 +340,10 @@ test("Stage 2 native date fields, zoom guard and opt-in storage remain intact", 
   const source = read("src/components/TradeInputs.jsx");
   assert.match(source, /input\("transactionDate", "date"\)/);
   assert.match(source, /input\("purchaseDate", "date"\)/);
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
   assert.match(
     read("src/pages/CalculatorPage.jsx"),
     /rememberInputs\)\s*setStorageError\(\s*saveInputs/,
@@ -370,7 +373,7 @@ test("Stage 3 education routes are linked, indexed and supported by SPA routing"
     assert.ok(app.includes(`to="${path}"`), path);
     assert.ok(metadata.includes(`"${path}"`), path);
     assert.ok(
-      sitemap.includes(`https://sellbuyit.vercel.app${path}</loc>`),
+      sitemap.includes(`https://tradephal.vercel.app${path}</loc>`),
       path,
     );
     assert.ok(pattern.test(path), path);
@@ -437,7 +440,10 @@ test("Stage 3 educational search and examples stay local and accessible", () => 
     page,
     /\b(?:fetch|eval)\s*\(|dangerouslySetInnerHTML|localStorage/,
   );
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
 });
 
 test("Stage 4 route and endpoint are included without changing SPA rewrites", () => {
@@ -446,7 +452,7 @@ test("Stage 4 route and endpoint are included without changing SPA rewrites", ()
   assert.match(app, /\["\/compare",\s*"Compare"\]/);
   assert.match(app, /to=\{path\}/);
   assert.match(read("src/content/pageMetadata.js"), /"\/compare"/);
-  assert.match(read("public/sitemap.xml"), /sellbuyit\.vercel\.app\/compare/);
+  assert.match(read("public/sitemap.xml"), /tradephal\.vercel\.app\/compare/);
   const rewrite = JSON.parse(read("vercel.json")).rewrites.find(
     (r) => r.destination === "/404.html",
   );
@@ -481,13 +487,19 @@ test("Stage 4 public tariffs distinguish supported plans from references", async
   assert.equal(supplemental.angelone.withdraw, null);
 });
 test("Stage 4 filters and requests preserve privacy and mobile controls", () => {
-  const page = read("src/pages/ComparisonPage.jsx");
+  const page =
+    read("src/pages/ComparisonPage.jsx") +
+    read("src/features/comparison/ComparisonResults.jsx") +
+    read("src/features/comparison/ComparisonForm.jsx");
   assert.match(page, /AbortController/);
   assert.match(page, /\/api\/calculations\/compare/);
   assert.match(page, /scope="col"/);
   assert.match(page, /scope="row"/);
   assert.doesNotMatch(page, /localStorage|dangerouslySetInnerHTML/);
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
   assert.match(read("server/validation.js"), /3650/);
 });
 
@@ -525,11 +537,17 @@ test("Stage 5 routes, shared endpoint and private input safeguards", () => {
   }
   assert.ok(!re.test("/api/calculations/planning"));
   assert.match(read("server/calculators/request.js"), /planningSchema/);
-  const page = read("src/pages/PlanningPage.jsx");
+  const page =
+    read("src/pages/PlanningPage.jsx") +
+    read("src/features/planning/PlanningForm.jsx") +
+    read("src/features/planning/PlanningResults.jsx");
   assert.match(page, /AbortController/);
   assert.match(page, /\/api\/calculations\/planning/);
   assert.doesNotMatch(page, /localStorage|dangerouslySetInnerHTML/);
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
 });
 test("Stage 5 restores right-aligned desktop nav without overriding the mobile menu", () => {
   assert.doesNotMatch(
@@ -693,8 +711,11 @@ test("Stage 6 export controls preserve privacy and are scoped to report printing
   assert.match(actions, /\[selected,\s*setSelected\]\s*=\s*useState\(\[\]\)/);
   assert.match(actions, /flushSync\(\(\) => setReport\(next\)\)/);
   assert.match(actions, /globalThis\.print\(\)/);
-  assert.match(style, /body\.sbi-printing > #root/);
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(style, /body\.tradephal-printing > #root/);
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
   assert.doesNotMatch(actions, /fetch\(|localStorage|dangerouslySetInnerHTML/);
   for (const page of [
     "CalculatorPage",
@@ -851,8 +872,14 @@ test("Stage 7: review is result-only, private, translated and mobile-friendly", 
     /fetch\(|localStorage|sessionStorage|dangerouslySetInnerHTML/,
   );
   assert.match(read("src/components/Results.jsx"), /<TradeReview/);
-  assert.match(read("src/pages/PlanningPage.jsx"), /remaining\s*>\s*0/);
-  assert.match(read("src/styles/calculator-layout.css"), /font-size:\s*18px/);
+  assert.match(
+    read("src/features/planning/PlanningResults.jsx"),
+    /remaining\s*>\s*0/,
+  );
+  assert.match(
+    read("src/styles/calculator-layout.css"),
+    /font-size:\s*var\(--control-font-size\)/,
+  );
   assert.match(read("src/locales/messages.js"), /\.\.\.reviewMessages/);
   assert.match(read("src/content/policies.js"), /Manual statement amounts/);
 });

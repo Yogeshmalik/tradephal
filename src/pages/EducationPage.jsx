@@ -1,3 +1,5 @@
+import PageHeading from "../components/PageHeading.jsx";
+import { origin } from "../content/site.js";
 import ReportActions from "../reports/ReportActions.jsx";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -159,7 +161,7 @@ function Guide() {
                 ],
                 rows: visibleCharges.map((row) => [
                   ...row.slice(0, 4).map(l),
-                  `https://sellbuyit.vercel.app${sourcePath(row[4])}`,
+                  `${origin}${sourcePath(row[4])}`,
                 ]),
               },
               {
@@ -413,10 +415,11 @@ export default function EducationPage({ kind = "guide" }) {
   }, [pathname, hash]);
   return (
     <main className="education-page" aria-labelledby="education-title">
-      <header className="page-title">
-        <h1 id="education-title">{t(pageTitles[kind])}</h1>
-        <p>{t(descriptions[kind])}</p>
-      </header>
+      <PageHeading
+        id="education-title"
+        title={t(pageTitles[kind])}
+        description={t(descriptions[kind])}
+      />
       {kind === "guide" ? (
         <Guide />
       ) : kind === "faq" ? (

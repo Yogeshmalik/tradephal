@@ -4,17 +4,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
   main {
-    padding: 32px 16px;
+    padding: 22px 14px;
   }
 }
 @media (max-width: 460px) {
   .panel,
   .results,
   .empty {
-    padding: 17px;
+    padding: 12px;
   }
   .workspace {
-    margin-top: 22px;
+    margin-top: 14px;
   }
   .summary,
   .form-grid,

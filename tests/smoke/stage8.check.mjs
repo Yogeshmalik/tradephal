@@ -38,12 +38,12 @@ function storage(run, blocked = false) {
 }
 test("Stage 11 retires old local history without touching unrelated preferences", () =>
   storage((store) => {
-    store.set("sellbuyit.scenario-history.v1", "private old data");
-    store.set("sellbuyit.language.v1", "hi");
+    store.set("tradephal.scenario-history.v1", "private old data");
+    store.set("tradephal.language.v1", "hi");
     store.set("unrelated", "keep");
     clearRetiredScenarioData();
-    assert.equal(store.has("sellbuyit.scenario-history.v1"), false);
-    assert.equal(store.get("sellbuyit.language.v1"), "hi");
+    assert.equal(store.has("tradephal.scenario-history.v1"), false);
+    assert.equal(store.get("tradephal.language.v1"), "hi");
     assert.equal(store.get("unrelated"), "keep");
   }));
 test("Stage 11 blocked storage does not stop startup", () =>
@@ -69,7 +69,7 @@ test("Stage 8 freshness uses IST, valid dates and the exact 90-day review bounda
 });
 test("Stage 8 metadata shells cover every known route and keep asset references untouched", async () => {
   const html = await read("index.html");
-  const dir = await mkdtemp(join(tmpdir(), "sbi-seo-"));
+  const dir = await mkdtemp(join(tmpdir(), "tradephal-seo-"));
   try {
     await writeFile(join(dir, "index.html"), html);
     await generateSeo(dir);
