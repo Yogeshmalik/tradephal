@@ -1,3 +1,4 @@
+import { formFieldPaths, mapServerErrors } from "../utils/formValidation.js";
 import PlanningForm from "../features/planning/PlanningForm.jsx";
 import PlanningResults from "../features/planning/PlanningResults.jsx";
 import { fresh, blankLot, emptyContext } from "../features/planning/config.js";
@@ -19,6 +20,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
     [futureContext, setFutureContext] = useState(emptyContext),
     [report, setReport] = useState(null),
     [error, setError] = useState(""),
+    [fieldErrors, setFieldErrors] = useState({}),
+    [generalErrors, setGeneralErrors] = useState([]),
     [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(null);
   const active = useRef(null),
@@ -29,6 +32,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
     active.current = null;
     setReport(null);
     setError("");
+    setFieldErrors({});
+    setGeneralErrors([]);
     setLoading(false);
   }
   const change = (key, value) => {
@@ -53,6 +58,7 @@ export default function PlanningPage({ initialMode = "fifo" }) {
   }
   async function submit(e) {
     e.preventDefault();
+    const paths = formFieldPaths(e.currentTarget);
     invalidate();
     const request = new AbortController();
     active.current = request;
@@ -139,10 +145,22 @@ export default function PlanningPage({ initialMode = "fifo" }) {
         signal: request.signal,
       });
       const body = await response.json();
-      if (!response.ok || !body.success)
-        throw new Error(
-          body.error?.message || "The calculation could not be completed.",
+      if (active.current !== request) return;
+      if (!response.ok || !body.success) {
+        const aliases = Object.fromEntries(
+          lots.flatMap((lot, index) =>
+            lot.creditDate
+              ? []
+              : [[`lots.${index}.creditDate`, `lots.${index}.acquisitionDate`]],
+          ),
         );
+        const mapped = mapServerErrors(body.error, paths, aliases);
+        setFieldErrors(mapped.fields);
+        setGeneralErrors(mapped.general);
+        if (!Object.keys(mapped.fields).length && !mapped.general.length)
+          setError("The calculation could not be completed.");
+        return;
+      }
       if (active.current === request) {
         setSubmitted(payload);
         setReport(body.data);
@@ -184,6 +202,8 @@ export default function PlanningPage({ initialMode = "fifo" }) {
           reset,
           loading,
           error,
+          fieldErrors,
+          generalErrors,
         }}
       />
       {report && <PlanningResults report={report} />}{" "}

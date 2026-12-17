@@ -264,3 +264,25 @@ export function calendarEvent(date, type, now = new Date()) {
     )
     .join("\r\n");
 }
+
+// Display-only: shared assumptions must occur in every applicable scenario.
+export function uniqueWarnings(warnings = []) {
+  return [
+    ...new Set(
+      warnings.filter(
+        (warning) => typeof warning === "string" && warning.trim(),
+      ),
+    ),
+  ];
+}
+export function commonWarnings(groups = []) {
+  if (!groups.length) return [];
+  return uniqueWarnings(groups[0]).filter((warning) =>
+    groups.every((group) => group.includes(warning)),
+  );
+}
+export function remainingWarnings(warnings = [], shared = []) {
+  return uniqueWarnings(warnings).filter(
+    (warning) => !shared.includes(warning),
+  );
+}

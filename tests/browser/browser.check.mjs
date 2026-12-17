@@ -462,8 +462,16 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                   .querySelector(".site-footer__top")
                   .getBoundingClientRect();
                 const meta = [
-                  ...footer.querySelector(".site-footer__bottom").children,
+                  ...footer.querySelectorAll(
+                    ".site-footer__copyright, .site-footer__motto, .site-footer__credit",
+                  ),
                 ];
+                const credit = footer
+                  .querySelector(".site-footer__credit")
+                  .getBoundingClientRect();
+                const identity = footer
+                  .querySelector(".site-footer__identity")
+                  .getBoundingClientRect();
                 const summary = document.querySelector(
                   "section.route-overview",
                 );
@@ -471,6 +479,12 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                   uniformMeta:
                     new Set(meta.map((node) => getComputedStyle(node).fontSize))
                       .size === 1,
+                  separator:
+                    footer.querySelector(".site-footer__separator")
+                      ?.textContent === "·",
+                  creditLeftWhenWrapped:
+                    credit.top < identity.bottom ||
+                    Math.abs(credit.left - identity.left) < 2,
                   iconOnly:
                     getComputedStyle(link.querySelector("span")).display ===
                     "none",
@@ -489,7 +503,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                 };
               });
               assert.ok(
-                shell.uniformMeta && shell.fullSummary,
+                shell.uniformMeta && shell.fullSummary && shell.separator,
                 `${engine} ${route} ${language} ${width} footer typography / full-width summary`,
               );
               if (width <= 720)
@@ -497,7 +511,8 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                   shell.iconOnly &&
                     shell.border === 0 &&
                     shell.iconAligned &&
-                    shell.iconAtRight,
+                    shell.iconAtRight &&
+                    shell.creditLeftWhenWrapped,
                   `${engine} ${route} ${language} ${width} mobile footer icon`,
                 );
               else assert.equal(shell.iconOnly, false);

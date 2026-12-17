@@ -1,7 +1,11 @@
 import TradeSettings from "../../components/TradeSettings.jsx";
 import Select from "../../components/Select.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
-import { Field, ValidatedForm } from "../../components/FormField.jsx";
+import {
+  Field,
+  ValidatedForm,
+  FormErrors,
+} from "../../components/FormField.jsx";
 import { allBrokers } from "../../content/comparisonTariffs.js";
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 import { fieldProps } from "../../utils/fieldProps.js";
@@ -10,6 +14,7 @@ function TaxContext({
   context,
   onChange,
   annual = false,
+  path = "context",
   title = "Optional tax context",
 }) {
   const { t } = useLanguage();
@@ -33,6 +38,7 @@ function TaxContext({
                 type="text"
                 inputMode="decimal"
                 maxLength={18}
+                name={`${path}.${key}`}
                 value={context[key]}
                 onChange={(e) =>
                   onChange({ ...context, [key]: e.target.value })
@@ -61,16 +67,24 @@ export default function PlanningForm({
   reset,
   loading,
   error,
+  fieldErrors,
+  generalErrors,
 }) {
   const { t } = useLanguage();
-  const field = (key, type, inputMode) =>
-    fieldProps(draft, key, type, inputMode);
-  const lotField = fieldProps;
+  const field = (key, type, inputMode) => ({
+    ...fieldProps(draft, key, type, inputMode),
+    name: key,
+  });
+  const lotField = (lot, key, type, inputMode) => ({
+    ...fieldProps(lot, key, type, inputMode),
+    name: `lots.${lots.indexOf(lot)}.${key}`,
+  });
   return (
     <section className="panel planning-panel">
-      <ValidatedForm submit={submit} reset={reset}>
+      <ValidatedForm submit={submit} reset={reset} fieldErrors={fieldErrors}>
         <Field label={t("Choose a planning tool")}>
           <Select
+            name="mode"
             value={mode}
             onChange={(e) => {
               invalidate();
@@ -102,6 +116,7 @@ export default function PlanningForm({
             <>
               <Field label={t("Broker")}>
                 <Select
+                  name="broker"
                   value={draft.broker}
                   onChange={(e) => change("broker", e.target.value)}
                 >
@@ -116,6 +131,7 @@ export default function PlanningForm({
               </Field>
               <Field label={t("Exchange")}>
                 <Select
+                  name="exchange"
                   value={draft.exchange}
                   onChange={(e) => change("exchange", e.target.value)}
                 >
@@ -127,6 +143,7 @@ export default function PlanningForm({
                 <Field label={t("BSE fee category")}>
                   <Select
                     required
+                    name="bseGroup"
                     value={draft.bseGroup}
                     onChange={(e) => change("bseGroup", e.target.value)}
                   >
@@ -196,6 +213,7 @@ export default function PlanningForm({
             </Field>
             <Field label={t("DP tariff category")}>
               <Select
+                name="dpCategory"
                 value={draft.dpCategory}
                 onChange={(e) => change("dpCategory", e.target.value)}
               >
@@ -215,6 +233,7 @@ export default function PlanningForm({
             {["wait", "break-even"].includes(mode) && (
               <Field label={t("Tick size")}>
                 <Select
+                  name="tickSize"
                   value={draft.tickSize}
                   onChange={(e) => change("tickSize", e.target.value)}
                 >
@@ -257,19 +276,6 @@ export default function PlanningForm({
                       }
                     />
                   </Field>
-                  <Field
-                    label={t("Demat credit date")}
-                    hint={t(
-                      "If different from the acquisition date, enter the actual credit date.",
-                    )}
-                  >
-                    <input
-                      {...lotField(l, "creditDate", "date")}
-                      onChange={(e) =>
-                        lotChange(l.id, "creditDate", e.target.value)
-                      }
-                    />
-                  </Field>
                   <Field label={t("Shares remaining")}>
                     <input
                       required
@@ -309,20 +315,52 @@ export default function PlanningForm({
                       }
                     />
                   </Field>
-                  <Field
-                    label={t("Adjusted tax basis (optional)")}
-                    hint={t(
-                      "Leave blank for ordinary purchases. For corporate actions or grandfathering, enter only independently verified adjusted amounts and dates. Exclude expenses entered above.",
-                    )}
-                  >
-                    <input
-                      {...lotField(l, "taxBasis")}
-                      onChange={(e) =>
-                        lotChange(l.id, "taxBasis", e.target.value)
-                      }
-                    />
-                  </Field>
                 </div>
+                <details className="trade-settings planning-lot-options">
+                  <summary>
+                    <span>{t("Optional lot settings")}</span>
+                    <small>
+                      {l.creditDate || l.taxBasis
+                        ? [
+                            l.creditDate &&
+                              `${t("Demat credit date")}: ${l.creditDate}`,
+                            l.taxBasis &&
+                              `${t("Adjusted tax basis (optional)")}: ₹${l.taxBasis}`,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")
+                        : t("Default lot settings")}
+                    </small>
+                  </summary>
+                  <div className="form-grid planning-grid">
+                    <Field
+                      label={t("Demat credit date")}
+                      hint={t(
+                        "If different from the acquisition date, enter the actual credit date.",
+                      )}
+                    >
+                      <input
+                        {...lotField(l, "creditDate", "date")}
+                        onChange={(e) =>
+                          lotChange(l.id, "creditDate", e.target.value)
+                        }
+                      />
+                    </Field>
+                    <Field
+                      label={t("Adjusted tax basis (optional)")}
+                      hint={t(
+                        "Leave blank for ordinary purchases. For corporate actions or grandfathering, enter only independently verified adjusted amounts and dates. Exclude expenses entered above.",
+                      )}
+                    >
+                      <input
+                        {...lotField(l, "taxBasis")}
+                        onChange={(e) =>
+                          lotChange(l.id, "taxBasis", e.target.value)
+                        }
+                      />
+                    </Field>
+                  </div>
+                </details>
                 {lots.length > 1 && (
                   <button
                     type="button"
@@ -384,6 +422,7 @@ export default function PlanningForm({
             </div>
             <TaxContext
               title="Future tax context"
+              path="futureContext"
               context={futureContext}
               onChange={(v) => setTax(v, true)}
             />
@@ -396,6 +435,7 @@ export default function PlanningForm({
               rows={3}
               inputMode="decimal"
               maxLength={280}
+              name="prices"
               value={draft.prices}
               onChange={(e) => change("prices", e.target.value)}
               placeholder="100, 105, 110"
@@ -406,6 +446,7 @@ export default function PlanningForm({
           <div className="form-grid planning-grid">
             <Field label={t("Cash basis")}>
               <Select
+                name="cashBasis"
                 value={draft.cashBasis}
                 onChange={(e) => change("cashBasis", e.target.value)}
               >
@@ -462,11 +503,11 @@ export default function PlanningForm({
           </button>
         </div>
       </ValidatedForm>
-      {error && (
-        <p role="alert" className="error planning-error">
-          {t(error)}
-        </p>
-      )}
+      <FormErrors
+        error={error}
+        general={generalErrors}
+        fieldErrors={fieldErrors}
+      />
       <p className="request-status" role="status">
         {loading ? t("Calculating…") : ""}
       </p>

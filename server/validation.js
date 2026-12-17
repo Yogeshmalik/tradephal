@@ -323,14 +323,17 @@ const lotSchema = z
   })
   .strict()
   .superRefine((v, ctx) => {
-    if (
-      v.creditDate < v.acquisitionDate ||
-      Number(v.deductibleBuyCharges) > Number(v.buyCharges)
-    )
+    if (v.creditDate < v.acquisitionDate)
       ctx.addIssue({
         code: "custom",
-        message:
-          "Check lot dates and deductible expenses; credit cannot precede acquisition and deductible expenses cannot exceed total expenses.",
+        path: ["creditDate"],
+        message: "Demat credit cannot precede acquisition.",
+      });
+    if (Number(v.deductibleBuyCharges) > Number(v.buyCharges))
+      ctx.addIssue({
+        code: "custom",
+        path: ["deductibleBuyCharges"],
+        message: "Deductible expenses cannot exceed total purchase expenses.",
       });
   });
 const planBase = z
@@ -388,10 +391,14 @@ export const planningSchema = planBase.superRefine((v, ctx) => {
     issue("Enter between 1 and 10 lakh remaining shares in up to 30 lots.", [
       "lots",
     ]);
-  if (v.lots.some((l) => l.creditDate > v.transactionDate))
-    issue("Choose lot dates no later than the sale or planning date.", [
-      "lots",
-    ]);
+  v.lots.forEach((lot, index) => {
+    if (lot.creditDate > v.transactionDate)
+      issue("Choose lot dates no later than the sale or planning date.", [
+        "lots",
+        index,
+        "creditDate",
+      ]);
+  });
   if (v.exchange === "BSE" && !v.bseGroup)
     issue("Choose a supported BSE fee category.", ["bseGroup"]);
   if (!["average", "prices"].includes(v.mode) && !v.sellPrice)

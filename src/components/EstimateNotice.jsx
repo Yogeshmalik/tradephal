@@ -1,3 +1,4 @@
+import { remainingWarnings } from "../utils/tradeReview.js";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../locales/Language.jsx";
 export default function EstimateNotice() {
@@ -13,6 +14,22 @@ export default function EstimateNotice() {
         <Link to="/sources">{t("Sources & Rules")}</Link> ·{" "}
         <Link to="/how-it-works">{t("How It Works")}</Link>
       </nav>
+    </aside>
+  );
+}
+
+export function ResultWarnings({ warnings = [], shared = [], heading = true }) {
+  const { t } = useLanguage();
+  const items = remainingWarnings(warnings, shared);
+  if (!items.length) return null;
+  return (
+    <aside className="result-warnings">
+      {heading && <strong>{t("Calculation assumptions")}</strong>}
+      <ul>
+        {items.map((warning) => (
+          <li key={warning}>{t(warning)}</li>
+        ))}
+      </ul>
     </aside>
   );
 }

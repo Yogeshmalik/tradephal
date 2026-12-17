@@ -225,12 +225,17 @@ function App() {
           <InstallApp />
 
           <div className="site-footer__bottom">
-            <p className="site-footer__copyright">
-              © {new Date().getFullYear()} TradePhal
-            </p>
-            <p className="site-footer__motto">
-              {t("Calculate first. Trade later.")}
-            </p>
+            <div className="site-footer__identity">
+              <p className="site-footer__copyright">
+                © {new Date().getFullYear()} TradePhal
+              </p>
+              <span className="site-footer__separator" aria-hidden="true">
+                ·
+              </span>
+              <p className="site-footer__motto">
+                {t("Calculate first. Trade later.")}
+              </p>
+            </div>
             <a
               className="site-footer__credit"
               href="https://instagram.com/thesixftperspective"

@@ -1,3 +1,4 @@
+import { formFieldPaths, mapServerErrors } from "../utils/formValidation.js";
 import ComparisonForm from "../features/comparison/ComparisonForm.jsx";
 import ComparisonResults from "../features/comparison/ComparisonResults.jsx";
 import {
@@ -29,6 +30,8 @@ export default function ComparisonPage() {
     [draft, setDraft] = useState(fresh),
     [report, setReport] = useState(null),
     [error, setError] = useState(""),
+    [fieldErrors, setFieldErrors] = useState({}),
+    [generalErrors, setGeneralErrors] = useState([]),
     [loading, setLoading] = useState(false);
   const [broker, setBroker] = useState("all"),
     [exchange, setExchange] = useState("all"),
@@ -50,6 +53,8 @@ export default function ComparisonPage() {
     setLoading(false);
     setReport(null);
     setError("");
+    setFieldErrors({});
+    setGeneralErrors([]);
   };
   const update = (key, value) => {
     invalidate();
@@ -57,6 +62,7 @@ export default function ComparisonPage() {
   };
   const submit = async (e) => {
     e.preventDefault();
+    const paths = formFieldPaths(e.currentTarget);
     invalidate();
     const controller = new AbortController();
     pending.current = controller;
@@ -88,7 +94,11 @@ export default function ComparisonPage() {
       const body = await res.json();
       if (pending.current !== controller) return;
       if (!res.ok || !body.success) {
-        setError(body.error?.message || "Could not compare this trade.");
+        const mapped = mapServerErrors(body.error, paths);
+        setFieldErrors(mapped.fields);
+        setGeneralErrors(mapped.general);
+        if (!Object.keys(mapped.fields).length && !mapped.general.length)
+          setError("Could not compare this trade.");
         return;
       }
       setSubmitted(payload);
@@ -193,7 +203,15 @@ export default function ComparisonPage() {
       </div>
       {view === "trade" && (
         <ComparisonForm
-          {...{ draft, update, submit, error, loading }}
+          {...{
+            draft,
+            update,
+            submit,
+            error,
+            loading,
+            fieldErrors,
+            generalErrors,
+          }}
           reset={() => {
             invalidate();
             setDraft(fresh());

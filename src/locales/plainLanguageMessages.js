@@ -1,6 +1,176 @@
 // Stable message keys are retained for reports, existing calls and server text.
 // Each tuple is concise English, Hindi, Hinglish. Keep financial meanings equivalent.
 export const plainLanguageMessages = {
+  "Enter an amount no greater than 1 lakh crore.": [
+    "Enter an amount no greater than 1 lakh crore.",
+    "1 लाख करोड़ से अधिक राशि दर्ज न करें।",
+    "1 lakh crore se zyada amount enter na karein.",
+  ],
+  "Enter a whole number.": [
+    "Enter a whole number.",
+    "पूर्ण संख्या दर्ज करें।",
+    "Whole number enter karein.",
+  ],
+  "Enter a number greater than zero.": [
+    "Enter a number greater than zero.",
+    "शून्य से अधिक संख्या दर्ज करें।",
+    "Zero se badi sankhya enter karein.",
+  ],
+  "Choose a supported broker.": [
+    "Choose a supported broker.",
+    "समर्थित ब्रोकर चुनें।",
+    "Supported broker chunein.",
+  ],
+  "Choose NSE or BSE.": [
+    "Choose NSE or BSE.",
+    "NSE या BSE चुनें।",
+    "NSE ya BSE chunein.",
+  ],
+  "Choose a supported BSE fee category.": [
+    "Choose a supported BSE fee category.",
+    "समर्थित BSE शुल्क श्रेणी चुनें।",
+    "Supported BSE fee category chunein.",
+  ],
+  "Choose a holding type.": [
+    "Choose a holding type.",
+    "होल्डिंग प्रकार चुनें।",
+    "Holding type chunein.",
+  ],
+  "Choose a valid transaction date.": [
+    "Choose a valid transaction date.",
+    "सही लेन-देन की तारीख चुनें।",
+    "Valid transaction date chunein.",
+  ],
+  "Choose the DP tariff category.": [
+    "Choose the DP tariff category.",
+    "DP शुल्क श्रेणी चुनें।",
+    "DP tariff category chunein.",
+  ],
+  "Enter the number of shares.": [
+    "Enter the number of shares.",
+    "शेयरों की संख्या दर्ज करें।",
+    "Shares ki sankhya enter karein.",
+  ],
+  "Choose the BSE fee category that applies to your stock.": [
+    "Choose the BSE fee category that applies to your stock.",
+    "अपने शेयर पर लागू BSE शुल्क श्रेणी चुनें।",
+    "Apne stock ki applicable BSE fee category chunein.",
+  ],
+  "LTCG exemption already used cannot be more than ₹1,25,000.": [
+    "LTCG exemption already used cannot be more than ₹1,25,000.",
+    "पहले इस्तेमाल की गई LTCG छूट ₹1,25,000 से अधिक नहीं हो सकती।",
+    "Pehle use ki gayi LTCG exemption ₹1,25,000 se zyada nahi ho sakti.",
+  ],
+  "Use a hypothetical comparison with estimated purchase expenses and no target or historical purchase date.":
+    [
+      "Use a hypothetical comparison with estimated purchase expenses and no target or historical purchase date.",
+      "तुलना के लिए अनुमानित खरीद खर्च इस्तेमाल करें; लक्ष्य या पिछली खरीद तारीख न दें।",
+      "Comparison ke liye estimated purchase expenses use karein; target ya historical purchase date na dein.",
+    ],
+  "Enter at most 3650 independent round trips per year.": [
+    "Enter at most 3650 independent round trips per year.",
+    "साल में अधिकतम 3650 स्वतंत्र खरीद-बिक्री चक्र दर्ज करें।",
+    "Saal mein maximum 3650 independent buy-sell round trips enter karein.",
+  ],
+  "Choose a date between 1900 and 2099.": [
+    "Choose a date between 1900 and 2099.",
+    "1900 से 2099 के बीच की तारीख चुनें।",
+    "1900 aur 2099 ke beech ki date chunein.",
+  ],
+  "Enter no more than ₹5 lakh of combined unused basic exemption.": [
+    "Enter no more than ₹5 lakh of combined unused basic exemption.",
+    "कुल अप्रयुक्त मूल छूट ₹5 लाख से अधिक दर्ज न करें।",
+    "Combined unused basic exemption ₹5 lakh se zyada enter na karein.",
+  ],
+  "Enter a positive cash target.": [
+    "Enter a positive cash target.",
+    "शून्य से अधिक नकद लक्ष्य दर्ज करें।",
+    "Zero se bada cash target enter karein.",
+  ],
+  "Enter annual gains, including zero.": [
+    "Enter annual gains, including zero.",
+    "वार्षिक लाभ दर्ज करें; शून्य भी स्वीकार्य है।",
+    "Annual gains enter karein; zero bhi valid hai.",
+  ],
+  "Enter zero LTCG allowance used for the full annual estimate.": [
+    "Enter zero LTCG allowance used for the full annual estimate.",
+    "पूरे वार्षिक अनुमान के लिए इस्तेमाल की गई LTCG छूट शून्य दर्ज करें।",
+    "Full annual estimate ke liye LTCG allowance used zero enter karein.",
+  ],
+  "Enter between 1 and 10 lakh remaining shares in up to 30 lots.": [
+    "Enter between 1 and 10 lakh remaining shares in up to 30 lots.",
+    "अधिकतम 30 लॉट में 1 से 10 लाख शेष शेयर दर्ज करें।",
+    "Maximum 30 lots mein 1 se 10 lakh remaining shares enter karein.",
+  ],
+  "Choose lot dates no later than the sale or planning date.": [
+    "Choose lot dates no later than the sale or planning date.",
+    "लॉट की तारीख बिक्री या योजना की तारीख के बाद की नहीं होनी चाहिए।",
+    "Lot date sale ya planning date ke baad nahi honi chahiye.",
+  ],
+  "Enter the selling price.": [
+    "Enter the selling price.",
+    "बिक्री भाव दर्ज करें।",
+    "Selling price enter karein.",
+  ],
+  "Enter a sale quantity within your remaining holdings and no fewer than the sell orders.":
+    [
+      "Enter a sale quantity within your remaining holdings and no fewer than the sell orders.",
+      "बिक्री की मात्रा शेष शेयरों से अधिक और बिक्री ऑर्डरों से कम न हो।",
+      "Sale quantity remaining shares se zyada aur sell orders se kam na ho.",
+    ],
+  "Enter no more than 10,000 orders and no more orders than shares.": [
+    "Enter no more than 10,000 orders and no more orders than shares.",
+    "ऑर्डर 10,000 से अधिक या शेयरों की संख्या से अधिक न हों।",
+    "Orders 10,000 ya shares ki sankhya se zyada na hon.",
+  ],
+  "Choose a later sale date, a hypothetical future price and its tax context.":
+    [
+      "Choose a later sale date, a hypothetical future price and its tax context.",
+      "बाद की बिक्री तारीख, काल्पनिक भविष्य का भाव और उसका टैक्स संदर्भ चुनें।",
+      "Baad ki sale date, hypothetical future price aur uska tax context chunein.",
+    ],
+  "Enter 1 to 15 scenario prices.": [
+    "Enter 1 to 15 scenario prices.",
+    "1 से 15 संभावित भाव दर्ज करें।",
+    "1 se 15 scenario prices enter karein.",
+  ],
+  "Choose a new purchase date after the sale date. Same-day square-offs are not supported.":
+    [
+      "Choose a new purchase date after the sale date. Same-day square-offs are not supported.",
+      "नई खरीद की तारीख बिक्री की तारीख के बाद चुनें। उसी दिन की खरीद-बिक्री समर्थित नहीं है।",
+      "New purchase date sale date ke baad chunein. Same-day square-offs supported nahi hain.",
+    ],
+  "Enter the cash target.": [
+    "Enter the cash target.",
+    "नकद लक्ष्य दर्ज करें।",
+    "Cash target enter karein.",
+  ],
+  "Enter valid new purchase quantity, price and orders (up to 10 lakh total shares).":
+    [
+      "Enter valid new purchase quantity, price and orders (up to 10 lakh total shares).",
+      "नई खरीद की सही मात्रा, भाव और ऑर्डर दर्ज करें (कुल अधिकतम 10 लाख शेयर)।",
+      "Valid new purchase quantity, price aur orders enter karein (maximum 10 lakh total shares).",
+    ],
+  "Optional lot settings": [
+    "Optional lot settings",
+    "वैकल्पिक लॉट सेटिंग्स",
+    "Optional lot settings",
+  ],
+  "Default lot settings": [
+    "Default lot settings",
+    "सामान्य लॉट सेटिंग्स",
+    "Default lot settings",
+  ],
+  "Demat credit cannot precede acquisition.": [
+    "Demat credit cannot precede acquisition.",
+    "डीमैट जमा की तारीख खरीद की तारीख से पहले नहीं हो सकती।",
+    "Demat credit ki date acquisition se pehle nahi ho sakti.",
+  ],
+  "Deductible expenses cannot exceed total purchase expenses.": [
+    "Deductible expenses cannot exceed total purchase expenses.",
+    "कटौती योग्य खर्च कुल खरीद खर्च से अधिक नहीं हो सकते।",
+    "Deductible expenses total purchase expenses se zyada nahi ho sakte.",
+  ],
   "This field is required.": [
     "This field is required.",
     "यह फ़ील्ड ज़रूरी है।",

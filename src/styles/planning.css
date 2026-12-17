@@ -95,3 +95,10 @@
     padding: 10px;
   }
 }
+
+.planning-lot-options {
+  margin: 4px 0 8px;
+}
+.planning-lot-options .planning-grid {
+  margin: 4px 0 0;
+}

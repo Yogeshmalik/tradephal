@@ -1,15 +1,15 @@
-import { initial } from "../../utils/initialValues.js";
+import { currentIndiaDate } from "../../utils/initialValues.js";
 import { allBrokers } from "../../content/comparisonTariffs.js";
 // Display only: all monetary arithmetic comes from the API. Preserve tiny IPFT rates.
 export const rate = (value) =>
   `${(Number(value) * 100).toFixed(9).replace(/\.?0+$/, "")}%`;
-export const fresh = () => ({
+export const fresh = (now = new Date()) => ({
   buyPrice: "",
   sellPrice: "",
   quantity: "",
   shortQuantity: "",
   longQuantity: "",
-  transactionDate: initial.transactionDate,
+  transactionDate: currentIndiaDate(now),
   holdingType: "short",
   dpCategory: "male",
   buyOrders: "1",

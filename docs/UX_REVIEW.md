@@ -59,3 +59,9 @@ Do not add market tickers, price forecasts, external AI chat, live stock feeds o
 - Decorative original SVGs and short reduced-motion-aware CSS transitions add visual polish without new dependencies. Empty-state illustrations are not market data.
 - AGENTS.md is the current handover contract. Historical notes moved into DEVELOPMENT_HISTORY.md; do not execute old stages. Thirteen smoke files consolidated into six responsibility-based files; removed one duplicate literal translation scan, retained unit and browser suites and added shell regression checks.
 - Verification: 79/79 Node smoke checks, backend syntax, 32 recorded source records (not live tariff verification), and 84 Chromium source-derived layout fixtures (14 widths, 3 languages, menu open/closed). Fixtures use rendered shell markup and representative controls, not the running React application. Full production build, Vitest, ESLint, actual route navigation and PDF tests remain unverified: Node 22 instead of 24 and npm registry DNS EAI_AGAIN. Do not release without running npm ci and npm run verify under Node 24, then the existing browser suite.
+
+### V9: focused planning and validation cleanup
+
+- Optional lot settings retain values while collapsed; required purchase expenses remain visible. Nested server paths preserve field-level detail and unmapped issues stay in the form alert.
+- Fresh drafts use the India date at creation/reset, not module initialization. Footer metadata groups copyright and tagline, with compact left-aligned creator credit.
+- Common exact warnings are shown once; unique assumptions, financial details and report exports are retained.

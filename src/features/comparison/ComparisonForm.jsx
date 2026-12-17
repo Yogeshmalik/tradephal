@@ -1,7 +1,11 @@
 import TradeSettings from "../../components/TradeSettings.jsx";
 import Select from "../../components/Select.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
-import { Field, ValidatedForm } from "../../components/FormField.jsx";
+import {
+  Field,
+  ValidatedForm,
+  FormErrors,
+} from "../../components/FormField.jsx";
 import { fieldProps } from "../../utils/fieldProps.js";
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 export default function ComparisonForm({
@@ -11,10 +15,14 @@ export default function ComparisonForm({
   reset,
   error,
   loading,
+  fieldErrors,
+  generalErrors,
 }) {
   const { t } = useLanguage();
-  const field = (key, type, inputMode) =>
-    fieldProps(draft, key, type, inputMode);
+  const field = (key, type, inputMode) => ({
+    ...fieldProps(draft, key, type, inputMode),
+    name: ["bseCategory", "tradesPerYear"].includes(key) ? key : `trade.${key}`,
+  });
   return (
     <section className="panel comparison-panel">
       <h2>{t("Trade details")}</h2>
@@ -23,7 +31,7 @@ export default function ComparisonForm({
           "These are independent alternatives for one security on one sell day. Estimated purchase fees use the selected sale-date tariff. No historical trade reconstruction or FIFO.",
         )}
       </p>
-      <ValidatedForm submit={submit} reset={reset}>
+      <ValidatedForm submit={submit} reset={reset} fieldErrors={fieldErrors}>
         <div className="form-grid comparison-grid">
           <Field label={t("Average buy price")}>
             <input
@@ -205,11 +213,11 @@ export default function ComparisonForm({
           </button>
         </div>
       </ValidatedForm>
-      {error && (
-        <p role="alert" className="error comparison-error">
-          {t(error)}
-        </p>
-      )}
+      <FormErrors
+        error={error}
+        general={generalErrors}
+        fieldErrors={fieldErrors}
+      />
       <div className="request-status" role="status">
         {loading ? t("Comparing…") : ""}
       </div>

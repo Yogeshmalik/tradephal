@@ -196,6 +196,45 @@ describe("production Vercel API handler contract", () => {
     expect(date.status).toBe(422);
     expect(date.body.error.code).toBe("CALCULATION_UNAVAILABLE");
   });
+  it("preserves full comparison and lot error paths alongside legacy fields", () => {
+    const comparison = request("compare", {
+      trade: { ...base, buyPrice: "invalid" },
+      tradesPerYear: "12",
+    });
+    expect(comparison.status).toBe(400);
+    expect(comparison.body.error.fields.trade).toBeDefined();
+    expect(comparison.body.error.fieldPaths).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ path: ["trade", "buyPrice"] }),
+      ]),
+    );
+    const lot = {
+      acquisitionDate: "2025-01-01",
+      creditDate: "2025-01-01",
+      quantity: "2",
+      buyValue: "100",
+      buyCharges: "0",
+      deductibleBuyCharges: "0",
+    };
+    const planning = request("planning", {
+      mode: "fifo",
+      transactionDate: "2026-10-08",
+      broker: "zerodha",
+      exchange: "NSE",
+      dpCategory: "male",
+      quantity: "1",
+      sellPrice: "100",
+      context: { ltcgUsed: "0" },
+      lots: [lot, { ...lot, taxBasis: "invalid" }],
+    });
+    expect(planning.status).toBe(400);
+    expect(planning.body.error.fields.lots).toBeDefined();
+    expect(planning.body.error.fieldPaths).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ path: ["lots", 1, "taxBasis"] }),
+      ]),
+    );
+  });
   it("rejects unsupported routes and methods", () => {
     expect(request("missing").status).toBe(404);
     const wrongMethod = request("sale", base, "GET");

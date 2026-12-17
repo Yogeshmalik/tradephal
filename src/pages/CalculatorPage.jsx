@@ -4,7 +4,7 @@ import ReportActions from "../reports/ReportActions.jsx";
 import { displayValue } from "../reports/reportModel.js";
 import { useLanguage } from "../locales/Language.jsx";
 import { useEffect, useRef, useState } from "react";
-import { initial } from "../utils/initialValues.js";
+import { freshInitial } from "../utils/initialValues.js";
 import {
   readSavedInputs,
   saveInputs,
@@ -23,7 +23,10 @@ import {
 function Calculator({ kind = "sale" }) {
   const { t, language } = useLanguage();
   const [savedDraft] = useState(readSavedInputs);
-  const [values, setValues] = useState(() => ({ ...initial, ...savedDraft }));
+  const [values, setValues] = useState(() => ({
+    ...freshInitial(),
+    ...savedDraft,
+  }));
   const [rememberInputs, setRememberInputs] = useState(savedDraft !== null);
   const [storageError, setStorageError] = useState("");
   const [data, setData] = useState(null);
@@ -89,7 +92,7 @@ function Calculator({ kind = "sale" }) {
     setError("");
     setFieldErrors({});
     const next = {
-      ...initial,
+      ...freshInitial(),
       ...(example
         ? {}
         : {

@@ -11,26 +11,64 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useLanguage } from "../locales/Language.jsx";
-import { submitValidated } from "../utils/formValidation.js";
+import { submitValidated, revealServerError } from "../utils/formValidation.js";
 
 const ValidationRevision = createContext(0);
 
-function ValidatedForm({ children, submit, reset }) {
+const ServerErrors = createContext(null);
+
+function ValidatedForm({ children, submit, reset, fieldErrors }) {
   const [revision, setRevision] = useState(0);
+  const form = useRef(null);
+  useLayoutEffect(() => {
+    if (fieldErrors && Object.keys(fieldErrors).length && form.current)
+      revealServerError(form.current, fieldErrors);
+  }, [fieldErrors]);
   return (
     <ValidationRevision.Provider value={revision}>
-      <form
-        noValidate
-        onSubmit={(event) => submitValidated(event, submit)}
-        onReset={(event) => {
-          event.preventDefault();
-          setRevision((current) => current + 1);
-          reset();
-        }}
-      >
-        {children}
-      </form>
+      <ServerErrors.Provider value={fieldErrors}>
+        <form
+          ref={form}
+          noValidate
+          onSubmit={(event) => submitValidated(event, submit)}
+          onReset={(event) => {
+            event.preventDefault();
+            setRevision((current) => current + 1);
+            reset();
+          }}
+        >
+          {children}
+        </form>
+      </ServerErrors.Provider>
     </ValidationRevision.Provider>
+  );
+}
+
+function FormErrors({ error, general = [], fieldErrors = {} }) {
+  const { t } = useLanguage();
+  const hasFields = Object.keys(fieldErrors).length > 0;
+  if (!error && !general.length && !hasFields) return null;
+  return (
+    <div className="error" role="alert">
+      {error && <div>{t(error)}</div>}
+      {hasFields && <div>{t("Please correct the highlighted fields.")}</div>}
+      {general.map(({ path, message }) => {
+        const lot = /^lots\.(\d+)(?:\.|$)/.exec(path);
+        const prefix = lot
+          ? `${t("Lot")} ${Number(lot[1]) + 1}: `
+          : path === "context"
+            ? `${t("Optional tax context")}: `
+            : path === "futureContext"
+              ? `${t("Future tax context")}: `
+              : "";
+        return (
+          <div key={`${path}:${message}`}>
+            {prefix}
+            {t(message)}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -176,13 +214,21 @@ function Field({ label, children, hint, tip, error }) {
   const controlId = children.props?.id || id;
   const revision = useContext(ValidationRevision);
   const [nativeError, setNativeError] = useState(null);
+  const path = children.props?.name;
+  const serverErrors = useContext(ServerErrors);
   const validationError =
     error ||
+    serverErrors?.[path] ||
     (nativeError &&
     nativeError.revision === revision &&
     nativeError.value === String(children.props?.value ?? "")
       ? nativeError.message
       : "");
+  const errors = Array.isArray(validationError)
+    ? validationError
+    : validationError
+      ? [validationError]
+      : [];
   const control =
     isValidElement(children) && typeof children.type !== "symbol"
       ? cloneElement(children, {
@@ -205,6 +251,7 @@ function Field({ label, children, hint, tip, error }) {
       : children;
   return (
     <div
+      data-field-path={path}
       className={`field${validationError ? " has-error" : ""}`}
       onInvalidCapture={(event) => {
         setNativeError({
@@ -227,11 +274,15 @@ function Field({ label, children, hint, tip, error }) {
         {hint && <small id={`${id}-hint`}>{hint}</small>}
         {validationError && (
           <small className="field-error" role="alert" id={`${id}-error`}>
-            {t(validationError)}
+            {errors.map((message) => (
+              <span key={message} className="field-error__message">
+                {t(message)}
+              </span>
+            ))}
           </small>
         )}
       </div>
     </div>
   );
 }
-export { Tip, Field, ValidatedForm };
+export { Tip, Field, ValidatedForm, FormErrors };

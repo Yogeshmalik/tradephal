@@ -131,3 +131,37 @@ test("new simple-mode and reconciliation messages have both translations", () =>
       assert.notEqual(translate(language, key), key);
   }
 });
+
+test("new drafts use the current India date at midnight instead of the module-load date", async () => {
+  const { currentIndiaDate, freshInitial } =
+    await import("../../src/utils/initialValues.js");
+  const { fresh: plan } = await import("../../src/features/planning/config.js");
+  const { fresh: compare } =
+    await import("../../src/features/comparison/config.js");
+  const before = new Date("2026-12-17T18:29:59Z");
+  const after = new Date("2026-12-17T18:30:00Z");
+  assert.equal(currentIndiaDate(before), "2026-12-17");
+  for (const factory of [freshInitial, plan, compare]) {
+    const draft = factory(before);
+    assert.equal(draft.transactionDate, "2026-12-17");
+    assert.equal(factory(after).transactionDate, "2026-12-18");
+    assert.equal(draft.transactionDate, "2026-12-17");
+  }
+});
+
+test("warning consolidation preserves unique scenario warnings and all distinct assumptions", async () => {
+  const { uniqueWarnings, commonWarnings, remainingWarnings } =
+    await import("../../src/utils/tradeReview.js");
+  assert.deepEqual(uniqueWarnings(["tax", "tax", "BSE", ""]), ["tax", "BSE"]);
+  const common = commonWarnings([
+    ["tax", "NSE"],
+    ["tax", "BSE", "date"],
+  ]);
+  assert.deepEqual(common, ["tax"]);
+  assert.deepEqual(remainingWarnings(["tax", "BSE", "date", "BSE"], common), [
+    "BSE",
+    "date",
+  ]);
+  assert.deepEqual(commonWarnings([["tax"]]), ["tax"]);
+  assert.deepEqual(commonWarnings([]), []);
+});

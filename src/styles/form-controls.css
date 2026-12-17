@@ -188,3 +188,7 @@
     display: none;
   }
 }
+
+.field-error__message {
+  display: block;
+}

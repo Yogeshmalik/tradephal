@@ -1,11 +1,18 @@
 // Project root: npm test; only this suite: npm exec -- vitest run tests/unit/stage5-planning-ui.test.jsx
-import { afterEach, describe, it, expect } from "vitest";
-import { cleanup, render, screen, fireEvent } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import {
+  cleanup,
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import PlanningPage from "../../src/pages/PlanningPage.jsx";
 import { LanguageProvider } from "../../src/locales/Language.jsx";
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   globalThis.localStorage.clear();
 });
 const mount = (mode = "fifo") =>
@@ -58,5 +65,58 @@ describe("Stage 5 planning controls", () => {
       screen.getByLabelText("Annual eligible short-term gains"),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText("Acquisition date")).not.toBeInTheDocument();
+  });
+  it("opens the affected lot disclosure and highlights only the indexed server error", async () => {
+    const { container } = mount();
+    fireEvent.click(screen.getByRole("button", { name: /Add purchase lot/ }));
+    const put = (name, value) =>
+      fireEvent.change(container.querySelector(`[name="${name}"]`), {
+        target: { value },
+      });
+    put("sellPrice", "100");
+    put("quantity", "1");
+    for (const index of [0, 1]) {
+      for (const [field, value] of Object.entries({
+        acquisitionDate: "2025-01-01",
+        quantity: "2",
+        buyValue: "100",
+        buyCharges: "0",
+        deductibleBuyCharges: "0",
+      }))
+        put(`lots.${index}.${field}`, value);
+    }
+    const first = container.querySelector('[name="lots.0.taxBasis"]');
+    const second = container.querySelector('[name="lots.1.taxBasis"]');
+    fireEvent.change(second, { target: { value: "invalid" } });
+    expect(second.closest("details").open).toBe(false);
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue({
+        ok: false,
+        json: async () => ({
+          success: false,
+          error: {
+            fieldPaths: [
+              {
+                path: ["lots", 1, "taxBasis"],
+                message: "Check the value in this field.",
+              },
+            ],
+          },
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    fireEvent.submit(
+      screen.getByRole("button", { name: "Calculate" }).closest("form"),
+    );
+    await waitFor(() => expect(second).toHaveAttribute("aria-invalid", "true"));
+    expect(first).toHaveAttribute("aria-invalid", "false");
+    expect(second.closest("details").open).toBe(true);
+    expect(second).toHaveFocus();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).lots[1].taxBasis).toBe(
+      "invalid",
+    );
+    fireEvent.change(second, { target: { value: "100" } });
+    expect(second).toHaveAttribute("aria-invalid", "false");
   });
 });

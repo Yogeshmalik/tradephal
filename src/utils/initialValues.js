@@ -4,10 +4,12 @@ const indiaDate = new Intl.DateTimeFormat("en-CA", {
   month: "2-digit",
   day: "2-digit",
 });
-const parts = Object.fromEntries(
-  indiaDate.formatToParts(new Date()).map((part) => [part.type, part.value]),
-);
-const today = `${parts.year}-${parts.month}-${parts.day}`;
+export function currentIndiaDate(now = new Date()) {
+  const parts = Object.fromEntries(
+    indiaDate.formatToParts(now).map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
 const initial = {
   broker: "zerodha",
   exchange: "NSE",
@@ -18,7 +20,7 @@ const initial = {
   longQuantity: "60",
   buyPrice: "281.80",
   sellPrice: "290",
-  transactionDate: today,
+  transactionDate: currentIndiaDate(),
   dpCategory: "male",
   buyOrders: "1",
   sellOrders: "1",
@@ -34,4 +36,8 @@ const initial = {
   tickSize: "",
 };
 
+export const freshInitial = (now = new Date()) => ({
+  ...initial,
+  transactionDate: currentIndiaDate(now),
+});
 export { initial };

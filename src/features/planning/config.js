@@ -1,4 +1,4 @@
-import { initial } from "../../utils/initialValues.js";
+import { currentIndiaDate } from "../../utils/initialValues.js";
 export const modeGroups = [
   [
     "Stock Sale",
@@ -45,12 +45,12 @@ export const blankLot = (id) => ({
   deductibleBuyCharges: "",
   taxBasis: "",
 });
-export const fresh = () => ({
+export const fresh = (now = new Date()) => ({
   broker: "zerodha",
   exchange: "NSE",
   bseGroup: "",
   dpCategory: "male",
-  transactionDate: initial.transactionDate,
+  transactionDate: currentIndiaDate(now),
   sellOrders: "1",
   tickSize: "",
   quantity: "",

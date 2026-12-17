@@ -1,3 +1,5 @@
+import { ResultWarnings } from "../../components/EstimateNotice.jsx";
+import { commonWarnings, uniqueWarnings } from "../../utils/tradeReview.js";
 import SourceList from "../../components/SourceList.jsx";
 import MetricGrid from "../../components/MetricGrid.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
@@ -5,7 +7,7 @@ import { rupees, pct } from "../../utils/formatters.js";
 import CalendarReminder from "../../components/CalendarReminder.jsx";
 import TradeReview from "../../components/TradeReview.jsx";
 import SaleValueFlow from "../../components/SaleValueFlow.jsx";
-function TradeResult({ title, data }) {
+function TradeResult({ title, data, sharedWarnings }) {
   const { t } = useLanguage();
   const c = data.calculation;
   return (
@@ -88,11 +90,10 @@ function TradeResult({ title, data }) {
           </table>
         </div>
       </details>
-      <ul>
-        {c.transaction.warnings.map((w) => (
-          <li key={w}>{t(w)}</li>
-        ))}
-      </ul>
+      <ResultWarnings
+        warnings={c.transaction.warnings}
+        shared={sharedWarnings}
+      />
       <details>
         <summary>{t("View full breakdown")}</summary>
         <MetricGrid
@@ -146,7 +147,7 @@ function Purchase({ data }) {
     </section>
   );
 }
-function Candidate({ candidate, label, unit }) {
+function Candidate({ candidate, label, unit, sharedWarnings }) {
   const { t } = useLanguage();
   return (
     <section className="planning-outcome">
@@ -173,7 +174,11 @@ function Candidate({ candidate, label, unit }) {
               "Candidate verified against the selected target, not a guaranteed global minimum. Confirm actual exchange tick size and order restrictions.",
             )}
           </p>
-          <TradeResult title="Candidate breakdown" data={candidate.result} />
+          <TradeResult
+            title="Candidate breakdown"
+            data={candidate.result}
+            sharedWarnings={sharedWarnings}
+          />
         </>
       ) : (
         <p role="status">
@@ -187,6 +192,21 @@ function Candidate({ candidate, label, unit }) {
 }
 export default function PlanningResults({ report }) {
   const { t } = useLanguage();
+  // Only move assumptions shared by the result scenarios that are actually rendered.
+  const scenarios = [
+    report.current,
+    report.future,
+    ...(report.rows ?? []),
+    report.equivalent?.result,
+    report.found?.result,
+    report.breakEven?.result,
+  ].filter((item) => item?.calculation);
+  const sharedWarnings = uniqueWarnings([
+    ...(report.warnings ?? []),
+    ...commonWarnings(
+      scenarios.map((item) => item.calculation.transaction.warnings ?? []),
+    ),
+  ]);
   return (
     <section className="panel planning-panel" aria-labelledby="plan-result">
       <h2 id="plan-result">{t("Planning results")}</h2>
@@ -194,6 +214,7 @@ export default function PlanningResults({ report }) {
         <TradeResult
           title={report.mode === "wait" ? "Sell today" : "Stock sale"}
           data={report.current}
+          sharedWarnings={sharedWarnings}
         />
       )}
       {report.current && (
@@ -209,7 +230,11 @@ export default function PlanningResults({ report }) {
       )}
       {report.future && (
         <>
-          <TradeResult title="Sell on future date" data={report.future} />
+          <TradeResult
+            title="Sell on future date"
+            data={report.future}
+            sharedWarnings={sharedWarnings}
+          />
           <MetricGrid
             className="planning-figures"
             items={[
@@ -243,6 +268,7 @@ export default function PlanningResults({ report }) {
             ]}
           />
           <Candidate
+            sharedWarnings={sharedWarnings}
             candidate={report.equivalent}
             label="Equivalent future selling price"
             unit="price"
@@ -308,7 +334,11 @@ export default function PlanningResults({ report }) {
               <summary>
                 {t("View full breakdown")} · {rupees(r.price)}
               </summary>
-              <TradeResult title="Stock sale" data={r} />
+              <TradeResult
+                title="Stock sale"
+                data={r}
+                sharedWarnings={sharedWarnings}
+              />
             </details>
           ))}
         </>
@@ -328,6 +358,7 @@ export default function PlanningResults({ report }) {
             ]}
           />
           <Candidate
+            sharedWarnings={sharedWarnings}
             candidate={report.found}
             label="Required sale quantity"
             unit="quantity"
@@ -343,6 +374,7 @@ export default function PlanningResults({ report }) {
             ]}
           />
           <Candidate
+            sharedWarnings={sharedWarnings}
             candidate={report.breakEven}
             label="Break-even selling price"
             unit="price"
@@ -397,15 +429,8 @@ export default function PlanningResults({ report }) {
           <SourceList className="planning-sources" items={report.sources} />
         </>
       )}
+      <ResultWarnings warnings={sharedWarnings} />
       {!report.current && <CalendarReminder />}
-      <details open>
-        <summary>{t("Calculation assumptions")}</summary>
-        <ul>
-          {report.warnings.map((w) => (
-            <li key={w}>{t(w)}</li>
-          ))}
-        </ul>
-      </details>
     </section>
   );
 }

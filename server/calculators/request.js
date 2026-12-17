@@ -66,6 +66,10 @@ export function handleCalculation(req, res, calculation) {
       code: "INVALID_REQUEST",
       message: parsed.error.issues[0].message,
       fields: parsed.error.flatten().fieldErrors,
+      fieldPaths: parsed.error.issues.map(({ path, message }) => ({
+        path,
+        message,
+      })),
     });
   const data = parsed.data;
   try {

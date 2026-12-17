@@ -248,7 +248,7 @@
 /* One baseline for all three footer metadata items. */
 .site-footer__bottom {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px 16px;
   padding-top: 12px;
@@ -263,8 +263,21 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.site-footer__identity {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.site-footer__separator {
+  flex: none;
+}
+.site-footer__motto {
+  flex: 0 1 auto;
+}
 .site-footer__copyright {
   text-align: left;
+  white-space: nowrap;
 }
 .site-footer__bottom .site-footer__credit {
   justify-self: end;
@@ -361,15 +374,24 @@
     gap: 12px;
   }
   .site-footer__bottom {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 4px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 14px;
   }
   .site-footer__copyright {
     text-align: left;
+    white-space: nowrap;
   }
   .site-footer__bottom .site-footer__credit {
-    grid-column: 1 / -1;
-    min-height: 32px;
+    justify-self: start;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 28px;
+  }
+  .site-footer__identity {
+    font-size: inherit;
+    max-width: 100%;
   }
 }
 

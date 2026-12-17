@@ -242,7 +242,7 @@ test("App dropdowns, inline validation and trade settings preserve form behavior
     assert.match(select, pattern);
   assert.match(
     read("src/components/FormField.jsx"),
-    /<form noValidate onSubmit=\{\(event\) => submitValidated/,
+    /<form[^>]*noValidate onSubmit=\{\(event\) => submitValidated/,
   );
   const validator = read("src/utils/formValidation.js");
   assert.match(validator, /control.checkValidity\(\)/);
@@ -254,7 +254,7 @@ test("App dropdowns, inline validation and trade settings preserve form behavior
   ]) {
     assert.match(
       read(path),
-      /<ValidatedForm submit=\{submit\} reset=\{reset\}>/,
+      /<ValidatedForm submit=\{submit\} reset=\{reset\} fieldErrors=\{fieldErrors\}>/,
     );
     assert.match(
       read(path),
@@ -273,4 +273,48 @@ test("App dropdowns, inline validation and trade settings preserve form behavior
     read("src/App.jsx"),
     /className="site-footer__copyright"[\s\S]*className="site-footer__motto"/,
   );
+});
+
+test("nested server errors preserve field identity and unmapped messages", async () => {
+  const { mapServerErrors } = await import("../../src/utils/formValidation.js");
+  const mapped = mapServerErrors(
+    {
+      fieldPaths: [
+        { path: ["lots", 1, "creditDate"], message: "date" },
+        { path: ["lots", 0, "taxBasis"], message: "basis" },
+        { path: ["trade", "buyPrice"], message: "price" },
+        { path: ["prices", 2], message: "scenario" },
+        { path: ["context"], message: "combined allocation" },
+        { path: [], message: "cross-field" },
+        { path: ["lots", 1, "creditDate"], message: "date" },
+      ],
+    },
+    ["lots.1.creditDate", "lots.0.taxBasis", "trade.buyPrice", "prices"],
+  );
+  assert.deepEqual(mapped.fields, {
+    "lots.1.creditDate": ["date"],
+    "lots.0.taxBasis": ["basis"],
+    "trade.buyPrice": ["price"],
+    prices: ["scenario"],
+  });
+  assert.deepEqual(mapped.general, [
+    { path: "context", message: "combined allocation" },
+    { path: "", message: "cross-field" },
+  ]);
+  assert.deepEqual(
+    mapServerErrors({ fields: { trade: ["nested"] } }, ["trade.buyPrice"]),
+    { fields: {}, general: [{ path: "trade", message: "nested" }] },
+  );
+  assert.deepEqual(
+    mapServerErrors(
+      { fieldPaths: [{ path: ["lots", 0, "creditDate"], message: "date" }] },
+      ["lots.0.acquisitionDate"],
+      { "lots.0.creditDate": "lots.0.acquisitionDate" },
+    ),
+    { fields: { "lots.0.acquisitionDate": ["date"] }, general: [] },
+  );
+  assert.deepEqual(mapServerErrors({ message: "unavailable" }, []), {
+    fields: {},
+    general: [{ path: "", message: "unavailable" }],
+  });
 });

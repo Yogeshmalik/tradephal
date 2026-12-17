@@ -1,3 +1,4 @@
+import { ResultWarnings } from "./EstimateNotice.jsx";
 import FinanceIllustration from "./FinanceIllustration.jsx";
 import { moneyReview } from "../utils/tradeReview.js";
 import MetricGrid from "./MetricGrid.jsx";
@@ -109,11 +110,7 @@ function Results({ data, kind }) {
       )}
 
       <SaleValueFlow calculation={calculation} />
-      {calculation.transaction.warnings?.map((warning) => (
-        <p className="result-assumption" key={warning}>
-          <small>{t(warning)}</small>
-        </p>
-      ))}
+      <ResultWarnings warnings={calculation.transaction.warnings} />
       <Suspense fallback={null}>
         <TradeReview
           calculation={calculation}

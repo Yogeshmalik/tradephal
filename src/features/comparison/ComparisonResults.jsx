@@ -1,3 +1,5 @@
+import { ResultWarnings } from "../../components/EstimateNotice.jsx";
+import { commonWarnings } from "../../utils/tradeReview.js";
 import Select from "../../components/Select.jsx";
 import MetricGrid from "../../components/MetricGrid.jsx";
 import SourceList from "../../components/SourceList.jsx";
@@ -11,7 +13,7 @@ import {
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 import { rupees, pct } from "../../utils/formatters.js";
 import { rate, nameFor, brokerageLabel, dpLabel } from "./config.js";
-function Details({ row }) {
+function Details({ row, sharedWarnings }) {
   const { t } = useLanguage();
   const c = row.calculation;
   return (
@@ -53,12 +55,10 @@ function Details({ row }) {
           </div>
         ))}
       </dl>
-      <p>{t("Calculation assumptions")}</p>
-      <ul>
-        {c.transaction.warnings.map((w) => (
-          <li key={w}>{t(w)}</li>
-        ))}
-      </ul>
+      <ResultWarnings
+        warnings={c.transaction.warnings}
+        shared={sharedWarnings}
+      />
       <SourceList
         className="comparison-sources"
         items={c.transaction.sources}
@@ -155,6 +155,14 @@ export default function ComparisonResults({
   resetFilters,
 }) {
   const { t } = useLanguage();
+  const sharedWarnings =
+    view === "trade"
+      ? commonWarnings(
+          rows
+            .filter((row) => !row.unavailable && row.calculation)
+            .map((row) => row.calculation.transaction.warnings ?? []),
+        )
+      : [];
   return (
     <section className="panel comparison-panel">
       <h2 id="comparison-heading">
@@ -251,6 +259,7 @@ export default function ComparisonResults({
         <>
           <ComparisonHighlights rows={rows} />
           <ComparisonCostBars rows={rows} />
+          <ResultWarnings warnings={sharedWarnings} />
         </>
       )}
       <div
@@ -327,7 +336,7 @@ export default function ComparisonResults({
                         ))}
                         <td>{pct(r.calculation.result.returnPercentage)}</td>
                         <td>
-                          <Details row={r} />
+                          <Details row={r} sharedWarnings={sharedWarnings} />
                         </td>
                       </>
                     )}

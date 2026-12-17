@@ -431,3 +431,22 @@ button.primary-action:hover:not(:disabled),
     animation: none;
   }
 }
+
+.result-warnings {
+  color: #aab6c2;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.result-warnings strong {
+  color: #d6e2eb;
+  font-weight: 600;
+}
+.result-warnings ul {
+  margin: 4px 0 0;
+  padding-inline-start: 17px;
+}
+.result-warnings li + li {
+  margin-top: 3px;
+}
