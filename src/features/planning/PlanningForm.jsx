@@ -1,5 +1,7 @@
+import TradeSettings from "../../components/TradeSettings.jsx";
+import Select from "../../components/Select.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
-import { Field } from "../../components/FormField.jsx";
+import { Field, ValidatedForm } from "../../components/FormField.jsx";
 import { allBrokers } from "../../content/comparisonTariffs.js";
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 import { fieldProps } from "../../utils/fieldProps.js";
@@ -66,9 +68,9 @@ export default function PlanningForm({
   const lotField = fieldProps;
   return (
     <section className="panel planning-panel">
-      <form onSubmit={submit}>
+      <ValidatedForm submit={submit} reset={reset}>
         <Field label={t("Choose a planning tool")}>
-          <select
+          <Select
             value={mode}
             onChange={(e) => {
               invalidate();
@@ -84,24 +86,22 @@ export default function PlanningForm({
                 ))}
               </optgroup>
             ))}
-          </select>
+          </Select>
         </Field>
         <div className="form-grid planning-grid">
-          <Field
-            label={t(
-              mode === "annual" ? "Date within tax year" : "Transaction date",
-            )}
-          >
-            <input
-              required
-              {...field("transactionDate", "date")}
-              onChange={(e) => change("transactionDate", e.target.value)}
-            />
-          </Field>
+          {mode === "annual" && (
+            <Field label={t("Date within tax year")}>
+              <input
+                required
+                {...field("transactionDate", "date")}
+                onChange={(e) => change("transactionDate", e.target.value)}
+              />
+            </Field>
+          )}
           {mode !== "annual" && (
             <>
               <Field label={t("Broker")}>
-                <select
+                <Select
                   value={draft.broker}
                   onChange={(e) => change("broker", e.target.value)}
                 >
@@ -112,20 +112,20 @@ export default function PlanningForm({
                         {b.name}
                       </option>
                     ))}
-                </select>
+                </Select>
               </Field>
               <Field label={t("Exchange")}>
-                <select
+                <Select
                   value={draft.exchange}
                   onChange={(e) => change("exchange", e.target.value)}
                 >
                   <option>NSE</option>
                   <option>BSE</option>
-                </select>
+                </Select>
               </Field>
               {draft.exchange === "BSE" && (
                 <Field label={t("BSE fee category")}>
-                  <select
+                  <Select
                     required
                     value={draft.bseGroup}
                     onChange={(e) => change("bseGroup", e.target.value)}
@@ -136,18 +136,9 @@ export default function PlanningForm({
                         {t(label)}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </Field>
               )}
-              <Field label={t("DP tariff category")}>
-                <select
-                  value={draft.dpCategory}
-                  onChange={(e) => change("dpCategory", e.target.value)}
-                >
-                  <option value="male">{t("Male")}</option>
-                  <option value="female">{t("Female")}</option>
-                </select>
-              </Field>
               {mode !== "average" && (
                 <>
                   {mode !== "prices" && (
@@ -159,13 +150,6 @@ export default function PlanningForm({
                       />
                     </Field>
                   )}
-                  <Field label={t("Sell orders")}>
-                    <input
-                      required
-                      {...field("sellOrders", "text", "numeric")}
-                      onChange={(e) => change("sellOrders", e.target.value)}
-                    />
-                  </Field>
                   {!["cash", "recover"].includes(mode) && (
                     <Field label={t("Quantity to sell")}>
                       <input
@@ -173,21 +157,6 @@ export default function PlanningForm({
                         {...field("quantity", "text", "numeric")}
                         onChange={(e) => change("quantity", e.target.value)}
                       />
-                    </Field>
-                  )}
-                  {["wait", "break-even"].includes(mode) && (
-                    <Field label={t("Tick size")}>
-                      <select
-                        value={draft.tickSize}
-                        onChange={(e) => change("tickSize", e.target.value)}
-                      >
-                        <option value="">{t("Unknown - assume ₹0.01")}</option>
-                        {["0.01", "0.05", "0.1", "0.5", "1", "5"].map((x) => (
-                          <option key={x} value={x}>
-                            ₹{x}
-                          </option>
-                        ))}
-                      </select>
                     </Field>
                   )}
                 </>
@@ -213,6 +182,53 @@ export default function PlanningForm({
             </>
           )}
         </div>
+        {mode !== "annual" && (
+          <TradeSettings
+            date={draft.transactionDate}
+            category={draft.dpCategory}
+          >
+            <Field label={t("Transaction date")}>
+              <input
+                required
+                {...field("transactionDate", "date")}
+                onChange={(e) => change("transactionDate", e.target.value)}
+              />
+            </Field>
+            <Field label={t("DP tariff category")}>
+              <Select
+                value={draft.dpCategory}
+                onChange={(e) => change("dpCategory", e.target.value)}
+              >
+                <option value="male">{t("Male")}</option>
+                <option value="female">{t("Female")}</option>
+              </Select>
+            </Field>
+            {mode !== "average" && (
+              <Field label={t("Sell orders")}>
+                <input
+                  required
+                  {...field("sellOrders", "text", "numeric")}
+                  onChange={(e) => change("sellOrders", e.target.value)}
+                />
+              </Field>
+            )}
+            {["wait", "break-even"].includes(mode) && (
+              <Field label={t("Tick size")}>
+                <Select
+                  value={draft.tickSize}
+                  onChange={(e) => change("tickSize", e.target.value)}
+                >
+                  <option value="">{t("Unknown - assume ₹0.01")}</option>
+                  {["0.01", "0.05", "0.1", "0.5", "1", "5"].map((x) => (
+                    <option key={x} value={x}>
+                      ₹{x}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            )}
+          </TradeSettings>
+        )}
         {mode !== "annual" && (
           <>
             <h2>{t("Remaining purchase lots")}</h2>
@@ -389,13 +405,13 @@ export default function PlanningForm({
         {["cash", "recover"].includes(mode) && (
           <div className="form-grid planning-grid">
             <Field label={t("Cash basis")}>
-              <select
+              <Select
                 value={draft.cashBasis}
                 onChange={(e) => change("cashBasis", e.target.value)}
               >
                 <option value="afterTax">{t("After-tax proceeds")}</option>
                 <option value="broker">{t("Broker proceeds")}</option>
-              </select>
+              </Select>
             </Field>
             {mode === "cash" && (
               <Field label={t("Desired cash amount")}>
@@ -441,13 +457,13 @@ export default function PlanningForm({
           <button type="submit" className="primary-action" disabled={loading}>
             {t(loading ? "Calculating…" : "Calculate")}
           </button>
-          <button type="button" className="secondary-action" onClick={reset}>
+          <button type="reset" className="secondary-action">
             {t("Reset")}
           </button>
         </div>
-      </form>
+      </ValidatedForm>
       {error && (
-        <p role="alert" className="planning-error">
+        <p role="alert" className="error planning-error">
           {t(error)}
         </p>
       )}

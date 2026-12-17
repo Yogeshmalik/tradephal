@@ -64,7 +64,7 @@ tests/         smoke, unit and browser tests
 docs/          engineering and release documentation
 ```
 
-The compact workspace uses shared input styles, a single quick calculator dialog and focused planning/comparison feature modules.
+The compact workspace uses shared input styles, app-styled dropdowns and inline validation, collapsible trade settings, one quick calculator dialog and focused planning/comparison modules.
 
 ## Scope and limitations
 

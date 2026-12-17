@@ -1,3 +1,4 @@
+import Select from "./Select.jsx";
 import MetricGrid from "./MetricGrid.jsx";
 import SaleValueFlow from "./SaleValueFlow.jsx";
 import { useState } from "react";
@@ -54,14 +55,14 @@ function StatementCheck({ calculation }) {
           />
         </Field>
         <Field label={t("Compare the same profit basis")}>
-          <select value={basis} onChange={(e) => setBasis(e.target.value)}>
+          <Select value={basis} onChange={(e) => setBasis(e.target.value)}>
             <option value="gross">
               {t("Before trading charges and income tax")}
             </option>
             <option value="beforeTax">
               {t("After trading charges, before income tax")}
             </option>
-          </select>
+          </Select>
         </Field>
       </div>
       {reported.trim() &&

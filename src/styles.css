@@ -11,6 +11,7 @@
 
 @import "./styles/reliability.css";
 @import "./styles/compact-workspace.css";
+@import "./styles/form-controls.css";
 
 /* Shared, visible page summaries also rendered in static HTML. */
 .route-overview {

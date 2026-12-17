@@ -1,3 +1,4 @@
+import Select from "../components/Select.jsx";
 import PageHeading from "../components/PageHeading.jsx";
 import ReportActions from "../reports/ReportActions.jsx";
 import { displayValue } from "../reports/reportModel.js";
@@ -295,7 +296,7 @@ function Calculator({ kind = "sale" }) {
                 )}
                 error={fieldErrors.targetType}
               >
-                <select
+                <Select
                   id="targetType"
                   value={targetType}
                   onChange={(event) => {
@@ -311,7 +312,7 @@ function Calculator({ kind = "sale" }) {
                 >
                   <option value="percentage">{t("Percentage")}</option>
                   <option value="amount">{t("Rupee amount")}</option>
-                </select>
+                </Select>
               </Field>
               <Field
                 label={

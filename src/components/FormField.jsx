@@ -1,5 +1,7 @@
 import {
   cloneElement,
+  createContext,
+  useContext,
   isValidElement,
   useEffect,
   useId,
@@ -9,6 +11,28 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useLanguage } from "../locales/Language.jsx";
+import { submitValidated } from "../utils/formValidation.js";
+
+const ValidationRevision = createContext(0);
+
+function ValidatedForm({ children, submit, reset }) {
+  const [revision, setRevision] = useState(0);
+  return (
+    <ValidationRevision.Provider value={revision}>
+      <form
+        noValidate
+        onSubmit={(event) => submitValidated(event, submit)}
+        onReset={(event) => {
+          event.preventDefault();
+          setRevision((current) => current + 1);
+          reset();
+        }}
+      >
+        {children}
+      </form>
+    </ValidationRevision.Provider>
+  );
+}
 
 // Hover for a mouse, focus for a keyboard, tap for touch. A portal keeps help
 // out of clipping table/field containers and preserves input alignment.
@@ -150,37 +174,64 @@ function Field({ label, children, hint, tip, error }) {
   const { t } = useLanguage();
   const id = useId();
   const controlId = children.props?.id || id;
+  const revision = useContext(ValidationRevision);
+  const [nativeError, setNativeError] = useState(null);
+  const validationError =
+    error ||
+    (nativeError &&
+    nativeError.revision === revision &&
+    nativeError.value === String(children.props?.value ?? "")
+      ? nativeError.message
+      : "");
   const control =
     isValidElement(children) && typeof children.type !== "symbol"
       ? cloneElement(children, {
           id: controlId,
-          "aria-invalid": Boolean(error),
+          "aria-invalid": Boolean(validationError),
+          "aria-labelledby": `${id}-label`,
+          onChange: (event) => {
+            setNativeError(null);
+            children.props.onChange?.(event);
+          },
           "aria-describedby":
             [
               children.props["aria-describedby"],
               hint && `${id}-hint`,
-              error && `${id}-error`,
+              validationError && `${id}-error`,
             ]
               .filter(Boolean)
               .join(" ") || undefined,
         })
       : children;
   return (
-    <div className={`field${error ? " has-error" : ""}`}>
+    <div
+      className={`field${validationError ? " has-error" : ""}`}
+      onInvalidCapture={(event) => {
+        setNativeError({
+          revision,
+          value: String(event.target.value),
+          message: event.target.validity.valueMissing
+            ? "This field is required."
+            : "Check the value in this field.",
+        });
+      }}
+    >
       <div className="field-label">
-        <label htmlFor={controlId}>{label}</label>
+        <label id={`${id}-label`} htmlFor={controlId}>
+          {label}
+        </label>
         {tip && <Tip>{tip}</Tip>}
       </div>
       {control}
       <div className="field-feedback">
         {hint && <small id={`${id}-hint`}>{hint}</small>}
-        {error && (
-          <small className="field-error" id={`${id}-error`}>
-            {t(error)}
+        {validationError && (
+          <small className="field-error" role="alert" id={`${id}-error`}>
+            {t(validationError)}
           </small>
         )}
       </div>
     </div>
   );
 }
-export { Tip, Field };
+export { Tip, Field, ValidatedForm };

@@ -8,11 +8,11 @@
 .secondary-action {
   width: auto;
   margin: 0;
-  padding: 6px 10px;
+  padding: 4px 10px;
   color: #d6dbe2;
   background: #17232d;
   border: 1px solid #344250;
-  font-size: 0.85rem;
+  font-size: var(--button-font-size);
   min-height: var(--control-height);
 }
 .secondary-action:hover:not(:disabled) {
@@ -38,11 +38,11 @@
 .field-help__glyph {
   display: grid;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border: 1px solid #607080;
   border-radius: 50%;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 650;
   line-height: 1;
 }
@@ -117,7 +117,7 @@
 }
 .quick-calculator__keys button {
   margin: 0;
-  min-height: 44px;
+  min-height: max(36px, var(--control-height));
   padding: 8px;
   background: #243441;
   color: #f3f4f6;

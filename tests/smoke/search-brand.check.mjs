@@ -182,10 +182,10 @@ import { fieldProps } from "../../src/utils/fieldProps.js";
       maxLength: 18,
     });
     const css = read("src/styles/calculator-layout.css");
-    assert.match(css, /--control-height: 36px/);
+    assert.match(css, /--control-height: 32px/);
     assert.match(
       css,
-      /@media \(max-width: 980px\), \(any-pointer: coarse\)[\s\S]*--control-height: 40px/,
+      /@media \(max-width: 980px\), \(any-pointer: coarse\)[\s\S]*--control-height: 36px/,
     );
   });
 }

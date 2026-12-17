@@ -9,7 +9,7 @@ import { modeGroups } from "../../src/features/planning/config.js";
 
   test("uses one editable-control baseline and never disables zoom", () => {
     const css = read("src/styles/calculator-layout.css");
-    assert.match(css, /--control-height:\s*36px/);
+    assert.match(css, /--control-height:\s*32px/);
     assert.match(
       css,
       /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*var\(--control-font-size\)/,
@@ -139,9 +139,9 @@ import { modeGroups } from "../../src/features/planning/config.js";
       /metric-grid \$\{className\}/,
     );
     const css = read("src/styles/calculator-layout.css");
-    assert.match(css, /--control-height: 36px/);
-    assert.match(css, /--control-font-size: 14px/);
-    assert.match(css, /--control-height: 40px; --control-font-size: 16px/);
+    assert.match(css, /--control-height: 32px/);
+    assert.match(css, /--control-font-size: 13px/);
+    assert.match(css, /--control-height: 36px; --control-font-size: 16px/);
     assert.doesNotMatch(
       read("index.html"),
       /user-scalable=no|maximum-scale=1(?:[", ]|$)/i,
@@ -149,13 +149,13 @@ import { modeGroups } from "../../src/features/planning/config.js";
   });
 }
 
-test("Shared dropdown inset and route scrolling preserve native accessibility", () => {
+test("Shared dropdown inset and route scrolling preserve accessibility", () => {
   const read = (path) =>
     readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
   const css = read("src/styles/calculator-layout.css");
-  assert.match(css, /padding-inline-end:\s*34px/);
-  assert.match(css, /background-position:\s*right 11px center/);
-  assert.match(css, /forced-colors: active[\s\S]*appearance: auto/);
+  const controls = read("src/styles/form-controls.css");
+  assert.match(controls, /\.app-select__trigger\s*\{[\s\S]*padding: 2px 10px/);
+  assert.match(controls, /forced-colors: active[\s\S]*ButtonText/);
   const route = read("src/components/RouteScroll.jsx");
   assert.match(
     read("src/App.jsx"),
@@ -193,7 +193,7 @@ test("Shell links, decorative visuals and motion respect brand and user settings
   );
 });
 
-test("V7 shell uses consistent footer metadata, localized motto and compact native controls", () => {
+test("Shell uses consistent footer metadata, localized motto and compact controls", () => {
   const read = (path) =>
     readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
   const app = read("src/App.jsx");
@@ -217,10 +217,60 @@ test("V7 shell uses consistent footer metadata, localized motto and compact nati
   );
   assert.match(
     read("src/styles/calculator-experience.css"),
-    /\.field-help__glyph\s*\{[^}]*width: 16px/,
+    /\.field-help__glyph\s*\{[^}]*width: 14px/,
   );
   const drawer = read("src/components/ToolsDrawer.jsx");
   assert.doesNotMatch(drawer, /Suspense|setLoaded/);
   assert.match(drawer, /preventScroll: true/);
   assert.match(read("src/styles/compact-workspace.css"), /tools-enter 220ms/);
+});
+
+test("App dropdowns, inline validation and trade settings preserve form behavior", () => {
+  const read = (path) =>
+    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  const select = read("src/components/Select.jsx");
+  for (const pattern of [
+    /role="combobox"/,
+    /role="listbox"/,
+    /role="option"/,
+    /aria-activedescendant/,
+    /ArrowDown/,
+    /Escape/,
+    /createPortal/,
+    /select hidden/,
+  ])
+    assert.match(select, pattern);
+  assert.match(
+    read("src/components/FormField.jsx"),
+    /<form noValidate onSubmit=\{\(event\) => submitValidated/,
+  );
+  const validator = read("src/utils/formValidation.js");
+  assert.match(validator, /control.checkValidity\(\)/);
+  assert.match(validator, /parent.open = true/);
+  assert.doesNotMatch(validator, /\.reportValidity\(/);
+  for (const path of [
+    "src/features/planning/PlanningForm.jsx",
+    "src/features/comparison/ComparisonForm.jsx",
+  ]) {
+    assert.match(
+      read(path),
+      /<ValidatedForm submit=\{submit\} reset=\{reset\}>/,
+    );
+    assert.match(
+      read(path),
+      /<TradeSettings[\s\S]*transactionDate[\s\S]*dpCategory[\s\S]*<\/TradeSettings>/,
+    );
+  }
+  assert.match(
+    read("src/components/TradeInputs.jsx"),
+    /<TradeSettings[\s\S]*transactionDate[\s\S]*dpCategory[\s\S]*<\/TradeSettings>/,
+  );
+  assert.match(
+    read("src/components/TradeSettings.jsx"),
+    /These values still apply when this section is closed/,
+  );
+  assert.match(
+    read("src/App.jsx"),
+    /className="site-footer__copyright"[\s\S]*className="site-footer__motto"/,
+  );
 });

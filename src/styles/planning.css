@@ -3,7 +3,7 @@
   margin-top: 14px;
   min-width: 0;
 }
-.planning-panel p,
+.planning-panel p:not(.error),
 .planning-panel li,
 .planning-notice {
   color: #b9c5ce;
@@ -85,9 +85,6 @@
 .planning-actions button {
   width: auto;
   margin: 0;
-}
-.planning-error {
-  color: #fca5a5 !important;
 }
 @media (max-width: 620px) {
   .planning-panel {

@@ -1,3 +1,4 @@
+import Select from "./components/Select.jsx";
 import RouteScroll from "./components/RouteScroll.jsx";
 import RepositoryLink from "./components/RepositoryLink.jsx";
 import ToolsDrawer from "./components/ToolsDrawer.jsx";
@@ -96,7 +97,7 @@ function SiteHeader() {
       <div className="topbar__inner">
         <Brand onClick={closeMobileNav} />
         <div className="topbar__actions">
-          <select
+          <Select
             className="language-switch"
             aria-label="Language / भाषा"
             value={language}
@@ -107,7 +108,7 @@ function SiteHeader() {
                 {compactLanguage ? short : full}
               </option>
             ))}
-          </select>
+          </Select>
           <ToolsDrawer onOpen={closeMobileNav} />
           <button
             className="mobile-nav-toggle"
@@ -224,11 +225,11 @@ function App() {
           <InstallApp />
 
           <div className="site-footer__bottom">
-            <p className="site-footer__motto">
-              {t("Calculate first. Trade later.")}
-            </p>
             <p className="site-footer__copyright">
               © {new Date().getFullYear()} TradePhal
+            </p>
+            <p className="site-footer__motto">
+              {t("Calculate first. Trade later.")}
             </p>
             <a
               className="site-footer__credit"

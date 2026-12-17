@@ -1,13 +1,21 @@
 # Interface and maintenance review
 
-## Current compact workspace (V7)
+## Current compact workspace (V8)
 
-- Core fields and native dropdowns share 36px/14px desktop controls; narrow screens and coarse pointers use 40px/16px, and iOS WebKit keeps 16px editable text. Native date inputs, manual zoom and translated labels remain supported.
+- Core controls share 32px desktop and 36px narrow/touch heights. Editable text is 13px desktop, 16px on narrow/touch/iOS; app combobox labels are 13/14px. Native date inputs, manual zoom and translated labels remain supported.
 - A single pre-mounted quick calculator dialog in the header replaces per-page copies and avoids the first-open loading/resize shift. Escape closes the drawer and focus returns to its trigger without scrolling. Mobile language labels use EN/HI/HNG (full labels above 620px). Footer metadata shares one size, mobile GitHub is icon-only, and route-summary dividers are full width. Financial warnings remain in the workspace and results rather than repeating in the footer. Help and FAQ links remain in the footer.
 - Planning and comparison use feature-local forms, result components and configuration. Nine planning modes are grouped; optional settings are disclosed progressively. Closing comparison/planning settings retains values; closing calculator advanced mode restores simple assumptions.
 - Results emphasize existing calculated values, with a reconciled sale-proceeds breakdown and a broker-fee comparison chart. The detailed tables, warnings, source references and PDF actions remain available. Charts are CSS/SVG and text equivalents, not market forecasts.
 - Brand logo variants and icon sizes are collapsible; all downloads remain available. Visible, localized route summaries and existing indexing configuration remain intact.
 - No new dependency, external image request, financial tariff, formula or API changes. Further large refactors and third-party animation libraries are intentionally deferred. Complete React, lint, browser, print and production checks are release gates.
+
+### Focused V8 audit
+
+- Browser-native validation popups existed in Planning and Compare; `ValidatedForm` now opens invalid disclosures, focuses the first invalid control and renders localized inline errors. The backend remains authoritative. Detailed API errors for nested planning lots are still reported as a form alert rather than mapped to individual fields.
+- Date/DP settings previously occupied core form rows. They are now collapsed by default, retain their submitted values and display the selected date/category. Planning also collapses order count and solver tick size. Annual tax date and explicit BSE eligibility remain visible. Do not merge this disclosure into the calculator's separate simple/advanced policy.
+- The native dropdown menus were device-specific; a single portal-based combobox now styles options, preserves native hidden select constraints, handles keyboard/typeahead and keeps menu contents within the viewport. No new packages. Native date-picker dialogs remain OS-specific by design.
+- Footer copyright precedes the secondary motto. Shared text hierarchy, smaller placeholders/buttons/tooltip glyph, compact empty state and visually hidden request-status duplicates reduce space. Long translated values can wrap or be read in the expanded dropdown. Do not remove financial assumptions or the SEO summaries to save space.
+- Further priorities: verify real React, keyboard and mobile screen-reader interactions, physical Safari zoom/date controls, API field errors, PDF output and production indexing before more feature additions. Do not remove independent financial tests or add decorative libraries, stock tickers, or marketing text. Historical docs describe previous versions, not current instructions.
 
 ## Historical V4 review (superseded where noted above)
 

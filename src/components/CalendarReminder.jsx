@@ -1,3 +1,4 @@
+import Select from "./Select.jsx";
 import { useState } from "react";
 import { Field } from "./FormField.jsx";
 import { useLanguage } from "../locales/Language.jsx";
@@ -70,7 +71,7 @@ export default function CalendarReminder({ eligibilityDates = [] }) {
       )}
       <div className="review-fields">
         <Field label={t("Reminder type")}>
-          <select
+          <Select
             value={type}
             onChange={(e) => {
               setType(e.target.value);
@@ -82,7 +83,7 @@ export default function CalendarReminder({ eligibilityDates = [] }) {
                 {t(x)}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label={t("Reminder date")}>
           <input

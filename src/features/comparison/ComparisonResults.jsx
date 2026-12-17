@@ -1,3 +1,4 @@
+import Select from "../../components/Select.jsx";
 import MetricGrid from "../../components/MetricGrid.jsx";
 import SourceList from "../../components/SourceList.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
@@ -170,7 +171,7 @@ export default function ComparisonResults({
       </p>
       <div className="comparison-grid form-grid">
         <Field label={t("Broker")}>
-          <select value={broker} onChange={(e) => setBroker(e.target.value)}>
+          <Select value={broker} onChange={(e) => setBroker(e.target.value)}>
             <option value="all">{t("All brokers")}</option>
             {allBrokers
               .filter((b) => view === "tariffs" || !b.referenceOnly)
@@ -179,17 +180,17 @@ export default function ComparisonResults({
                   {b.name}
                 </option>
               ))}
-          </select>
+          </Select>
         </Field>
         <Field label={t("Exchange")}>
-          <select
+          <Select
             value={exchange}
             onChange={(e) => setExchange(e.target.value)}
           >
             <option value="all">{t("All exchanges")}</option>
             <option>NSE</option>
             <option>BSE</option>
-          </select>
+          </Select>
         </Field>
         <Field label={t("Search")}>
           <input
@@ -200,7 +201,7 @@ export default function ComparisonResults({
         </Field>
         {view === "tariffs" && (
           <Field label={t("Coverage")}>
-            <select
+            <Select
               value={coverage}
               onChange={(e) => setCoverage(e.target.value)}
             >
@@ -209,11 +210,11 @@ export default function ComparisonResults({
                 {t("Calculated standard plan")}
               </option>
               <option value="reference">{t("Reference only")}</option>
-            </select>
+            </Select>
           </Field>
         )}
         <Field label={t("Sort by")}>
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <Select value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="broker">{t("Broker")}</option>
             {view === "trade" ? (
               <>
@@ -228,7 +229,7 @@ export default function ComparisonResults({
             ) : (
               <option value="exchange">{t("Exchange")}</option>
             )}
-          </select>
+          </Select>
         </Field>
       </div>
       <button type="button" className="secondary-action" onClick={resetFilters}>

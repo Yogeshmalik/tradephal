@@ -6,7 +6,7 @@
   margin-top: 14px;
   min-width: 0;
 }
-.comparison-panel p,
+.comparison-panel p:not(.error),
 .comparison-notice {
   color: #b9c5ce;
   line-height: 1.55;
@@ -93,8 +93,7 @@
   color: #6ee7b7;
   font-weight: 700;
 }
-.comparison-negative,
-.comparison-error {
+.comparison-negative {
   color: #fca5a5 !important;
 }
 .comparison-details {
@@ -166,7 +165,7 @@
     min-height: 0;
   }
   /* Long option labels and date picker internals must not size the grid. */
-  .comparison-grid > .field > :is(select, input[type="date"]) {
+  .comparison-grid > .field > :is(.app-select, input[type="date"]) {
     contain: inline-size;
   }
   .comparison-statutory > div {

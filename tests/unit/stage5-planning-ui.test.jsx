@@ -30,11 +30,30 @@ describe("Stage 5 planning controls", () => {
     expect(screen.getByLabelText("Future selling price")).toBeInTheDocument();
     expect(screen.getByText("Future tax context")).toBeInTheDocument();
   });
+  it("supports keyboard navigation and closes without changing on Escape", () => {
+    mount();
+    const control = screen.getByRole("combobox", {
+      name: "Choose a planning tool",
+    });
+    fireEvent.keyDown(control, { key: "End" });
+    expect(control).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(control, { key: "Escape" });
+    expect(control).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByLabelText("Acquisition date")).toBeInTheDocument();
+    fireEvent.keyDown(control, { key: "End" });
+    fireEvent.keyDown(control, { key: "Enter" });
+    expect(
+      screen.getByLabelText("Annual eligible short-term gains"),
+    ).toBeInTheDocument();
+  });
   it("switches to annual mode without purchase lot inputs", () => {
     mount();
-    fireEvent.change(screen.getByLabelText("Choose a planning tool"), {
-      target: { value: "annual" },
-    });
+    fireEvent.click(
+      screen.getByRole("combobox", { name: "Choose a planning tool" }),
+    );
+    fireEvent.click(
+      screen.getByRole("option", { name: /Annual capital gains estimate/ }),
+    );
     expect(
       screen.getByLabelText("Annual eligible short-term gains"),
     ).toBeInTheDocument();

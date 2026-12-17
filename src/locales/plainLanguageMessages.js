@@ -1,6 +1,17 @@
 // Stable message keys are retained for reports, existing calls and server text.
 // Each tuple is concise English, Hindi, Hinglish. Keep financial meanings equivalent.
 export const plainLanguageMessages = {
+  "This field is required.": [
+    "This field is required.",
+    "यह फ़ील्ड ज़रूरी है।",
+    "Yeh field zaroori hai.",
+  ],
+  "Check the value in this field.": [
+    "Check the value in this field.",
+    "इस फ़ील्ड का मान जाँचें।",
+    "Is field ki value check karein.",
+  ],
+  "Trade settings": ["Trade settings", "ट्रेड सेटिंग्स", "Trade settings"],
   "Choose the broker whose charges should be used. Brokerage and demat charges can differ between brokers.":
     [
       "Choose your broker. Trading and demat fees vary by broker.",
@@ -75,9 +86,9 @@ export const plainLanguageMessages = {
     ],
   "Simple mode assumes one buy and one sell order, the full unused LTCG allowance and no extra tax adjustments. Open advanced inputs to use your own values.":
     [
-      "Simple mode: one buy and sell order each, full unused LTCG allowance, no extra tax adjustments. Open Advanced to change these.",
-      "सरल मोड: एक खरीद और एक बिक्री ऑर्डर, पूरी बची LTCG छूट, कोई अतिरिक्त टैक्स समायोजन नहीं। बदलने के लिए विस्तृत विकल्प खोलें।",
-      "Simple mode: ek buy aur ek sell order, poori unused LTCG allowance, koi extra tax adjustment nahi. Badalne ke liye Advanced kholein.",
+      "Simple mode: 1 buy, 1 sell, full unused LTCG allowance, no extra tax adjustments.",
+      "सरल मोड: 1 खरीद, 1 बिक्री, पूरी बची LTCG छूट, कोई अतिरिक्त टैक्स समायोजन नहीं।",
+      "Simple mode: 1 buy, 1 sell, poori unused LTCG allowance, koi extra tax adjustment nahi.",
     ],
   "Enter how many separate buy orders made up this purchase. Some broker fees are charged per executed order. Because the app does not have each order's individual value, it assumes the total buy value was split equally across these orders.":
     [

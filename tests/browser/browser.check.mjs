@@ -29,6 +29,10 @@ const routes = [
   "/terms",
   "/brand",
 ];
+async function chooseLanguage(page, value) {
+  await page.locator(".language-switch .app-select__trigger").click();
+  await page.locator(`.app-select__popup [data-value="${value}"]`).click();
+}
 async function ready() {
   for (let i = 0; i < 40; i++) {
     try {
@@ -90,7 +94,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         );
         // Check the new resource centre at narrow, tablet and desktop widths.
         for (const language of ["en", "hi", "hinglish"]) {
-          await page.locator(".language-switch").selectOption(language);
+          await chooseLanguage(page, language);
           assert.equal(
             await page.locator(".brand-page h1").textContent(),
             translate(language, "Brand"),
@@ -138,7 +142,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
             );
           }
         }
-        await page.locator(".language-switch").selectOption("en");
+        await chooseLanguage(page, "en");
         await page.setViewportSize({ width: 1440, height: 900 });
         const pdf = await page.request.get(
           `${base}/brand-assets/tradephal-brand-guidelines.pdf`,
@@ -154,7 +158,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           await page
             .getByRole("button", { name: t("Load example"), exact: true })
             .click();
+          await page.locator(".trade-settings > summary").click();
           await page.locator("#transactionDate").fill("2026-12-02");
+          await page.locator(".trade-settings > summary").click();
           const calculation = page.waitForResponse(
             (r) =>
               r.url().endsWith(`/api/calculations/${endpoint}`) &&
@@ -318,16 +324,24 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           "sticky",
         );
         const selectStyle = await page
-          .locator(".language-switch")
+          .locator(".language-switch .app-select__trigger")
           .evaluate((node) => {
-            const style = getComputedStyle(node);
+            const arrow = node.querySelector("svg").getBoundingClientRect();
             return {
-              padding: parseFloat(style.paddingRight),
-              image: style.backgroundImage,
+              inset: node.getBoundingClientRect().right - arrow.right,
+              role: node.getAttribute("role"),
             };
           });
-        assert.ok(selectStyle.padding >= 34);
-        assert.match(selectStyle.image, /data:image\/svg\+xml/);
+        assert.ok(selectStyle.inset >= 7);
+        assert.equal(selectStyle.role, "combobox");
+        const languageControl = page.locator(
+          ".language-switch .app-select__trigger",
+        );
+        await languageControl.focus();
+        await languageControl.press("ArrowDown");
+        assert.ok(await page.getByRole("listbox").isVisible());
+        await languageControl.press("Escape");
+        assert.equal(await page.getByRole("listbox").count(), 0);
         assert.ok(await page.locator("footer .brand__tagline").isVisible());
         const manifest = await page.request.get(`${base}/manifest.webmanifest`);
         assert.ok(manifest.ok());
@@ -421,7 +435,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           await page.goto(`${base}${route}`);
           await page.locator("main h1").first().waitFor({ state: "visible" });
           for (const language of ["en", "hi", "hinglish"]) {
-            await page.locator(".language-switch").selectOption(language);
+            await chooseLanguage(page, language);
             for (const width of [320, 390, 768, 1024, 1025, 1440]) {
               await page.setViewportSize({ width, height: 900 });
               await page.waitForFunction((compact) => {
@@ -491,7 +505,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                 const visible = (el) => el.getClientRects().length > 0;
                 const controls = [
                   ...document.querySelectorAll(
-                    "input:not([type=checkbox]):not([type=radio]), select, textarea",
+                    "input:not([type=checkbox]):not([type=radio]), .app-select__trigger, textarea",
                   ),
                 ].filter(visible);
                 const touch = globalThis.matchMedia(
@@ -501,19 +515,23 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                   touch ||
                   globalThis.CSS.supports("-webkit-touch-callout", "none")
                     ? 16
-                    : 14;
-                const height = touch ? 40 : 36;
+                    : 13;
+                const choiceFont = touch ? 14 : 13;
+                const height = touch ? 36 : 32;
                 const undersized = controls
                   .filter(
                     (el) =>
                       Math.abs(
-                        parseFloat(getComputedStyle(el).fontSize) - font,
+                        parseFloat(getComputedStyle(el).fontSize) -
+                          (el.classList.contains("app-select__trigger")
+                            ? choiceFont
+                            : font),
                       ) > 0.1 ||
                       (el.tagName !== "TEXTAREA" &&
                         Math.abs(el.getBoundingClientRect().height - height) >
                           0.5) ||
                       (el.tagName === "TEXTAREA" &&
-                        el.getBoundingClientRect().height < 76),
+                        el.getBoundingClientRect().height < 64),
                   )
                   .map((el) => el.id || el.tagName);
                 const misaligned = [];
@@ -534,8 +552,12 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                         ) > 1
                       )
                         continue;
-                      const ac = a.querySelector("input, select, textarea"),
-                        bc = b.querySelector("input, select, textarea");
+                      const ac = a.querySelector(
+                          "input, .app-select__trigger, textarea",
+                        ),
+                        bc = b.querySelector(
+                          "input, .app-select__trigger, textarea",
+                        );
                       if (
                         ac &&
                         bc &&
@@ -600,7 +622,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page.setViewportSize({ width: 320, height: 900 });
         await page.goto(`${base}/compare`);
         await page.locator(".comparison-page h1").waitFor();
-        await page.locator(".language-switch").selectOption("en");
+        await chooseLanguage(page, "en");
         await page.locator(".comparison-tax-context summary").click();
         const assertComparisonWidth = async (context) => {
           const measured = await page.evaluate(() => ({
@@ -630,10 +652,10 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           );
         };
         for (const language of ["en", "hi", "hinglish"]) {
-          await page.locator(".language-switch").selectOption(language);
+          await chooseLanguage(page, language);
           await assertComparisonWidth(`${language} optional tax fields`);
         }
-        await page.locator(".language-switch").selectOption("en");
+        await chooseLanguage(page, "en");
         await page
           .getByLabel(t("Average buy price"), { exact: true })
           .fill("100");
@@ -641,9 +663,11 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page
           .getByLabel(t("Number of shares"), { exact: true })
           .fill("10");
+        await page.locator(".trade-settings > summary").click();
         await page
           .getByLabel(t("Sale / expected sale date"), { exact: true })
           .fill("2026-12-02");
+        await page.locator(".trade-settings > summary").click();
         const comparisonResponse = page.waitForResponse(
           (r) =>
             r.url().endsWith("/api/calculations/compare") &&
@@ -658,21 +682,21 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         );
         await page.locator(".comparison-table tbody tr").first().waitFor();
         for (const language of ["en", "hi", "hinglish"]) {
-          await page.locator(".language-switch").selectOption(language);
+          await chooseLanguage(page, language);
           await assertComparisonWidth(`${language} trade results`);
           await assertTableScroll();
         }
-        await page.locator(".language-switch").selectOption("en");
+        await chooseLanguage(page, "en");
         await page
           .getByRole("button", { name: t("Compare pricing"), exact: true })
           .click();
         await page.locator(".comparison-statutory").waitFor();
         for (const language of ["en", "hi", "hinglish"]) {
-          await page.locator(".language-switch").selectOption(language);
+          await chooseLanguage(page, language);
           await assertComparisonWidth(`${language} published pricing`);
           await assertTableScroll();
         }
-        await page.locator(".language-switch").selectOption("en");
+        await chooseLanguage(page, "en");
         await page.goto(`${base}/`);
         await page.setViewportSize({ width: 390, height: 844 });
         await page.locator(".mobile-nav-toggle").click();

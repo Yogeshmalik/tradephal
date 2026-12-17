@@ -1,5 +1,7 @@
+import TradeSettings from "../../components/TradeSettings.jsx";
+import Select from "../../components/Select.jsx";
 import { useLanguage } from "../../locales/Language.jsx";
-import { Field } from "../../components/FormField.jsx";
+import { Field, ValidatedForm } from "../../components/FormField.jsx";
 import { fieldProps } from "../../utils/fieldProps.js";
 import { BSE_CATEGORIES } from "../../utils/bseCategories.js";
 export default function ComparisonForm({
@@ -21,7 +23,7 @@ export default function ComparisonForm({
           "These are independent alternatives for one security on one sell day. Estimated purchase fees use the selected sale-date tariff. No historical trade reconstruction or FIFO.",
         )}
       </p>
-      <form onSubmit={submit}>
+      <ValidatedForm submit={submit} reset={reset}>
         <div className="form-grid comparison-grid">
           <Field label={t("Average buy price")}>
             <input
@@ -38,14 +40,14 @@ export default function ComparisonForm({
             />
           </Field>
           <Field label={t("Holding type")}>
-            <select
+            <Select
               {...field("holdingType", "select")}
               onChange={(e) => update("holdingType", e.target.value)}
             >
               <option value="short">{t("Short Term")}</option>
               <option value="long">{t("Long Term")}</option>
               <option value="mixed">{t("Short + Long Term")}</option>
-            </select>
+            </Select>
           </Field>
           {draft.holdingType === "mixed" ? (
             <>
@@ -73,29 +75,13 @@ export default function ComparisonForm({
               />
             </Field>
           )}
-          <Field label={t("Sale / expected sale date")}>
-            <input
-              required
-              {...field("transactionDate", "date")}
-              onChange={(e) => update("transactionDate", e.target.value)}
-            />
-          </Field>
-          <Field label={t("DP tariff category")}>
-            <select
-              {...field("dpCategory", "select")}
-              onChange={(e) => update("dpCategory", e.target.value)}
-            >
-              <option value="male">{t("Male")}</option>
-              <option value="female">{t("Female")}</option>
-            </select>
-          </Field>
           <Field
             label={t("BSE fee category")}
             hint={t(
               "Leave unselected for NSE only. Confirm that your security is eligible to trade on both exchanges at the assumed price.",
             )}
           >
-            <select
+            <Select
               {...field("bseCategory", "select")}
               onChange={(e) => update("bseCategory", e.target.value)}
             >
@@ -107,9 +93,27 @@ export default function ComparisonForm({
                   {t(label)}
                 </option>
               ))}
-            </select>
+            </Select>
           </Field>
         </div>
+        <TradeSettings date={draft.transactionDate} category={draft.dpCategory}>
+          <Field label={t("Sale / expected sale date")}>
+            <input
+              required
+              {...field("transactionDate", "date")}
+              onChange={(e) => update("transactionDate", e.target.value)}
+            />
+          </Field>
+          <Field label={t("DP tariff category")}>
+            <Select
+              {...field("dpCategory", "select")}
+              onChange={(e) => update("dpCategory", e.target.value)}
+            >
+              <option value="male">{t("Male")}</option>
+              <option value="female">{t("Female")}</option>
+            </Select>
+          </Field>
+        </TradeSettings>
         <details
           className="comparison-tax-context"
           onInvalidCapture={(event) => {
@@ -196,13 +200,13 @@ export default function ComparisonForm({
           <button type="submit" className="primary-action" disabled={loading}>
             {t(loading ? "Comparing…" : "Compare trade")}
           </button>
-          <button type="button" className="secondary-action" onClick={reset}>
+          <button type="reset" className="secondary-action">
             {t("Reset")}
           </button>
         </div>
-      </form>
+      </ValidatedForm>
       {error && (
-        <p role="alert" className="comparison-error">
+        <p role="alert" className="error comparison-error">
           {t(error)}
         </p>
       )}

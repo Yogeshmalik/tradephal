@@ -1,3 +1,5 @@
+import TradeSettings from "./TradeSettings.jsx";
+import Select from "./Select.jsx";
 import { useLanguage } from "../locales/Language.jsx";
 import { Field } from "./FormField.jsx";
 import { BROKERS } from "../../server/brokers/brokerRules.js";
@@ -48,13 +50,13 @@ function Inputs({
         }
         error={error("broker")}
       >
-        <select {...input("broker")}>
+        <Select {...input("broker")}>
           {Object.values(BROKERS).map((broker) => (
             <option key={broker.id} value={broker.id}>
               {broker.name}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       <Field
@@ -64,10 +66,10 @@ function Inputs({
         )}
         error={error("exchange")}
       >
-        <select {...input("exchange")}>
+        <Select {...input("exchange")}>
           <option value="NSE">NSE</option>
           <option value="BSE">BSE</option>
-        </select>
+        </Select>
       </Field>
 
       {values.exchange === "BSE" && (
@@ -81,13 +83,13 @@ function Inputs({
           )}
           error={error("bseGroup")}
         >
-          <select {...input("bseGroup")}>
+          <Select {...input("bseGroup")}>
             {BSE_CATEGORIES.map(([value, label]) => (
               <option key={value} value={value}>
                 {t(label)}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       )}
 
@@ -98,11 +100,11 @@ function Inputs({
         )}
         error={error("holdingType")}
       >
-        <select {...input("holdingType")}>
+        <Select {...input("holdingType")}>
           <option value="short">{t("Short Term")}</option>
           <option value="long">{t("Long Term")}</option>
           <option value="mixed">{t("Short + Long Term")}</option>
-        </select>
+        </Select>
       </Field>
 
       {values.holdingType === "mixed" ? (
@@ -174,37 +176,45 @@ function Inputs({
         </Field>
       )}
 
-      <Field
-        label={t("Sale / expected sale date")}
-        tip={t(
-          "Choose the sale date. Sale tariffs are configured from 1 March 2026. Earlier purchases can use actual purchase expenses in Advanced estimation inputs. Future rules may change.",
-        )}
-        error={error("transactionDate")}
+      <TradeSettings
+        date={values.transactionDate}
+        category={values.dpCategory}
+        hasError={Boolean(error("transactionDate") || error("dpCategory"))}
       >
-        <input {...input("transactionDate", "date")} />
-      </Field>
+        <Field
+          label={t("Sale / expected sale date")}
+          tip={t(
+            "Choose the sale date. Sale tariffs are configured from 1 March 2026. Earlier purchases can use actual purchase expenses in Advanced estimation inputs. Future rules may change.",
+          )}
+          error={error("transactionDate")}
+        >
+          <input {...input("transactionDate", "date")} />
+        </Field>
 
-      <Field
-        label={t("DP tariff category")}
-        hint={t(
-          "This matters only for brokers whose DP tariff differs by category.",
-        )}
-        tip={t(
-          "DP means the demat-account debit charge applied when shares are sold. Depending on the broker, it may be charged once per stock/day or once per sell transaction.",
-        )}
-        error={error("dpCategory")}
-      >
-        <select {...input("dpCategory")}>
-          <option value="male">{t("Male")}</option>
-          <option value="female">{t("Female")}</option>
-        </select>
-      </Field>
+        <Field
+          label={t("DP tariff category")}
+          hint={t(
+            "This matters only for brokers whose DP tariff differs by category.",
+          )}
+          tip={t(
+            "DP means the demat-account debit charge applied when shares are sold. Depending on the broker, it may be charged once per stock/day or once per sell transaction.",
+          )}
+          error={error("dpCategory")}
+        >
+          <Select {...input("dpCategory")}>
+            <option value="male">{t("Male")}</option>
+            <option value="female">{t("Female")}</option>
+          </Select>
+        </Field>
+      </TradeSettings>
 
-      <p className="advanced-note">
-        {t(
-          "Simple mode assumes one buy and one sell order, the full unused LTCG allowance and no extra tax adjustments. Open advanced inputs to use your own values.",
-        )}
-      </p>
+      {!advanced && (
+        <p className="advanced-note">
+          {t(
+            "Simple mode assumes one buy and one sell order, the full unused LTCG allowance and no extra tax adjustments. Open advanced inputs to use your own values.",
+          )}
+        </p>
+      )}
       <details
         className="advanced"
         open={advanced || hasAdvancedError}
@@ -273,14 +283,14 @@ function Inputs({
             )}
             error={error("tickSize")}
           >
-            <select {...input("tickSize")}>
+            <Select {...input("tickSize")}>
               <option value="">{t("Unknown")}</option>
               {["0.01", "0.05", "0.1", "0.5", "1", "5"].map((tick) => (
                 <option key={tick} value={tick}>
                   ₹{tick}
                 </option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field
             label={t("Available short-term capital loss (₹)")}

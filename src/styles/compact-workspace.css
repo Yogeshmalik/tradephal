@@ -46,8 +46,8 @@ input[type="date"] {
 .draft-actions button {
   width: auto;
   margin: 0;
-  font-size: 0.78rem;
-  padding: 5px 9px;
+  font-size: var(--button-font-size);
+  padding: 3px 8px;
   min-height: var(--control-height);
 }
 .prefill-notice {
@@ -70,9 +70,15 @@ input[type="date"] {
   min-height: var(--control-height);
   align-content: center;
 }
-.request-status:empty {
-  margin: 0;
+.request-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .remember-inputs {
   margin-top: 10px;
@@ -95,14 +101,14 @@ input[type="date"] {
   justify-items: center;
   align-content: center;
   text-align: center;
-  min-height: 240px;
+  min-height: 208px;
   padding-block: 22px;
   background:
     radial-gradient(ellipse at 50% 25%, #16332e 0%, transparent 65%), #111820;
 }
 .empty-illustration {
   display: block;
-  width: min(100%, 208px);
+  width: min(100%, 176px);
   height: auto;
   margin: 0 0 10px;
 }
@@ -112,7 +118,7 @@ input[type="date"] {
 }
 @media (max-width: 620px) {
   .empty:has(.empty-illustration) {
-    min-height: 170px;
+    min-height: 148px;
     padding-block: 12px;
   }
   .empty-illustration {
