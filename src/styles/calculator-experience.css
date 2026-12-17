@@ -28,17 +28,26 @@
   min-height: 0;
   margin: 0;
   padding: 0;
-  border: 1px solid #607080;
+  border: 0;
   border-radius: 50%;
   color: #d6e2eb;
   background: transparent;
-  font-size: 0.82rem;
-  font-weight: 700;
   cursor: help;
   vertical-align: middle;
 }
-.field-help:hover,
-.field-help:focus-visible {
+.field-help__glyph {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #607080;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.field-help:hover .field-help__glyph,
+.field-help:focus-visible .field-help__glyph {
   background: #26313d;
   color: #fff;
 }
@@ -159,6 +168,7 @@ summary:focus-visible {
 }
 .quick-calculator__body > small {
   display: block;
+  min-height: 2.8em;
   margin-top: 8px;
   color: #aab6c2;
 }

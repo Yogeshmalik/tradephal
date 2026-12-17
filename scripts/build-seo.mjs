@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { pages } from "../src/content/pageMetadata.js";
-import { origin, siteName } from "../src/content/site.js";
+import { origin, siteName, repositoryUrl } from "../src/content/site.js";
 import {
   routeOverview,
   primaryLinks,
@@ -62,7 +62,7 @@ export function renderStaticBody(html, page) {
         "Page not found",
         "This address may have moved. Choose a calculator below.",
       ];
-  const content = `<div id="root"><header class="route-overview"><a href="/">TradePhal</a><nav aria-label="Main navigation">${links(primaryLinks)}</nav></header><main class="route-overview"><h1>${esc(overview[0])}</h1><p>${esc(overview[1])}</p>${page?.path === "/brand" ? '<p><a href="/brand-assets/tradephal-brand-guidelines.pdf">Brand guidelines (PDF)</a> · <a href="/brand-assets/tradephal-brand-kit.zip">Brand kit (ZIP)</a></p>' : ""}<p>Enable JavaScript to use interactive features.</p></main><footer class="route-overview"><nav aria-label="Help and policies">${links(footerLinks)}</nav></footer></div>`;
+  const content = `<div id="root"><header class="route-overview"><a href="/">TradePhal</a><nav aria-label="Main navigation">${links(primaryLinks)}</nav></header><main class="route-overview"><h1>${esc(overview[0])}</h1><p>${esc(overview[1])}</p>${page?.path === "/brand" ? '<p><a href="/brand-assets/tradephal-brand-guidelines.pdf">Brand guidelines (PDF)</a> · <a href="/brand-assets/tradephal-brand-kit.zip">Brand kit (ZIP)</a></p>' : ""}<p>Enable JavaScript to use interactive features.</p></main><footer class="route-overview"><nav aria-label="Help and policies">${links(footerLinks)}</nav><p><a href="${esc(repositoryUrl)}">GitHub</a></p></footer></div>`;
   return replaceRequired(
     html,
     /<div id="root">[\s\S]*?<\/div>\s*<noscript>/i,

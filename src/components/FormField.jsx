@@ -123,7 +123,9 @@ function Tip({ children }) {
           pointer.current = null;
         }}
       >
-        ?
+        <span className="field-help__glyph" aria-hidden="true">
+          ?
+        </span>
       </button>
       {createPortal(
         <span

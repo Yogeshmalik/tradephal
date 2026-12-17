@@ -1,0 +1,226 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { test } from "node:test";
+import { modeGroups } from "../../src/features/planning/config.js";
+
+{
+  const read = (path) =>
+    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+
+  test("uses one editable-control baseline and never disables zoom", () => {
+    const css = read("src/styles/calculator-layout.css");
+    assert.match(css, /--control-height:\s*36px/);
+    assert.match(
+      css,
+      /input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\),\s*select,\s*textarea\s*\{[^}]*font-size:\s*var\(--control-font-size\)/,
+    );
+    assert.match(css, /height:\s*var\(--control-height\)/);
+    for (const name of [
+      "responsive-layout",
+      "calculator-experience",
+      "comparison",
+      "planning",
+      "education",
+      "trade-review",
+      "reports",
+    ]) {
+      assert.doesNotMatch(
+        read(`src/styles/${name}.css`),
+        /font-size:\s*(?:16|17|18)px/,
+      );
+    }
+    assert.doesNotMatch(
+      read("index.html").match(/<meta name="viewport"[^>]*>/)[0],
+      /maximum-scale|user-scalable/,
+    );
+  });
+  test("fields keep labels and feedback in aligned rows with a fallback", () => {
+    const source = read("src/components/FormField.jsx");
+    const css = read("src/styles/calculator-layout.css");
+    assert.match(source, /className="field-label"/);
+    assert.match(source, /className="field-feedback"/);
+    assert.match(source, /htmlFor=\{controlId\}/);
+    assert.match(source, /aria-describedby/);
+    assert.match(css, /grid-template-rows:\s*auto auto 1fr/);
+    assert.match(css, /@supports\s*\(grid-template-rows:\s*subgrid\)/);
+    assert.match(css, /grid-row:\s*span 3/);
+  });
+  test("help is hover, focus and touch accessible without clipping or submitting", () => {
+    const source = read("src/components/FormField.jsx");
+    const css = read("src/styles/calculator-experience.css");
+    for (const prop of [
+      "onPointerEnter",
+      "onFocus",
+      "onPointerDown",
+      "onClick",
+      "onBlur",
+      "onPointerLeave",
+    ])
+      assert.ok(source.includes(prop));
+    assert.match(source, /createPortal/);
+    assert.match(source, /role="tooltip"/);
+    assert.match(source, /event.key === "Escape"/);
+    assert.match(source, /type="button"/);
+    assert.match(css, /\.field-tooltip\s*\{[^}]*position:\s*fixed/);
+    assert.match(css, /\.field-tooltip\[hidden\]\s*\{\s*display:\s*none/);
+  });
+  test("keeps accessible navigation aliases and sticky header/footer layout", () => {
+    const app = read("src/App.jsx");
+    const css = read("src/styles/header-footer.css");
+    assert.match(app, /\["\/calculator", "Stock Sale", \["\/"\]\]/);
+    assert.match(
+      app,
+      /\["\/trade-planning", "Trade Planning", \["\/sell-or-wait"\]\]/,
+    );
+    assert.match(app, /aria-current=\{current \? "page"/);
+    assert.match(app, /aria-expanded=\{mobileNavOpen\}/);
+    assert.match(css, /position:\s*sticky/);
+    assert.match(css, /min-width:\s*1025px[\s\S]*justify-content:\s*flex-end/);
+    assert.match(css, /max-width:\s*1024px[\s\S]*\.topbar__nav\.is-open/);
+    assert.match(
+      read("src/styles/calculator-layout.css"),
+      /min-height:\s*100dvh/,
+    );
+  });
+}
+
+{
+  const file = (path) => new URL(`../../${path}`, import.meta.url);
+  const read = (path) => readFileSync(file(path), "utf8");
+  test("Planning groups preserve all nine distinct modes", () => {
+    assert.equal(modeGroups.length, 4);
+    assert.deepEqual(
+      modeGroups.flatMap(([, items]) => items.map(([key]) => key)).sort(),
+      [
+        "annual",
+        "average",
+        "break-even",
+        "cash",
+        "fifo",
+        "prices",
+        "recover",
+        "repurchase",
+        "wait",
+      ],
+    );
+    for (const path of [
+      "planning/PlanningForm.jsx",
+      "planning/PlanningResults.jsx",
+      "comparison/ComparisonForm.jsx",
+      "comparison/ComparisonResults.jsx",
+    ])
+      assert.ok(existsSync(file(`src/features/${path}`)));
+  });
+  test("One header arithmetic drawer, compact controls, and reusable output cards", () => {
+    assert.equal(
+      (read("src/App.jsx").match(/<ToolsDrawer\b/g) || []).length,
+      1,
+    );
+    for (const page of ["CalculatorPage", "PlanningPage", "ComparisonPage"])
+      assert.doesNotMatch(
+        read(`src/pages/${page}.jsx`),
+        /<QuickCalculator\b|<PageGuide\b/,
+      );
+    assert.match(
+      read("src/components/ToolsDrawer.jsx"),
+      /import QuickCalculator from "\.\/QuickCalculator.jsx"/,
+    );
+    assert.match(
+      read("src/components/ToolsDrawer.jsx"),
+      /<QuickCalculator embedded \/>/,
+    );
+    assert.match(read("src/components/ToolsDrawer.jsx"), /showModal\(\)/);
+    assert.match(
+      read("src/components/SaleValueFlow.jsx"),
+      /moneyReview\(calculation\)/,
+    );
+    assert.match(
+      read("src/components/MetricGrid.jsx"),
+      /metric-grid \$\{className\}/,
+    );
+    const css = read("src/styles/calculator-layout.css");
+    assert.match(css, /--control-height: 36px/);
+    assert.match(css, /--control-font-size: 14px/);
+    assert.match(css, /--control-height: 40px; --control-font-size: 16px/);
+    assert.doesNotMatch(
+      read("index.html"),
+      /user-scalable=no|maximum-scale=1(?:[", ]|$)/i,
+    );
+  });
+}
+
+test("Shared dropdown inset and route scrolling preserve native accessibility", () => {
+  const read = (path) =>
+    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  const css = read("src/styles/calculator-layout.css");
+  assert.match(css, /padding-inline-end:\s*34px/);
+  assert.match(css, /background-position:\s*right 11px center/);
+  assert.match(css, /forced-colors: active[\s\S]*appearance: auto/);
+  const route = read("src/components/RouteScroll.jsx");
+  assert.match(
+    read("src/App.jsx"),
+    /<\/Routes>\s*<RouteScroll \/>\s*<\/Suspense>/,
+  );
+  assert.match(route, /getElementById\(id\)/);
+  assert.match(route, /scrollIntoView/);
+  assert.match(route, /scrollTo\(\{ top: 0/);
+  assert.match(route, /\[key, hash\]/);
+  assert.match(css, /scroll-padding-top: calc\(var\(--header-offset/);
+  assert.doesNotMatch(read("src/pages/EducationPage.jsx"), /scrollIntoView/);
+});
+test("Shell links, decorative visuals and motion respect brand and user settings", () => {
+  const read = (path) =>
+    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  const app = read("src/App.jsx");
+  assert.equal((app.match(/<RepositoryLink\s*\/>/g) || []).length, 1);
+  assert.equal((app.match(/className="site-footer__credit"/g) || []).length, 1);
+  assert.match(
+    read("src/content/site.js"),
+    /https:\/\/github.com\/Yogeshmalik\/tradephal/,
+  );
+  assert.match(read("src/pages/EducationPage.jsx"), /<RepositoryLink \/>/);
+  assert.match(
+    read("src/styles/header-footer.css"),
+    /\.brand--footer \.brand__copy \{ display: flex; \}/,
+  );
+  assert.match(
+    read("src/styles/compact-workspace.css"),
+    /prefers-reduced-motion: no-preference/,
+  );
+  assert.match(
+    read("src/components/FinanceIllustration.jsx"),
+    /aria-hidden="true"/,
+  );
+});
+
+test("V7 shell uses consistent footer metadata, localized motto and compact native controls", () => {
+  const read = (path) =>
+    readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  const app = read("src/App.jsx");
+  assert.match(app, /useSyncExternalStore/);
+  assert.match(app, /\["hinglish", "Hinglish", "HNG"\]/);
+  assert.match(app, /t\("Calculate first\. Trade later\."\)/);
+  assert.doesNotMatch(
+    read("src/locales/plainLanguageMessages.js"),
+    /Estimates only\. Check your broker statement/,
+  );
+  assert.match(
+    read("src/components/Results.jsx"),
+    /Check your contract note and applicable tax law/,
+  );
+  const css = read("src/styles/header-footer.css");
+  assert.match(css, /\.site-footer__bottom\s*\{[^}]*grid-template-columns:/);
+  assert.match(css, /\.site-footer__top \.repository-link\s*\{[^}]*border: 0/);
+  assert.match(
+    read("src/styles.css"),
+    /section\.route-overview\s*\{[^}]*width: 100%;[^}]*max-width: none/,
+  );
+  assert.match(
+    read("src/styles/calculator-experience.css"),
+    /\.field-help__glyph\s*\{[^}]*width: 16px/,
+  );
+  const drawer = read("src/components/ToolsDrawer.jsx");
+  assert.doesNotMatch(drawer, /Suspense|setLoaded/);
+  assert.match(drawer, /preventScroll: true/);
+  assert.match(read("src/styles/compact-workspace.css"), /tools-enter 220ms/);
+});

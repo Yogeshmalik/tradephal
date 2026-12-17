@@ -8,6 +8,15 @@ import { planningMessages } from "./planningMessages.js";
 import { comparisonMessages } from "./comparisonMessages.js";
 import { educationMessages } from "./educationMessages.js";
 export const messages = {
+  "View TradePhal on GitHub (opens in a new tab)": [
+    "GitHub पर TradePhal देखें (नए टैब में खुलता है)",
+    "GitHub par TradePhal dekhein (naye tab mein khulta hai)",
+  ],
+  "Project repository": ["प्रोजेक्ट रिपॉज़िटरी", "Project repository"],
+  "Explore the code, documentation and report issues on GitHub.": [
+    "GitHub पर कोड और दस्तावेज़ देखें तथा समस्याओं की जानकारी दें।",
+    "GitHub par code aur documentation dekhein aur issues report karein.",
+  ],
   "Same-day credits: enter lots in original credit order. Older credits sell first.":
     [
       "एक ही दिन जमा हुए शेयरों को मूल जमा क्रम में दर्ज करें। पुराने जमा शेयर पहले बिकते हैं।",

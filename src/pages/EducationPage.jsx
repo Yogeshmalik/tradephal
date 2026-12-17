@@ -1,8 +1,10 @@
+import RepositoryLink from "../components/RepositoryLink.jsx";
+import FinanceIllustration from "../components/FinanceIllustration.jsx";
 import PageHeading from "../components/PageHeading.jsx";
 import { origin } from "../content/site.js";
 import ReportActions from "../reports/ReportActions.jsx";
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../locales/Language.jsx";
 import {
   local,
@@ -57,6 +59,16 @@ function Guide() {
         <div className="education-cards">
           {guideCards.map((item) => (
             <article className="education-card" key={item.to}>
+              <FinanceIllustration
+                className="education-card__icon"
+                kind={
+                  item.to === "/calculator"
+                    ? "sale"
+                    : item.to === "/target-profit"
+                      ? "target"
+                      : "maximum"
+                }
+              />
               <h3>{t(item.title)}</h3>
               <p>{l(item.text)}</p>
               <Link className="education-action" to={item.to}>
@@ -406,13 +418,6 @@ function Policy({ kind }) {
 }
 export default function EducationPage({ kind = "guide" }) {
   const { t } = useLanguage();
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    const target = hash
-      ? document.getElementById(hash.slice(1))
-      : document.getElementById("education-title");
-    target?.scrollIntoView?.({ block: "start", behavior: "instant" });
-  }, [pathname, hash]);
   return (
     <main className="education-page" aria-labelledby="education-title">
       <PageHeading
@@ -421,7 +426,20 @@ export default function EducationPage({ kind = "guide" }) {
         description={t(descriptions[kind])}
       />
       {kind === "guide" ? (
-        <Guide />
+        <>
+          <Guide />
+          <section className="education-section education-repository">
+            <div>
+              <h2>{t("Project repository")}</h2>
+              <p>
+                {t(
+                  "Explore the code, documentation and report issues on GitHub.",
+                )}
+              </p>
+            </div>
+            <RepositoryLink />
+          </section>
+        </>
       ) : kind === "faq" ? (
         <FAQ />
       ) : kind === "sources" ? (

@@ -1,9 +1,9 @@
 # Interface and maintenance review
 
-## Current compact workspace (V5)
+## Current compact workspace (V7)
 
-- Core fields and native dropdowns share 36px/14px desktop controls; narrow screens and coarse pointers use 44px/16px, and iOS WebKit keeps 16px editable text. Native date inputs, manual zoom and translated labels remain supported.
-- A single lazy-loaded quick calculator dialog in the header replaces per-page copies. Escape closes the drawer and focus returns to its trigger. Help and FAQ links remain in the footer.
+- Core fields and native dropdowns share 36px/14px desktop controls; narrow screens and coarse pointers use 40px/16px, and iOS WebKit keeps 16px editable text. Native date inputs, manual zoom and translated labels remain supported.
+- A single pre-mounted quick calculator dialog in the header replaces per-page copies and avoids the first-open loading/resize shift. Escape closes the drawer and focus returns to its trigger without scrolling. Mobile language labels use EN/HI/HNG (full labels above 620px). Footer metadata shares one size, mobile GitHub is icon-only, and route-summary dividers are full width. Financial warnings remain in the workspace and results rather than repeating in the footer. Help and FAQ links remain in the footer.
 - Planning and comparison use feature-local forms, result components and configuration. Nine planning modes are grouped; optional settings are disclosed progressively. Closing comparison/planning settings retains values; closing calculator advanced mode restores simple assumptions.
 - Results emphasize existing calculated values, with a reconciled sale-proceeds breakdown and a broker-fee comparison chart. The detailed tables, warnings, source references and PDF actions remain available. Charts are CSS/SVG and text equivalents, not market forecasts.
 - Brand logo variants and icon sizes are collapsible; all downloads remain available. Visible, localized route summaries and existing indexing configuration remain intact.
@@ -43,3 +43,11 @@ B. Guided workflow - Trade details → review assumptions → outcome; good for 
 C. Results dashboard - compact toolbar, input panel and three result metric cards plus a labelled waterfall. Best once calculation results are available; no fake chart or chart values before a result. All charts require a text equivalent and distinguish estimates from realised results.
 
 Do not add market tickers, price forecasts, external AI chat, live stock feeds or decorative charts just to fill space. These add latency, distraction, data/licensing obligations and accuracy concerns. The compact layout was subsequently approved for V5.
+
+## V6 shell and handover review
+
+- Restrained sticky header gradient and inset native select arrow; responsive footer keeps the brand/tagline, repository link, optional install, financial disclaimer, copyright and one creator credit. How It Works links to the repository. No claim of open-source licensing.
+- RouteScroll is centralized inside route Suspense; ordinary links return to top, fragments reach their actual section with sticky-header offset, and focus follows route changes. No duplicate education scroll handler.
+- Decorative original SVGs and short reduced-motion-aware CSS transitions add visual polish without new dependencies. Empty-state illustrations are not market data.
+- AGENTS.md is the current handover contract. Historical notes moved into DEVELOPMENT_HISTORY.md; do not execute old stages. Thirteen smoke files consolidated into six responsibility-based files; removed one duplicate literal translation scan, retained unit and browser suites and added shell regression checks.
+- Verification: 79/79 Node smoke checks, backend syntax, 32 recorded source records (not live tariff verification), and 84 Chromium source-derived layout fixtures (14 widths, 3 languages, menu open/closed). Fixtures use rendered shell markup and representative controls, not the running React application. Full production build, Vitest, ESLint, actual route navigation and PDF tests remain unverified: Node 22 instead of 24 and npm registry DNS EAI_AGAIN. Do not release without running npm ci and npm run verify under Node 24, then the existing browser suite.

@@ -1,3 +1,4 @@
+import FinanceIllustration from "./FinanceIllustration.jsx";
 import { moneyReview } from "../utils/tradeReview.js";
 import MetricGrid from "./MetricGrid.jsx";
 import SaleValueFlow from "./SaleValueFlow.jsx";
@@ -14,30 +15,7 @@ function Results({ data, kind }) {
   if (!data)
     return (
       <aside className="empty">
-        <svg
-          className="empty-illustration"
-          viewBox="0 0 80 64"
-          width="80"
-          height="64"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="8"
-            y="6"
-            width="64"
-            height="52"
-            rx="8"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M20 45V33M32 45V25M44 45V38M56 45V18"
-            stroke="currentColor"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <FinanceIllustration className="empty-illustration" />
         <span>{t("Calculation output")}</span>
         <p>{t("Enter the required trade details to generate an estimate.")}</p>
       </aside>

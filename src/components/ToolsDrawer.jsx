@@ -1,11 +1,11 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef } from "react";
+import QuickCalculator from "./QuickCalculator.jsx";
 import { useLanguage } from "../locales/Language.jsx";
-const QuickCalculator = lazy(() => import("./QuickCalculator.jsx"));
+
 export default function ToolsDrawer({ onOpen }) {
   const { t } = useLanguage();
   const dialog = useRef(null);
   const trigger = useRef(null);
-  const [loaded, setLoaded] = useState(false);
   return (
     <div className="tools-drawer">
       <button
@@ -16,8 +16,7 @@ export default function ToolsDrawer({ onOpen }) {
         aria-haspopup="dialog"
         onClick={() => {
           onOpen?.();
-          setLoaded(true);
-          dialog.current?.showModal();
+          if (!dialog.current?.open) dialog.current?.showModal();
         }}
       >
         <svg
@@ -38,7 +37,7 @@ export default function ToolsDrawer({ onOpen }) {
         ref={dialog}
         className="tools-dialog"
         aria-labelledby="tools-heading"
-        onClose={() => trigger.current?.focus()}
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
       >
         <div className="tools-dialog__heading">
           <h2 id="tools-heading">{t("Open quick calculator")}</h2>
@@ -51,11 +50,8 @@ export default function ToolsDrawer({ onOpen }) {
             ×
           </button>
         </div>
-        {loaded && (
-          <Suspense fallback={<p role="status">{t("Loading page…")}</p>}>
-            <QuickCalculator embedded />
-          </Suspense>
-        )}
+        {/* Keep the content mounted in the hidden native dialog so opening never swaps a loader for a taller keypad. */}
+        <QuickCalculator embedded />
       </dialog>
     </div>
   );

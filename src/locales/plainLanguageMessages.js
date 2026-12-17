@@ -300,12 +300,6 @@ export const plainLanguageMessages = {
       "रिपोर्ट में आपकी जानकारी और नतीजे हैं। फाइल इसी डिवाइस पर बनती है; जिसे भेजेंगे वह पढ़ सकता है।",
       "Reports mein inputs aur results hain. File isi device par banti hai; jise bhejenge woh padh sakta hai.",
     ],
-  "Estimates use configured broker charges and Indian market/tax rules. Verify final amounts against your contract note and applicable tax rules.":
-    [
-      "Estimates only. Check your broker statement and applicable tax rules.",
-      "केवल अनुमान। ब्रोकर स्टेटमेंट और लागू टैक्स नियम जाँचें।",
-      "Sirf estimates. Broker statement aur applicable tax rules check karein.",
-    ],
   "Know the outcome before you trade.": [
     "Know the outcome before you trade.",
     "ट्रेड से पहले नतीजा जानें।",

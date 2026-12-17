@@ -22,6 +22,28 @@
   color: #bdcbd4;
   line-height: 1.65;
 }
+/* Live route summaries share the footer's full-width divider and inner gutter. */
+section.route-overview {
+  width: 100%;
+  max-width: none;
+  margin: 6px 0 0;
+  padding: 8px clamp(16px, 4vw, 64px);
+}
+section.route-overview > details {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+@media (max-width: 900px) {
+  section.route-overview {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 720px) {
+  section.route-overview {
+    padding-inline: 16px;
+  }
+}
 .route-overview h2,
 .route-overview summary {
   color: #f3f7f9;

@@ -24,9 +24,18 @@
   height: auto;
   padding: 0 clamp(16px, 4vw, 64px);
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(11, 17, 24, 0.95);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background: #111b23;
+  background: linear-gradient(
+    110deg,
+    rgba(25, 45, 47, 0.94),
+    rgba(13, 22, 31, 0.93) 58%,
+    rgba(15, 25, 35, 0.93)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(230, 250, 248, 0.08),
+    0 4px 16px rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
 }
 
 .topbar .brand__name {
@@ -34,17 +43,37 @@
 }
 
 /* Shared header controls; desktop navigation wraps instead of clipping. */
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.topbar__actions .tools-trigger,
+.mobile-nav-toggle {
+  border-radius: 8px;
+}
+.topbar__actions .tools-trigger,
+.mobile-nav-toggle,
+.language-switch {
+  background-color: #101b24;
+}
+.topbar__actions .language-switch {
+  border-radius: 8px;
+}
+
 .language-switch {
   width: auto;
   flex: 0 0 auto;
   max-width: 140px;
-  margin-left: auto;
+  margin-left: 0;
 }
 .topbar .topbar__nav {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 0 14px;
+  gap: 0 10px;
 }
 .topbar .topbar__nav a {
   flex: 0 1 auto;
@@ -52,7 +81,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 2px;
+  padding: 0 7px;
+  border-radius: 6px;
   color: #aab6c2;
   font-size: 0.88rem;
   font-weight: 550;
@@ -64,9 +94,9 @@
 
 .topbar .topbar__nav a::after {
   position: absolute;
-  right: 0;
-  bottom: 2px;
-  left: 0;
+  right: 7px;
+  bottom: 3px;
+  left: 7px;
   height: 2px;
   border-radius: 2px;
   background: #13d18a;
@@ -79,6 +109,7 @@
 .topbar .topbar__nav a:hover,
 .topbar .topbar__nav a.active {
   color: #f3f7f9;
+  background: rgba(210, 240, 230, 0.045);
 }
 
 .topbar .topbar__nav a.active::after {
@@ -141,11 +172,11 @@
 .site-footer__inner {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 32px 0 24px;
+  padding: 24px 0 20px;
 }
 
 .site-footer__top {
@@ -153,7 +184,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
@@ -167,7 +198,10 @@
 }
 
 .brand--footer .brand__tagline {
-  font-size: 0.46rem;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -177,14 +211,14 @@
 
 .site-footer__credit {
   justify-content: flex-end;
-  margin-left: auto;
+  margin-left: 0;
   flex: 0 1 auto;
   min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: #b9c5ce;
-  font-size: 0.85rem;
+  font-size: inherit;
   text-decoration: none;
   transition: color 160ms ease;
   white-space: normal;
@@ -198,8 +232,8 @@
 
 .site-footer__credit svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
@@ -211,46 +245,41 @@
   stroke: none;
 }
 
-.site-footer__credit strong {
-  color: #edf4f7;
-  font-weight: 650;
-}
-
+/* One baseline for all three footer metadata items. */
 .site-footer__bottom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 12px;
   border-top: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.site-footer__disclaimer {
-  margin: 0;
-  max-width: 600px;
-  color: #8493a1;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 400;
   line-height: 1.5;
+  color: #a1afbb;
 }
-
-.site-footer__copyright {
+.site-footer__bottom p {
+  margin: 0;
   min-width: 0;
-  border-top: 0;
-  padding-top: 0;
-  max-width: none;
-  margin: 0;
-  color: #64748b;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-align: right;
+  overflow-wrap: anywhere;
 }
-
-/* Keep the footer inside tablet viewports without changing its two-column layout. */
-@media (min-width: 721px) and (max-width: 1024px) {
-  .site-footer__copyright {
-    white-space: normal;
-  }
+.site-footer__copyright {
+  text-align: center;
+}
+.site-footer__bottom .site-footer__credit {
+  justify-self: end;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  min-height: 32px;
+  gap: 6px;
+}
+.site-footer__bottom .site-footer__credit:hover {
+  color: #13d18a;
+}
+.site-footer__credit strong {
+  font-weight: 600;
+  color: inherit;
 }
 
 @media (max-width: 900px) {
@@ -277,9 +306,7 @@
     width: 38px;
     height: 38px;
   }
-  .topbar .brand__copy {
-    display: none;
-  }
+
   .mobile-nav-toggle {
     display: inline-flex;
     margin-left: 0;
@@ -330,24 +357,21 @@
     padding-inline: 16px;
   }
   .site-footer__inner {
-    padding: 24px 0 20px;
-    gap: 16px;
-  }
-  .site-footer__credit {
-    font-size: 0.75rem; /* Downsized slightly to ensure it fits perfectly with the logo */
-  }
-  .site-footer__credit svg {
-    width: 18px;
-    height: 18px;
+    padding: 20px 0 16px;
+    gap: 12px;
   }
   .site-footer__bottom {
-    flex-direction: column; /* Stacks disclaimer and copyright cleanly */
-    gap: 12px;
-    padding-top: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .site-footer__motto {
+    grid-column: 1 / -1;
   }
   .site-footer__copyright {
     text-align: left;
-    white-space: normal;
+  }
+  .site-footer__bottom .site-footer__credit {
+    min-height: 40px;
   }
 }
 
@@ -359,28 +383,23 @@
   }
 }
 
-@media (max-width: 420px) {
-  .site-footer__copyright {
-    flex: 1 1 100%;
-  }
-}
-
-/* Stage 3 help links stay available without hiding primary calculator routes. */
+/* Help links stay available without hiding primary calculator routes. */
 .site-footer__resources {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 0 20px;
 }
 .site-footer__resources a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: #b9c5ce;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 .site-footer__resources a:hover {
   color: #13d18a;
+  text-decoration: underline;
 }
 @media (min-width: 1025px) {
   .topbar .topbar__nav {
@@ -398,8 +417,155 @@
   .topbar {
     padding-inline: 10px;
   }
-  .language-switch {
+  .topbar__actions {
+    gap: 6px;
+  }
+  .topbar__inner {
+    gap: 6px;
+  }
+  .topbar .brand__mark {
+    width: 32px;
+    height: 32px;
+  }
+  .topbar .brand__name {
+    font-size: 1.05rem;
+  }
+}
+
+/* Footer brand is never hidden on phones; compact navigation and a single credit. */
+.brand--footer {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.brand--footer .brand__copy {
+  display: flex;
+}
+.repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid #344250;
+  border-radius: 7px;
+  color: #dce7ee;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.repository-link:hover {
+  color: #6ee7b7;
+  border-color: #497768;
+}
+.repository-link svg {
+  flex: 0 0 auto;
+}
+.repository-link__external {
+  color: #a1afbb;
+}
+.site-footer .install-app {
+  padding: 0;
+  border: 0;
+}
+.site-footer .install-app summary {
+  min-height: 36px;
+  width: fit-content;
+  color: #c1d0d9;
+}
+.site-footer .install-app p:empty {
+  display: none;
+}
+.site-footer .install-app[open] {
+  max-width: 680px;
+}
+.topbar a:focus-visible,
+.site-footer a:focus-visible,
+.repository-link:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .site-footer__resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  .site-footer__resources a {
+    overflow-wrap: anywhere;
+  }
+  .site-footer__top {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .site-footer__top .brand {
+    flex: 1 1 0;
+  }
+  .site-footer__top .repository-link {
+    flex: 0 0 40px;
+    width: 40px;
+    min-height: 40px;
+    justify-content: flex-end;
+    padding: 0 2px 0 0;
+    border: 0;
+    background: transparent;
+  }
+  .site-footer__top .repository-link > span,
+  .site-footer__top .repository-link__external {
+    display: none;
+  }
+  .site-footer__top .repository-link > svg:first-child {
+    width: 22px;
+    height: 22px;
+  }
+  .site-footer .install-app summary {
+    min-height: 44px;
+  }
+}
+@media (max-width: 620px) {
+  .topbar__actions .language-switch {
+    width: 86px;
     min-width: 0;
-    max-width: min(120px, 40vw);
+    max-width: 86px;
+  }
+}
+@media (max-width: 390px) {
+  .topbar .brand__copy {
+    display: none;
+  }
+  .brand--footer .brand__mark {
+    width: 36px;
+    height: 36px;
+  }
+  .brand--footer .brand__name {
+    font-size: 1.16rem;
+  }
+  .site-footer__top {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topbar .topbar__nav.is-open {
+    animation: menu-reveal 150ms ease-out both;
+  }
+  .repository-link {
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+  @keyframes menu-reveal {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .topbar {
+    background: #111b23;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

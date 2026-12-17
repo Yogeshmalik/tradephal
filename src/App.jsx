@@ -1,3 +1,5 @@
+import RouteScroll from "./components/RouteScroll.jsx";
+import RepositoryLink from "./components/RepositoryLink.jsx";
 import ToolsDrawer from "./components/ToolsDrawer.jsx";
 import { useLanguage } from "./locales/Language.jsx";
 import {
@@ -7,7 +9,7 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { Suspense, lazy, useRef, useState } from "react";
+import { Suspense, lazy, useRef, useState, useSyncExternalStore } from "react";
 import Brand from "./components/Brand.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import PageMetadata from "./components/PageMetadata.jsx";
@@ -54,9 +56,28 @@ const navigation = [
   ["/trade-planning", "Trade Planning", ["/sell-or-wait"]],
   ["/compare", "Compare"],
 ];
+const compactLanguageQuery = "(max-width: 620px)";
+const languageOptions = [
+  ["en", "English", "EN"],
+  ["hi", "हिन्दी", "HI"],
+  ["hinglish", "Hinglish", "HNG"],
+];
+function subscribeCompactLanguage(notify) {
+  const media = globalThis.matchMedia?.(compactLanguageQuery);
+  media?.addEventListener("change", notify);
+  return () => media?.removeEventListener("change", notify);
+}
+const isCompactLanguage = () =>
+  Boolean(globalThis.matchMedia?.(compactLanguageQuery).matches);
+const initialCompactLanguage = () => false;
 function SiteHeader() {
   const { t, language, setLanguage } = useLanguage();
   const location = useLocation();
+  const compactLanguage = useSyncExternalStore(
+    subscribeCompactLanguage,
+    isCompactLanguage,
+    initialCompactLanguage,
+  );
   const pathname = location.pathname.replace(/\/+$/, "") || "/";
   const [menu, setMenu] = useState({ key: location.key, open: false });
   const mobileNavOpen = menu.key === location.key && menu.open;
@@ -74,32 +95,36 @@ function SiteHeader() {
     <header className="topbar" onKeyDown={handleHeaderKey}>
       <div className="topbar__inner">
         <Brand onClick={closeMobileNav} />
-        <select
-          className="language-switch"
-          aria-label="Language / भाषा"
-          value={language}
-          onChange={(event) => setLanguage(event.target.value)}
-        >
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="hinglish">Hinglish</option>
-        </select>
-        <ToolsDrawer onOpen={closeMobileNav} />
-        <button
-          className="mobile-nav-toggle"
-          ref={menuButton}
-          type="button"
-          aria-label={
-            mobileNavOpen
-              ? t("Close navigation menu")
-              : t("Open navigation menu")
-          }
-          aria-controls="primary-navigation"
-          aria-expanded={mobileNavOpen}
-          onClick={() => setMenu({ key: location.key, open: !mobileNavOpen })}
-        >
-          <MenuIcon open={mobileNavOpen} />
-        </button>
+        <div className="topbar__actions">
+          <select
+            className="language-switch"
+            aria-label="Language / भाषा"
+            value={language}
+            onChange={(event) => setLanguage(event.target.value)}
+          >
+            {languageOptions.map(([value, full, short]) => (
+              <option key={value} value={value} aria-label={full}>
+                {compactLanguage ? short : full}
+              </option>
+            ))}
+          </select>
+          <ToolsDrawer onOpen={closeMobileNav} />
+          <button
+            className="mobile-nav-toggle"
+            ref={menuButton}
+            type="button"
+            aria-label={
+              mobileNavOpen
+                ? t("Close navigation menu")
+                : t("Open navigation menu")
+            }
+            aria-controls="primary-navigation"
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMenu({ key: location.key, open: !mobileNavOpen })}
+          >
+            <MenuIcon open={mobileNavOpen} />
+          </button>
+        </div>
         <nav
           id="primary-navigation"
           className={`topbar__nav${mobileNavOpen ? " is-open" : ""}`}
@@ -172,28 +197,15 @@ function App() {
           <Route path="/brand" element={<BrandPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        <RouteScroll />
       </Suspense>
 
       <RouteOverview />
       <footer className="site-footer" id="about">
         <div className="site-footer__inner">
-          {/* Top Row: Brand & Developer Credit */}
           <div className="site-footer__top">
             <Brand location="footer" />
-            <a
-              className="site-footer__credit"
-              href="https://instagram.com/thesixftperspective"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t(
-                "Made by Yogesh SM on Instagram (opens in a new tab)",
-              )}
-            >
-              <InstagramIcon />
-              <span>
-                {t("Made by")} <strong>Yogesh SM</strong>
-              </span>
-            </a>
+            <RepositoryLink />
           </div>
 
           <nav
@@ -211,16 +223,27 @@ function App() {
 
           <InstallApp />
 
-          {/* Bottom Row: Disclaimer & Copyright */}
           <div className="site-footer__bottom">
-            <p className="site-footer__disclaimer">
-              {t(
-                "Estimates use configured broker charges and Indian market/tax rules. Verify final amounts against your contract note and applicable tax rules.",
-              )}
+            <p className="site-footer__motto">
+              {t("Calculate first. Trade later.")}
             </p>
             <p className="site-footer__copyright">
               © {new Date().getFullYear()} TradePhal
             </p>
+            <a
+              className="site-footer__credit"
+              href="https://instagram.com/thesixftperspective"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t(
+                "Made by Yogesh SM on Instagram (opens in a new tab)",
+              )}
+            >
+              <InstagramIcon />
+              <span>
+                {t("Made by")} <strong>Yogesh SM</strong>
+              </span>
+            </a>
           </div>
         </div>
       </footer>

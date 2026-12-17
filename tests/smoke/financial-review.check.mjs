@@ -1,4 +1,3 @@
-// Run from the root: npm run test:smoke (no installed dependencies required).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { effectiveTradeInputs } from "../../src/utils/calculatorHelpers.js";

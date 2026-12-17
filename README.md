@@ -64,7 +64,7 @@ tests/         smoke, unit and browser tests
 docs/          engineering and release documentation
 ```
 
-The compact workspace uses shared input styles, a single lazy-loaded quick calculator and focused planning/comparison feature modules.
+The compact workspace uses shared input styles, a single quick calculator dialog and focused planning/comparison feature modules.
 
 ## Scope and limitations
 
@@ -75,6 +75,6 @@ For resident-individual Indian listed-equity delivery estimates only. No order e
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) before changing financial or UI behavior. Keep changes tested and accessible, preserve the three languages, and never invent or silently change financial rates. Historical implementation details are in [development history](docs/DEVELOPMENT_HISTORY.md). Report reproducible issues with synthetic data, not private investor records.
+Read [AGENTS.md](AGENTS.md) first: it is the project-wide handover contract for developers and coding agents. Keep changes tested and accessible, preserve the three languages, and never invent or silently change financial rates. Historical implementation details are in [development history](docs/DEVELOPMENT_HISTORY.md). Report reproducible issues with synthetic data, not private investor records.
 
 TradePhal is an independent educational and planning tool, not investment or tax advice.

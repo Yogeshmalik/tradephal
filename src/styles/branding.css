@@ -51,10 +51,10 @@
 }
 
 @media (max-width: 620px) {
-  .brand {
-    gap: 0;
+  .brand--header {
+    gap: 6px;
   }
-  .brand__copy {
-    display: none;
+  .brand--footer {
+    gap: 8px;
   }
 }

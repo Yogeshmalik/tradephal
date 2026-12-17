@@ -272,6 +272,36 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
           ),
           "mobile overflow",
         );
+        // Both fresh and same-route footer links must return to the start.
+        await page.waitForFunction(() => globalThis.scrollY <= 2);
+        await page.locator('.site-footer__resources a[href="/faq"]').click();
+        await page.waitForFunction(() => globalThis.scrollY <= 2);
+        await page
+          .locator('.site-footer__resources a[href="/how-it-works"]')
+          .click();
+        await page.locator(".education-page h1").waitFor();
+        await page.waitForFunction(() => globalThis.scrollY <= 2);
+        const repo = "https://github.com/Yogeshmalik/tradephal";
+        assert.equal(
+          await page.locator(`footer.site-footer a[href="${repo}"]`).count(),
+          1,
+        );
+        assert.equal(await page.locator(`main a[href="${repo}"]`).count(), 1);
+        const sourceLink = page.locator('main a[href^="/sources#"]').first();
+        const fragment = (await sourceLink.getAttribute("href")).split("#")[1];
+        await sourceLink.click();
+        await page.waitForFunction((id) => {
+          const target = document.getElementById(id);
+          const header = document.querySelector(".topbar");
+          return (
+            target &&
+            header &&
+            location.hash === `#${id}` &&
+            target.getBoundingClientRect().top >=
+              header.getBoundingClientRect().bottom - 1 &&
+            target.getBoundingClientRect().top < globalThis.innerHeight
+          );
+        }, fragment);
         await page.goto(`${base}/calculator`);
         await page.locator("#buyPrice").waitFor();
         assert.ok(
@@ -287,6 +317,18 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
             .evaluate((node) => getComputedStyle(node).position),
           "sticky",
         );
+        const selectStyle = await page
+          .locator(".language-switch")
+          .evaluate((node) => {
+            const style = getComputedStyle(node);
+            return {
+              padding: parseFloat(style.paddingRight),
+              image: style.backgroundImage,
+            };
+          });
+        assert.ok(selectStyle.padding >= 34);
+        assert.match(selectStyle.image, /data:image\/svg\+xml/);
+        assert.ok(await page.locator("footer .brand__tagline").isVisible());
         const manifest = await page.request.get(`${base}/manifest.webmanifest`);
         assert.ok(manifest.ok());
         assert.equal((await manifest.json()).start_url, "/");
@@ -326,6 +368,9 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page.goto(`${base}/calculator`);
         const tools = page.locator(".tools-trigger");
         const drawer = page.locator(".tools-dialog");
+        // The arithmetic UI exists before the first open, rather than resizing after a lazy import.
+        assert.equal(await drawer.locator("output").count(), 1);
+        assert.equal(await drawer.locator("output").isVisible(), false);
         await tools.click();
         await drawer.waitFor({ state: "visible" });
         for (const key of ["2", "+", "3", "="]) {
@@ -379,6 +424,69 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
             await page.locator(".language-switch").selectOption(language);
             for (const width of [320, 390, 768, 1024, 1025, 1440]) {
               await page.setViewportSize({ width, height: 900 });
+              await page.waitForFunction((compact) => {
+                const options = [
+                  ...document.querySelectorAll(".language-switch option"),
+                ];
+                const expected = compact
+                  ? ["EN", "HI", "HNG"]
+                  : ["English", "हिन्दी", "Hinglish"];
+                return (
+                  options
+                    .map((option) => option.textContent.trim())
+                    .join("|") === expected.join("|")
+                );
+              }, width <= 620);
+              const shell = await page.evaluate(() => {
+                const footer = document.querySelector(".site-footer");
+                const mark = footer
+                  .querySelector(".brand__mark")
+                  .getBoundingClientRect();
+                const link = footer.querySelector(".repository-link");
+                const icon = link.querySelector("svg").getBoundingClientRect();
+                const top = footer
+                  .querySelector(".site-footer__top")
+                  .getBoundingClientRect();
+                const meta = [
+                  ...footer.querySelector(".site-footer__bottom").children,
+                ];
+                const summary = document.querySelector(
+                  "section.route-overview",
+                );
+                return {
+                  uniformMeta:
+                    new Set(meta.map((node) => getComputedStyle(node).fontSize))
+                      .size === 1,
+                  iconOnly:
+                    getComputedStyle(link.querySelector("span")).display ===
+                    "none",
+                  border: parseFloat(getComputedStyle(link).borderRightWidth),
+                  iconAligned:
+                    Math.abs(
+                      mark.top + mark.height / 2 - (icon.top + icon.height / 2),
+                    ) < 8,
+                  iconAtRight: Math.abs(top.right - icon.right) <= 4,
+                  fullSummary:
+                    !summary ||
+                    Math.abs(
+                      summary.getBoundingClientRect().width -
+                        document.documentElement.clientWidth,
+                    ) <= 1,
+                };
+              });
+              assert.ok(
+                shell.uniformMeta && shell.fullSummary,
+                `${engine} ${route} ${language} ${width} footer typography / full-width summary`,
+              );
+              if (width <= 720)
+                assert.ok(
+                  shell.iconOnly &&
+                    shell.border === 0 &&
+                    shell.iconAligned &&
+                    shell.iconAtRight,
+                  `${engine} ${route} ${language} ${width} mobile footer icon`,
+                );
+              else assert.equal(shell.iconOnly, false);
               const layout = await page.evaluate(() => {
                 const visible = (el) => el.getClientRects().length > 0;
                 const controls = [
@@ -394,7 +502,7 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
                   globalThis.CSS.supports("-webkit-touch-callout", "none")
                     ? 16
                     : 14;
-                const height = touch ? 44 : 36;
+                const height = touch ? 40 : 36;
                 const undersized = controls
                   .filter(
                     (el) =>

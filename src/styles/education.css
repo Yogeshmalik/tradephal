@@ -9,7 +9,7 @@
 }
 .education-page h1,
 .education-section[id] {
-  scroll-margin-top: 150px;
+  scroll-margin-top: 0;
 }
 .education-section {
   margin: 12px 0;
@@ -199,4 +199,35 @@
   .education-cards {
     grid-template-columns: 1fr;
   }
+}
+
+/* Original small feature illustrations; no external assets or layout shifts. */
+.education-card__icon {
+  display: block;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+.education-card {
+  background: linear-gradient(150deg, #102129 0%, #0b1118 55%);
+}
+.education-repository {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.education-repository > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.education-repository h2 {
+  margin: 0;
+}
+.education-repository p {
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+.education-repository .repository-link {
+  text-decoration: none;
 }

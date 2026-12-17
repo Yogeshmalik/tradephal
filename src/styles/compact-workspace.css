@@ -90,10 +90,34 @@ input[type="date"] {
 .advanced > .advanced-note {
   margin-top: 4px;
 }
+.empty:has(.empty-illustration) {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 240px;
+  padding-block: 22px;
+  background:
+    radial-gradient(ellipse at 50% 25%, #16332e 0%, transparent 65%), #111820;
+}
 .empty-illustration {
   display: block;
+  width: min(100%, 208px);
+  height: auto;
   margin: 0 0 10px;
-  color: #77929d;
+}
+.empty:has(.empty-illustration) p {
+  max-width: 38ch;
+  margin: 6px 0 0;
+}
+@media (max-width: 620px) {
+  .empty:has(.empty-illustration) {
+    min-height: 170px;
+    padding-block: 12px;
+  }
+  .empty-illustration {
+    width: min(100%, 148px);
+  }
 }
 .empty p {
   font-size: 0.84rem;
@@ -196,6 +220,7 @@ input[type="date"] {
   width: min(340px, calc(100% - 24px));
   max-height: calc(100% - 24px);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 14px;
   border: 1px solid #344250;
   border-radius: 10px;
@@ -341,4 +366,62 @@ button.primary-action,
 button.primary-action:hover:not(:disabled),
 .workspace > form > button[type="submit"]:hover:not(:disabled) {
   background: #6ee7b7;
+}
+
+/* Small, one-shot entrance and control feedback. No animated financial numbers. */
+@media (prefers-reduced-motion: no-preference) {
+  .empty-illustration,
+  .results,
+  .education-card__icon {
+    animation: surface-reveal 180ms ease-out both;
+  }
+  .sale-flow__bar > span {
+    animation: flow-reveal 220ms ease-out both;
+  }
+  .tools-dialog[open] {
+    animation: tools-enter 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .tools-dialog[open]::backdrop {
+    animation: tools-backdrop 180ms ease-out both;
+  }
+  @keyframes tools-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes tools-backdrop {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes surface-reveal {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes flow-reveal {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media print {
+  .results,
+  .sale-flow__bar > span {
+    animation: none;
+  }
 }
