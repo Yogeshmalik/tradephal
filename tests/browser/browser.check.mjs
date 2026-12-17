@@ -230,6 +230,32 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         await page
           .getByRole("button", { name: t("Reports and sharing"), exact: true })
           .click();
+        // The export toolbar sits inside the results. Desktop buttons share a row;
+        // phone buttons stack without becoming full-panel-width controls.
+        const exportButtons = page.locator(".report-buttons--exports > button");
+        assert.equal(await page.locator(".results .report-actions").count(), 1);
+        await exportButtons.first().waitFor({ state: "visible" });
+        await settleLayout(page);
+        const wide = await exportButtons.evaluateAll((buttons) =>
+          buttons.map((button) => ({
+            top: button.getBoundingClientRect().top,
+            left: button.getBoundingClientRect().left,
+          })),
+        );
+        assert.equal(wide.length, 2);
+        assert.ok(Math.abs(wide[0].top - wide[1].top) <= 2);
+        assert.ok(wide[1].left > wide[0].left);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await settleLayout(page);
+        const narrow = await exportButtons.evaluateAll((buttons) =>
+          buttons.map((button) => ({
+            top: button.getBoundingClientRect().top,
+            bottom: button.getBoundingClientRect().bottom,
+          })),
+        );
+        assert.ok(narrow[1].top >= narrow[0].bottom);
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await settleLayout(page);
         await page
           .getByRole("button", { name: t("Print / Save as PDF"), exact: true })
           .click();
@@ -385,6 +411,11 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
         );
         await page.goto(`${base}/unknown-stage8-test`);
         await page.locator("#not-found-title").waitFor();
+        await page.waitForFunction(
+          () =>
+            document.querySelector('meta[name="robots"]')?.content ===
+            "noindex, follow",
+        );
         assert.equal(
           await page.locator('meta[name="robots"]').getAttribute("content"),
           "noindex, follow",
@@ -772,7 +803,12 @@ for (const engine of ["chromium", "firefox", "webkit"]) {
             .getAttribute("aria-current"),
           "page",
         );
+        // Simulate WebKit pointer activation leaving focus outside the header.
+        await page.evaluate(() => document.activeElement?.blur());
         await page.keyboard.press("Escape");
+        await page
+          .locator('.mobile-nav-toggle[aria-expanded="false"]')
+          .waitFor();
         assert.equal(
           await page
             .locator(".mobile-nav-toggle")

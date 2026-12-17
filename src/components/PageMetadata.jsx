@@ -1,6 +1,6 @@
 import { useLanguage } from "../locales/Language.jsx";
 import { translate } from "../locales/translate.js";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import { origin, pages } from "../content/pageMetadata.js";
@@ -13,7 +13,7 @@ function setMeta(attribute, name, content) {
 export default function PageMetadata() {
   const { pathname } = useLocation();
   const { language } = useLanguage();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
     const page = Object.hasOwn(pages, path) ? pages[path] : null;
     const title =

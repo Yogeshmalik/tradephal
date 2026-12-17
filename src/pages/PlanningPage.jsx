@@ -211,66 +211,69 @@ export default function PlanningPage({ initialMode = "fifo" }) {
           generalErrors,
         }}
       />
-      {report && <PlanningResults report={report} />}{" "}
-      {report && submitted && (
-        <ReportActions
-          key={`${mode}-${language}`}
-          kind={report.mode}
+      {report && (
+        <PlanningResults report={report}>
+          {submitted && (
+            <ReportActions
+              key={`${mode}-${language}`}
+              kind={report.mode}
 
-          inputs={submitted}
-          data={report}
-          metrics={[
-            ...(report.current?.calculation
-              ? [
-                  [
-                    "Net profit / loss",
-                    displayValue(
-                      "netProfit",
-                      report.current.calculation.result.netProfit,
-                    ),
-                  ],
-                ]
-              : []),
-            ...(report.future?.calculation
-              ? [
-                  [
-                    "Future net profit / loss",
-                    displayValue(
-                      "netProfit",
-                      report.future.calculation.result.netProfit,
-                    ),
-                  ],
-                ]
-              : []),
-            ...(report.equivalent?.price != null
-              ? [
-                  [
-                    "Equivalent future selling price",
-                    displayValue("price", report.equivalent.price),
-                  ],
-                ]
-              : []),
-            ...(report.found?.candidate != null
-              ? [["Required sale quantity", String(report.found.candidate)]]
-              : []),
-            ...(report.tax?.totalTax != null
-              ? [
-                  [
-                    "Estimated income tax",
-                    displayValue("totalTax", report.tax.totalTax),
-                  ],
-                ]
-              : []),
-            ...(report.averageCost != null
-              ? [
-                  [
-                    "Average cost per share",
-                    displayValue("averageCost", report.averageCost),
-                  ],
-                ]
-              : []),
-          ]}
-        />
+              inputs={submitted}
+              data={report}
+              metrics={[
+                ...(report.current?.calculation
+                  ? [
+                      [
+                        "Net profit / loss",
+                        displayValue(
+                          "netProfit",
+                          report.current.calculation.result.netProfit,
+                        ),
+                      ],
+                    ]
+                  : []),
+                ...(report.future?.calculation
+                  ? [
+                      [
+                        "Future net profit / loss",
+                        displayValue(
+                          "netProfit",
+                          report.future.calculation.result.netProfit,
+                        ),
+                      ],
+                    ]
+                  : []),
+                ...(report.equivalent?.price != null
+                  ? [
+                      [
+                        "Equivalent future selling price",
+                        displayValue("price", report.equivalent.price),
+                      ],
+                    ]
+                  : []),
+                ...(report.found?.candidate != null
+                  ? [["Required sale quantity", String(report.found.candidate)]]
+                  : []),
+                ...(report.tax?.totalTax != null
+                  ? [
+                      [
+                        "Estimated income tax",
+                        displayValue("totalTax", report.tax.totalTax),
+                      ],
+                    ]
+                  : []),
+                ...(report.averageCost != null
+                  ? [
+                      [
+                        "Average cost per share",
+                        displayValue("averageCost", report.averageCost),
+                      ],
+                    ]
+                  : []),
+              ]}
+            />
+          )}
+        </PlanningResults>
       )}
       <EstimateNotice />
     </main>

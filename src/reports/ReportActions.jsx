@@ -3,6 +3,7 @@ import { createPortal, flushSync } from "react-dom";
 import { useLanguage } from "../locales/Language.jsx";
 import {
   makeReport,
+  makePrintReport,
   reportCsv,
   reportFilename,
   reportNames,
@@ -20,7 +21,7 @@ function PrintSheet({ report, t }) {
     >
       <header>
         <div className="report-brand">
-          <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
             <path
               fill="#0B6B4F"
               d="M8 59V36C8 22 18 15 32 15c8 0 14 3 24-1v19c0 16-10 24-25 24-9 0-16 0-23 2Z"
@@ -46,21 +47,11 @@ function PrintSheet({ report, t }) {
             Trade<span>Phal</span>
           </strong>
         </div>
-        <p className="report-brand-tagline">
-          {t("Know the outcome before you trade.")}
-        </p>
-        <p>{t("Independent financial estimate")}</p>
         <h1>{report.title}</h1>
         <p>
-          {t("Generated")}: {report.time.label} · {t("Report format")}:{" "}
-          {report.version}
+          {t("Generated")}: {report.time.label}
         </p>
       </header>
-      {report.notices.map((note, i) => (
-        <p key={i} className="report-notice">
-          {note}
-        </p>
-      ))}
       {report.sections.map((s, i) => (
         <section key={i}>
           <h2>{s.title}</h2>
@@ -78,7 +69,11 @@ function PrintSheet({ report, t }) {
               {s.rows.map((row, j) => (
                 <tr key={j}>
                   {row.map((v, k) =>
-                    k === 0 ? (
+                    k === 0 ||
+                    (s.headers.length === 4 &&
+                      s.headers[0] === t("Item") &&
+                      s.headers[2] === t("Item") &&
+                      k === 2) ? (
                       <th scope="row" key={k}>
                         {v}
                       </th>
@@ -89,13 +84,15 @@ function PrintSheet({ report, t }) {
                           String(v).startsWith("https://")
                             ? "report-source"
                             : /^(₹-|-₹)/.test(String(v))
-                              ? "report-negative"
+                              ? "report-negative report-amount"
                               : s.headers.length === 2 &&
                                   k === 1 &&
                                   row[0] === t("Net profit / loss") &&
                                   String(v).startsWith("₹")
-                                ? "report-positive"
-                                : undefined
+                                ? "report-positive report-amount"
+                                : /^(₹|-₹)/.test(String(v))
+                                  ? "report-amount"
+                                  : undefined
                         }
                       >
                         {String(v).startsWith("https://") &&
@@ -115,9 +112,17 @@ function PrintSheet({ report, t }) {
           </table>
         </section>
       ))}
-      <footer>
-        TradePhal · {origin.replace(/^https:\/\//, "")} · {report.time.label}
-      </footer>
+      {report.notices.length > 0 && (
+        <section className="report-notices">
+          <h2>{t("Calculation assumptions")}</h2>
+          {report.notices.map((note, i) => (
+            <p key={i} className="report-notice">
+              {note}
+            </p>
+          ))}
+        </section>
+      )}
+      <footer>TradePhal · {origin.replace(/^https:\/\//, "")}</footer>
     </article>
   );
 }
@@ -184,7 +189,7 @@ export default function ReportActions({
   const onPrint = () => {
     try {
       cleanup.current?.();
-      const next = build();
+      const next = makePrintReport({ kind, inputs, data, extraSections, t });
       // Commit the print portal before invoking the browser dialog.
       flushSync(() => setReport(next));
       cleanup.current = printReport(next);
@@ -252,7 +257,7 @@ export default function ReportActions({
     <section className="report-actions" aria-label={t("Reports and sharing")}>
       <button
         type="button"
-        className="secondary-action"
+        className="secondary-action report-toggle"
         aria-expanded={open}
         onClick={() => {
           setOpen((v) => !v);
@@ -266,16 +271,31 @@ export default function ReportActions({
           setBusy(false);
         }}
       >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         {t(open ? "Close exports" : "Reports and sharing")}
       </button>
       {open && (
         <div className="report-actions-body">
           <p>
             {t(
-              "Reports include your inputs and detailed results. Files are created on this device; anyone you send them to can read them.",
+              "PDF: summary and breakdown. CSV: full details. Files are created on this device. Review before sharing.",
             )}
           </p>
-          <div className="report-buttons">
+          <div className="report-buttons report-buttons--exports">
             <button type="button" className="primary-action" onClick={onPrint}>
               {t("Print / Save as PDF")}
             </button>

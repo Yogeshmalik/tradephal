@@ -11,7 +11,7 @@ import ResultRows from "./ResultRows.jsx";
 
 const TradeReview = lazy(() => import("./TradeReview.jsx"));
 
-function Results({ data, kind }) {
+function Results({ data, kind, children }) {
   const { t } = useLanguage();
   if (!data)
     return (
@@ -109,6 +109,7 @@ function Results({ data, kind }) {
         </>
       )}
 
+      {children}
       <SaleValueFlow calculation={calculation} />
       <ResultWarnings warnings={calculation.transaction.warnings} />
       <Suspense fallback={null}>

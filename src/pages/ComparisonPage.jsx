@@ -238,150 +238,153 @@ export default function ComparisonPage() {
             setSort,
             resetFilters,
           }}
-        />
-      )}
-      {view === "trade" && report && submitted && rows.length > 0 && (
-        <ReportActions
-          key={JSON.stringify([
-            language,
-            view,
-            broker,
-            exchange,
-            query,
-            sort,
-            coverage,
-          ])}
-          kind="comparison"
+        >
+          {view === "trade" && report && submitted && rows.length > 0 && (
+            <ReportActions
+              key={JSON.stringify([
+                language,
+                view,
+                broker,
+                exchange,
+                query,
+                sort,
+                coverage,
+              ])}
+              kind="comparison"
 
-          inputs={submitted}
-          data={{ ...report, rows }}
-          metrics={rows
-            .filter((r) => !r.unavailable)
-            .map((r) => [
-              `${nameFor(r.broker)} / ${r.exchange} - ${t("Net profit / loss")}`,
-              rupees(r.calculation.result.netProfit),
-            ])}
-          extraSections={[
-            {
-              title: t("Report filters"),
-              headers: ["Item", "Value"],
-              rows: [
-                [t("Broker"), broker],
-                [t("Exchange"), exchange],
-                [t("Search"), query || "-"],
-                [t("Sort by"), t(sort)],
-                [
-                  t("Matching combinations"),
-                  `${rows.length} / ${report.rows.length}`,
-                ],
-              ],
-            },
-          ]}
-        />
-      )}
-      {view === "tariffs" && prices.length > 0 && (
-        <ReportActions
-          key={JSON.stringify([
-            language,
-            view,
-            broker,
-            exchange,
-            query,
-            sort,
-            coverage,
-          ])}
-          kind="tariffs"
-          extraSections={[
-            {
-              title: t("Published pricing reference"),
-              headers: [
-                "Broker / Exchange",
-                "Coverage",
-                "Brokerage per order (before GST)",
-                "DP charges (before GST)",
-                "Exchange charges",
-              ],
-              rows: prices.map(({ b, exchange: ex }) => [
-                `${b.name} / ${ex}`,
-                t(
-                  b.referenceOnly
-                    ? "Reference only"
-                    : "Calculated standard plan",
-                ) + (b.effectiveFrom ? ` · ${b.effectiveFrom}` : ""),
-                brokerageLabel(b, t),
-                dpLabel(b, t),
-                ex === "NSE"
-                  ? `${rate(market.exchanges.NSE.transactionRate)} + IPFT ${rate(market.exchanges.NSE.ipftRate)}`
-                  : BSE_CATEGORIES.map(([, label]) => t(label)).join(" · "),
-              ]),
-            },
-            {
-              title: t("Account and fund-transfer charges"),
-              headers: [
-                "Broker / Exchange",
-                "AMC",
-                "Bank to broker",
-                "Broker to bank",
-                "Other services / conditions",
-              ],
-              rows: prices.map(({ b, exchange: ex }) => [
-                `${b.name} / ${ex}`,
-                ...["amc", "deposit", "withdraw", "service"].map((k) =>
-                  t(supplemental[b.id][k] ?? "Not verified - check broker"),
-                ),
-              ]),
-            },
-            {
-              title: t("Common statutory charges"),
-              headers: ["Item", "Value"],
-              rows: [
-                ["STT (each side)", rate(market.sttRate)],
-                ["Stamp duty (buy only)", rate(market.stampDutyRate)],
-                ["SEBI turnover fee (each side)", rate(market.sebiRate)],
-                ["GST on applicable services", rate(market.gstRate)],
-              ].map(([k, v]) => [t(k), v]),
-            },
-            {
-              title: t("Sources & Rules"),
-              headers: ["Source", "Source URL", "Last reviewed"],
-              rows: [
-                market.source,
+              inputs={submitted}
+              data={{ ...report, rows }}
+              metrics={rows
+                .filter((r) => !r.unavailable)
+                .map((r) => [
+                  `${nameFor(r.broker)} / ${r.exchange} - ${t("Net profit / loss")}`,
+                  rupees(r.calculation.result.netProfit),
+                ])}
+              extraSections={[
                 {
-                  name: "NSE",
-                  url: market.exchanges.NSE.sourceUrl,
-                  lastVerified: market.lastVerified,
+                  title: t("Report filters"),
+                  headers: ["Item", "Value"],
+                  rows: [
+                    [t("Broker"), broker],
+                    [t("Exchange"), exchange],
+                    [t("Search"), query || "-"],
+                    [t("Sort by"), t(sort)],
+                    [
+                      t("Matching combinations"),
+                      `${rows.length} / ${report.rows.length}`,
+                    ],
+                  ],
+                },
+              ]}
+            />
+          )}
+          {view === "tariffs" && prices.length > 0 && (
+            <ReportActions
+              key={JSON.stringify([
+                language,
+                view,
+                broker,
+                exchange,
+                query,
+                sort,
+                coverage,
+              ])}
+              kind="tariffs"
+              extraSections={[
+                {
+                  title: t("Published pricing reference"),
+                  headers: [
+                    "Broker / Exchange",
+                    "Coverage",
+                    "Brokerage per order (before GST)",
+                    "DP charges (before GST)",
+                    "Exchange charges",
+                  ],
+                  rows: prices.map(({ b, exchange: ex }) => [
+                    `${b.name} / ${ex}`,
+                    t(
+                      b.referenceOnly
+                        ? "Reference only"
+                        : "Calculated standard plan",
+                    ) + (b.effectiveFrom ? ` · ${b.effectiveFrom}` : ""),
+                    brokerageLabel(b, t),
+                    dpLabel(b, t),
+                    ex === "NSE"
+                      ? `${rate(market.exchanges.NSE.transactionRate)} + IPFT ${rate(market.exchanges.NSE.ipftRate)}`
+                      : BSE_CATEGORIES.map(([, label]) => t(label)).join(" · "),
+                  ]),
                 },
                 {
-                  name: "BSE",
-                  url: market.exchanges.BSE.sourceUrl,
-                  lastVerified: market.exchanges.BSE.lastVerified,
+                  title: t("Account and fund-transfer charges"),
+                  headers: [
+                    "Broker / Exchange",
+                    "AMC",
+                    "Bank to broker",
+                    "Broker to bank",
+                    "Other services / conditions",
+                  ],
+                  rows: prices.map(({ b, exchange: ex }) => [
+                    `${b.name} / ${ex}`,
+                    ...["amc", "deposit", "withdraw", "service"].map((k) =>
+                      t(supplemental[b.id][k] ?? "Not verified - check broker"),
+                    ),
+                  ]),
                 },
-                ...prices.flatMap(({ b }) => [
-                  b.source,
-                  b.dpSource,
-                  ...supplemental[b.id].sources,
-                ]),
-              ]
-                .filter(Boolean)
-                .filter((s, i, a) => a.findIndex((x) => x.url === s.url) === i)
-                .map((s) => [s.name, s.url, s.lastVerified ?? "-"]),
-            },
-            {
-              title: t("Report filters"),
-              headers: ["Item", "Value"],
-              rows: [
-                [t("Broker"), broker],
-                [t("Exchange"), exchange],
-                [t("Coverage"), coverage],
-                [t("Search"), query || "-"],
-                [
-                  t("Matching combinations"),
-                  `${prices.length} / ${allBrokers.length * 2}`,
-                ],
-              ],
-            },
-          ]}
-        />
+                {
+                  title: t("Common statutory charges"),
+                  headers: ["Item", "Value"],
+                  rows: [
+                    ["STT (each side)", rate(market.sttRate)],
+                    ["Stamp duty (buy only)", rate(market.stampDutyRate)],
+                    ["SEBI turnover fee (each side)", rate(market.sebiRate)],
+                    ["GST on applicable services", rate(market.gstRate)],
+                  ].map(([k, v]) => [t(k), v]),
+                },
+                {
+                  title: t("Sources & Rules"),
+                  headers: ["Source", "Source URL", "Last reviewed"],
+                  rows: [
+                    market.source,
+                    {
+                      name: "NSE",
+                      url: market.exchanges.NSE.sourceUrl,
+                      lastVerified: market.lastVerified,
+                    },
+                    {
+                      name: "BSE",
+                      url: market.exchanges.BSE.sourceUrl,
+                      lastVerified: market.exchanges.BSE.lastVerified,
+                    },
+                    ...prices.flatMap(({ b }) => [
+                      b.source,
+                      b.dpSource,
+                      ...supplemental[b.id].sources,
+                    ]),
+                  ]
+                    .filter(Boolean)
+                    .filter(
+                      (s, i, a) => a.findIndex((x) => x.url === s.url) === i,
+                    )
+                    .map((s) => [s.name, s.url, s.lastVerified ?? "-"]),
+                },
+                {
+                  title: t("Report filters"),
+                  headers: ["Item", "Value"],
+                  rows: [
+                    [t("Broker"), broker],
+                    [t("Exchange"), exchange],
+                    [t("Coverage"), coverage],
+                    [t("Search"), query || "-"],
+                    [
+                      t("Matching combinations"),
+                      `${prices.length} / ${allBrokers.length * 2}`,
+                    ],
+                  ],
+                },
+              ]}
+            />
+          )}
+        </ComparisonResults>
       )}
       <EstimateNotice />
     </main>

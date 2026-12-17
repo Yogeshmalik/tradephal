@@ -428,54 +428,58 @@ function Calculator({ kind = "sale" }) {
             {loading ? t("Calculating...") : t("Calculate")}
           </button>
         </form>
-        <Results data={data} kind={kind} />
-      </div>
-      {data && submitted && (
-        <ReportActions
-          key={`${kind}-${language}`}
-          kind={kind}
+        <Results data={data} kind={kind}>
+          {data && submitted && (
+            <ReportActions
+              key={`${kind}-${language}`}
+              kind={kind}
 
-          inputs={submitted}
-          data={data}
-          metrics={[
-            ...(data.price != null
-              ? [
-                  [
-                    kind === "target"
-                      ? "Estimated target selling price"
-                      : "Estimated upper buying price",
-                    displayValue("price", data.price),
-                  ],
-                ]
-              : []),
-            [
-              "Total acquisition cost",
-              displayValue(
-                "acquisitionCost",
-                (data.calculation || data).values.acquisitionCost,
-              ),
-            ],
-            [
-              "Net profit / loss",
-              displayValue(
-                "netProfit",
-                (data.calculation || data).result.netProfit,
-              ),
-            ],
-            [
-              "Total estimated tax",
-              displayValue("totalTax", (data.calculation || data).tax.totalTax),
-            ],
-            [
-              "Return",
-              displayValue(
-                "returnPercentage",
-                (data.calculation || data).result.returnPercentage,
-              ),
-            ],
-          ]}
-        />
-      )}
+              inputs={submitted}
+              data={data}
+              metrics={[
+                ...(data.price != null
+                  ? [
+                      [
+                        kind === "target"
+                          ? "Estimated target selling price"
+                          : "Estimated upper buying price",
+                        displayValue("price", data.price),
+                      ],
+                    ]
+                  : []),
+                [
+                  "Total acquisition cost",
+                  displayValue(
+                    "acquisitionCost",
+                    (data.calculation || data).values.acquisitionCost,
+                  ),
+                ],
+                [
+                  "Net profit / loss",
+                  displayValue(
+                    "netProfit",
+                    (data.calculation || data).result.netProfit,
+                  ),
+                ],
+                [
+                  "Total estimated tax",
+                  displayValue(
+                    "totalTax",
+                    (data.calculation || data).tax.totalTax,
+                  ),
+                ],
+                [
+                  "Return",
+                  displayValue(
+                    "returnPercentage",
+                    (data.calculation || data).result.returnPercentage,
+                  ),
+                ],
+              ]}
+            />
+          )}
+        </Results>
+      </div>
     </main>
   );
 }

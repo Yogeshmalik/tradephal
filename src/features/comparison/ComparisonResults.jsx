@@ -153,6 +153,7 @@ export default function ComparisonResults({
   sort,
   setSort,
   resetFilters,
+  children,
 }) {
   const { t } = useLanguage();
   const sharedWarnings =
@@ -172,6 +173,7 @@ export default function ComparisonResults({
             : "Published pricing reference",
         )}
       </h2>
+      {children}
       <p>
         {t(
           "All supported combinations are shown by default. Scroll the table sideways to see every column.",

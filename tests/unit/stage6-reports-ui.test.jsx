@@ -41,7 +41,9 @@ describe("Stage 6 report controls", () => {
     const print = vi.spyOn(globalThis, "print").mockImplementation(() => {
       const sheet = document.body.querySelector(".tradephal-report-sheet");
       expect(sheet).toHaveTextContent("₹1000.01");
-      expect(sheet).toHaveTextContent("test-v1");
+      expect(sheet).not.toHaveTextContent("test-v1");
+      expect(sheet).toHaveTextContent("₹100.00");
+      expect(sheet).not.toHaveTextContent("1000000");
       expect(sheet).toHaveTextContent("TradePhal");
       expect(sheet.querySelector(".report-brand svg")).toBeInTheDocument();
       expect(document.title).toMatch(/^TradePhal-/);

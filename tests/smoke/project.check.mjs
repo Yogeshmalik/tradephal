@@ -642,6 +642,91 @@ test("Stage 6 report preserves server amounts, line-item sources, dates and sepa
     true,
   );
 });
+test("Compact printable reports preserve exact results, tax components and warnings without audit internals", async () => {
+  const { makePrintReport, makeReport, reportCsv } =
+    await import("../../src/reports/reportModel.js");
+  const data = {
+    transaction: {
+      brokerName: "Zerodha",
+      exchange: "NSE",
+      quantity: "10",
+      holdingType: "short",
+      ruleRevision: "internal-revision",
+      warnings: ["Fixture warning"],
+    },
+    values: {
+      buyValue: "1000.00",
+      sellValue: "1200.00",
+      profitBeforeTax: "180.01",
+    },
+    charges: {
+      total: "19.99",
+      items: [
+        {
+          name: "STT - sell",
+          side: "sell",
+          amount: "12.00",
+          source: { url: "https://example.com/raw-source" },
+        },
+      ],
+    },
+    tax: { stcgTax: "36.00", cess: "1.44", totalTax: "37.44" },
+    result: {
+      netProfit: "142.57",
+      brokerProceeds: "1180.01",
+      returnPercentage: "14.11",
+    },
+  };
+  const inputs = {
+    annualTaxableIncome: "999999",
+    broker: "zerodha",
+    quantity: "10",
+  };
+  const before = JSON.stringify({ data, inputs });
+  const compact = makePrintReport({ kind: "sale", data, inputs });
+  const text = JSON.stringify(compact);
+  for (const value of [
+    "₹142.57",
+    "₹12.00",
+    "₹36.00",
+    "₹1.44",
+    "₹37.44",
+    "Fixture warning",
+    "Zerodha",
+  ])
+    assert.ok(text.includes(value), value);
+  for (const value of [
+    "internal-revision",
+    "999999",
+    "https://example.com/raw-source",
+  ])
+    assert.ok(!text.includes(value), value);
+  const csv = reportCsv(makeReport({ kind: "sale", data, inputs }));
+  assert.ok(csv.includes("internal-revision"));
+  assert.equal(JSON.stringify({ data, inputs }), before);
+  const comparison = makePrintReport({
+    kind: "comparison",
+    data: {
+      rows: [
+        { broker: "zerodha", exchange: "NSE", calculation: data },
+        {
+          broker: "groww",
+          exchange: "NSE",
+          unavailable: true,
+          supportedFrom: "2026-01-01",
+        },
+      ],
+    },
+  });
+  assert.ok(JSON.stringify(comparison).includes("2026-01-01"));
+  const candidate = makePrintReport({
+    kind: "cash",
+    data: { target: "100", found: null },
+  });
+  assert.ok(
+    JSON.stringify(candidate).includes("No qualifying candidate found"),
+  );
+});
 test("Stage 6 CSV neutralizes spreadsheet formulas and safely quotes Unicode and delimiters", async () => {
   const { csvCell } = await import("../../src/reports/reportModel.js");
   for (const value of [

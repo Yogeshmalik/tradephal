@@ -1,5 +1,29 @@
 // Export controls and report-specific headings. Source titles and exact server messages may stay English.
 export const reportMessages = {
+  "PDF: summary and breakdown. CSV: full details. Files are created on this device. Review before sharing.":
+    [
+      "PDF: सारांश और पूरा हिसाब। CSV: विस्तृत जानकारी। फ़ाइलें इसी डिवाइस पर बनती हैं। शेयर करने से पहले जाँचें।",
+      "PDF: summary aur breakdown. CSV: full details. Files isi device par banti hain. Share karne se pehle check karein.",
+    ],
+  "Short-term": ["अल्पकालिक", "Short-term"],
+  "Long-term": ["दीर्घकालिक", "Long-term"],
+  Mixed: ["मिश्रित", "Mixed"],
+  "Purchase date": ["खरीद की तारीख", "Purchase date"],
+  Side: ["पक्ष", "Side"],
+  Buy: ["खरीद", "Buy"],
+  Sell: ["बिक्री", "Sell"],
+  "Existing quantity": ["मौजूदा शेयर", "Existing shares"],
+  "Existing cost": ["मौजूदा लागत", "Existing cost"],
+  "Combined quantity": ["कुल शेयर", "Combined shares"],
+  "Combined cost": ["कुल लागत", "Combined cost"],
+  "Exchange transaction charges": [
+    "एक्सचेंज लेनदेन शुल्क",
+    "Exchange transaction charges",
+  ],
+  "SEBI turnover fees": ["सेबी टर्नओवर शुल्क", "SEBI turnover fees"],
+  "Recovery needed %": ["वापसी के लिए ज़रूरी बढ़त %", "Recovery needed %"],
+  "Cash remaining": ["बची हुई रकम", "Cash remaining"],
+
   "Reports and sharing": ["रिपोर्ट और शेयर करें", "Reports aur sharing"],
   "Close exports": ["रिपोर्ट विकल्प बंद करें", "Export options band karein"],
   "Print / Save as PDF": ["प्रिंट / PDF सेव करें", "Print / PDF save karein"],

@@ -190,7 +190,7 @@ function Candidate({ candidate, label, unit, sharedWarnings }) {
     </section>
   );
 }
-export default function PlanningResults({ report }) {
+export default function PlanningResults({ report, children }) {
   const { t } = useLanguage();
   // Only move assumptions shared by the result scenarios that are actually rendered.
   const scenarios = [
@@ -210,6 +210,7 @@ export default function PlanningResults({ report }) {
   return (
     <section className="panel planning-panel" aria-labelledby="plan-result">
       <h2 id="plan-result">{t("Planning results")}</h2>
+      {children}
       {report.current && (
         <TradeResult
           title={report.mode === "wait" ? "Sell today" : "Stock sale"}

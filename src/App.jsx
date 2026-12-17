@@ -10,7 +10,14 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { Suspense, lazy, useRef, useState, useSyncExternalStore } from "react";
+import {
+  Suspense,
+  lazy,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Brand from "./components/Brand.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import PageMetadata from "./components/PageMetadata.jsx";
@@ -86,14 +93,21 @@ function SiteHeader() {
   if (menu.key !== location.key) setMenu({ key: location.key, open: false });
   const menuButton = useRef(null);
   const closeMobileNav = () => setMenu({ key: location.key, open: false });
-  function handleHeaderKey(event) {
-    if (event.key === "Escape" && mobileNavOpen) {
-      closeMobileNav();
-      menuButton.current?.focus();
+  // WebKit does not always focus buttons on pointer clicks. Listen at the
+  // document level while the menu is open, not only inside the header.
+  useLayoutEffect(() => {
+    if (!mobileNavOpen) return;
+    function dismiss(event) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      setMenu({ key: location.key, open: false });
+      menuButton.current?.focus({ preventScroll: true });
     }
-  }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [mobileNavOpen, location.key]);
   return (
-    <header className="topbar" onKeyDown={handleHeaderKey}>
+    <header className="topbar">
       <div className="topbar__inner">
         <Brand onClick={closeMobileNav} />
         <div className="topbar__actions">

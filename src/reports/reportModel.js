@@ -534,6 +534,450 @@ export function makeReport({
     ],
   };
 }
+// PDF is a concise presentation of the same response. CSV remains the full audit export.
+// Only explicit financial fields are selected; do not recursively serialize API internals.
+export function makePrintReport({
+  kind,
+  inputs,
+  data,
+  extraSections = [],
+  t = (x) => x,
+  date = new Date(),
+}) {
+  const name = Object.hasOwn(reportNames, kind) ? reportNames[kind] : null;
+  if (!name) throw new Error("Unknown report type.");
+  const sections = [];
+  const notices = new Map();
+  const add = (title, rows, headers = ["Item", "Value"]) => {
+    if (rows.length)
+      sections.push({ title: t(title), headers: headers.map(t), rows });
+  };
+  const rowsFor = (obj, specs) =>
+    specs.flatMap(([key, heading, onlyNonzero]) => {
+      const v = obj?.[key];
+      return v == null ||
+        v === "" ||
+        (onlyNonzero && /^[-+]?0(?:\.0+)?$/.test(String(v)))
+        ? []
+        : [[t(heading), displayValue(key, v, t)]];
+    });
+  const warn = (items, prefix = "") => {
+    for (const note of items ?? []) {
+      if (!note) continue;
+      const contexts = notices.get(note) ?? new Set();
+      contexts.add(prefix);
+      notices.set(note, contexts);
+    }
+  };
+  const trades = [
+    ["broker", "Broker"],
+    ["exchange", "Exchange"],
+    ["quantity", "Quantity"],
+    ["buyPrice", "Average buy price"],
+    ["sellPrice", "Selling price"],
+    ["holdingType", "Holding type"],
+    ["purchaseDate", "Purchase date"],
+    ["transactionDate", "Transaction date"],
+    ["dpCategory", "DP tariff category"],
+    ["buyOrders", "Buy orders"],
+    ["sellOrders", "Sell orders"],
+  ];
+  const tradeRows = (trade) => {
+    const copy = { ...trade, broker: trade?.brokerName ?? trade?.broker };
+    if (copy.holdingType)
+      copy.holdingType = t(
+        { short: "Short-term", long: "Long-term", mixed: "Mixed" }[
+          copy.holdingType
+        ] ?? copy.holdingType,
+      );
+    if (copy.dpCategory)
+      copy.dpCategory = t(
+        { male: "Male", female: "Female" }[copy.dpCategory] ?? copy.dpCategory,
+      );
+    return [
+      ...rowsFor(
+        copy,
+        trades.filter(
+          ([key]) =>
+            !["buyOrders", "sellOrders"].includes(key) ||
+            String(copy[key]) !== "1",
+        ),
+      ),
+      ...(copy.exchange === "BSE"
+        ? rowsFor(copy, [["bseGroup", "BSE fee category"]])
+        : []),
+      ...(trade?.holdingType === "mixed"
+        ? rowsFor(copy, [
+            ["shortQuantity", "Short-term shares"],
+            ["longQuantity", "Long-term shares"],
+          ])
+        : []),
+    ];
+  };
+  const taxRows = (tax) =>
+    rowsFor(tax, [
+      ["taxableStcg", "Taxable STCG"],
+      ["taxableLtcg", "Taxable LTCG"],
+      ["ltcgExemption", "LTCG allowance applied", true],
+      ["exemption", "LTCG allowance applied", true],
+      ["shortLossAgainstShort", "Short-term loss used against STCG", true],
+      ["shortLossAgainstLong", "Short-term loss used against LTCG", true],
+      ["longLossUsed", "Long-term loss used against LTCG", true],
+      ["basicExemptionShort", "Basic exemption used against STCG", true],
+      ["basicExemptionLong", "Basic exemption used against LTCG", true],
+      ["basicShort", "Basic exemption used against STCG", true],
+      ["basicLong", "Basic exemption used against LTCG", true],
+      ["stcgTax", "STCG tax"],
+      ["ltcgTax", "LTCG tax"],
+      ["surcharge", "Surcharge"],
+      ["cess", "Health & Education Cess"],
+      ["totalTax", "Total estimated tax"],
+    ]);
+  const addCharges = (title, items = []) => {
+    // Pair matching buy/sell line items without adding, rounding or altering amounts.
+    // Keep unusual or repeated items as separate rows rather than overwriting them.
+    if (items.some((item) => !["buy", "sell"].includes(item.side))) {
+      add(
+        title,
+        items.map((item) => [
+          t(item.name),
+          t({ buy: "Buy", sell: "Sell" }[item.side] ?? item.side ?? "-"),
+          displayValue("amount", item.amount, t),
+        ]),
+        ["Component", "Side", "Amount"],
+      );
+      return;
+    }
+    const groups = [];
+    for (const item of items) {
+      const name = item.name.replace(/ - (buy|sell)$/, "");
+      let group = groups.find(
+        (row) => row.name === name && !Object.hasOwn(row, item.side),
+      );
+      if (!group) {
+        group = { name };
+        groups.push(group);
+      }
+      group[item.side] = displayValue("amount", item.amount, t);
+    }
+    add(
+      title,
+      groups.map((row) => [t(row.name), row.buy ?? "-", row.sell ?? "-"]),
+      ["Component", "Buy", "Sell"],
+    );
+  };
+  const calculation = (title, c, allocation, prefix = "") => {
+    if (!c) return;
+    // Group the essential submitted details and exact API values; never calculate new amounts.
+    const details = tradeRows({
+      ...(inputs?.trade ?? inputs),
+      ...c.transaction,
+    });
+    const paired = [];
+    for (let i = 0; i < details.length; i += 2)
+      paired.push([...details[i], ...(details[i + 1] ?? ["", ""])]);
+    add(title ? `${title} · ${t("Trade details")}` : "Trade details", paired, [
+      "Item",
+      "Value",
+      "Item",
+      "Value",
+    ]);
+    add(
+      title ? `${title} · ${t("Calculation output")}` : "Calculation output",
+      [
+        ...rowsFor(c.result, [
+          ["netProfit", "Net profit / loss"],
+          ["returnPercentage", "Return"],
+          ["breakEvenPrice", "Break-even selling price"],
+        ]),
+        ...rowsFor(c.values, [
+          ["buyValue", "Buy value"],
+          ["sellValue", "Sell value"],
+          ["acquisitionCost", "Total acquisition cost"],
+          ["grossProfit", "Gross profit / loss"],
+          ["profitBeforeTax", "Profit before tax"],
+        ]),
+        ...rowsFor(c.charges, [
+          ["buyTotal", "Purchase charges"],
+          ["sellTotal", "Sale charges"],
+          ["total", "Total charges"],
+        ]),
+        ...rowsFor(c.tax, [["totalTax", "Total estimated tax"]]),
+        ...rowsFor(c.result, [
+          ["brokerProceeds", "Broker proceeds"],
+          ["afterTaxProceeds", "After-tax proceeds"],
+        ]),
+      ],
+    );
+    addCharges(
+      title
+        ? `${title} · ${t("Individual trading charges")}`
+        : "Individual trading charges",
+      c.charges?.items,
+    );
+    // Total tax already appears in the summary. Retain the constituent amounts and applicable adjustments.
+    add(
+      title ? `${title} · ${t("Income tax estimate")}` : "Income tax estimate",
+      taxRows(c.tax).filter(([label]) => label !== t("Total estimated tax")),
+    );
+    if (allocation?.length)
+      add(
+        title
+          ? `${title} · ${t("FIFO allocation and remaining shares")}`
+          : "FIFO allocation and remaining shares",
+        allocation.map((lot, i) => [
+          String(i + 1),
+          lot.acquisitionDate ?? "-",
+          lot.creditDate ?? "-",
+          String(lot.sold ?? "-"),
+          String(lot.remaining ?? "-"),
+          displayValue("taxBasis", lot.taxBasis, t),
+          displayValue("capitalGain", lot.capitalGain, t),
+        ]),
+        [
+          "Lot",
+          "Acquisition date",
+          "Demat credit date",
+          "Shares sold",
+          "Shares remaining",
+          "Tax basis allocated",
+          "Capital gain",
+        ],
+      );
+    warn(c.transaction?.warnings, prefix);
+  };
+  const candidate = (title, entry, unit) => {
+    if (!entry) {
+      add(title, [
+        [
+          t("Calculation output"),
+          t(
+            "No qualifying candidate found in the bounded search. This does not prove the target is impossible.",
+          ),
+        ],
+      ]);
+      return;
+    }
+    add(
+      title,
+      rowsFor(
+        entry,
+        unit === "price"
+          ? [
+              ["price", "Verified candidate price"],
+              ["tickSize", "Tick size"],
+            ]
+          : [
+              ["candidate", "Verified candidate quantity"],
+              ["remainingQuantity", "Shares remaining"],
+            ],
+      ),
+    );
+    warn(
+      [
+        "Candidate verified against the selected target, not a guaranteed global minimum. Confirm actual exchange tick size and order restrictions.",
+      ],
+      t(title),
+    );
+    calculation(
+      t(title),
+      entry.result?.calculation,
+      entry.result?.allocation,
+      t(title),
+    );
+  };
+  warn(data?.warnings);
+  if (kind === "guide" || kind === "tariffs") {
+    sections.push(
+      ...extraSections.filter(
+        (s) => s.rows.length && s.title !== t("Report filters"),
+      ),
+    );
+  } else if (["sale", "target", "maximum"].includes(kind)) {
+    if (data?.price != null)
+      add("Calculation output", [
+        [
+          t(
+            kind === "target"
+              ? "Estimated target selling price"
+              : "Estimated upper buying price",
+          ),
+          displayValue("price", data.price, t),
+        ],
+      ]);
+    calculation("", data?.calculation ?? data);
+    if (data?.solver?.note) warn([data.solver.note]);
+    if (data?.result?.breakEvenSolver?.note)
+      warn([data.result.breakEvenSolver.note]);
+  } else if (["comparison", "prices"].includes(kind)) {
+    const resultRows = data?.rows ?? [];
+    const titleFor = (r) =>
+      kind === "comparison"
+        ? `${r.calculation?.transaction?.brokerName ?? r.broker} / ${r.exchange}`
+        : displayValue("price", r.price, t);
+    add(
+      "Scenario results",
+      resultRows.map((r) => [
+        titleFor(r),
+        ...(r.unavailable
+          ? [
+              t("Tariff not configured for this date. Coverage from") +
+                " " +
+                r.supportedFrom,
+              "-",
+              "-",
+              "-",
+              "-",
+            ]
+          : [
+              displayValue("total", r.calculation?.charges?.total, t),
+              displayValue("totalTax", r.calculation?.tax?.totalTax, t),
+              displayValue(
+                "brokerProceeds",
+                r.calculation?.result?.brokerProceeds,
+                t,
+              ),
+              displayValue("netProfit", r.calculation?.result?.netProfit, t),
+              displayValue(
+                "returnPercentage",
+                r.calculation?.result?.returnPercentage,
+                t,
+              ),
+            ]),
+      ]),
+      [
+        kind === "comparison" ? "Broker / Exchange" : "Selling price",
+        "Trading charges",
+        "Estimated income tax",
+        "Broker proceeds",
+        "Net profit / loss",
+        "Return",
+      ],
+    );
+    for (const r of resultRows)
+      if (!r.unavailable) {
+        calculation(titleFor(r), r.calculation, r.allocation, titleFor(r));
+        add(
+          titleFor(r),
+          rowsFor(r, [
+            ["singleOrderCharges", "Single-order charges"],
+            ["splitDifference", "Split-order difference"],
+            ["annualTradingCharges", "Annual trading charges"],
+          ]),
+        );
+      }
+  } else if (kind === "annual") {
+    add("Trade details", [
+      ...rowsFor(inputs, [
+        ["transactionDate", "Transaction date"],
+        ["shortGain", "Short-term gain before adjustments"],
+        ["longGain", "Long-term gain before adjustments"],
+      ]),
+      ...(data?.taxYear != null
+        ? [[t("Tax year"), `${data.taxYear}–${Number(data.taxYear) + 1}`]]
+        : []),
+    ]);
+    add("Income tax estimate", taxRows(data?.tax));
+  } else {
+    if (data?.current)
+      calculation(
+        t(kind === "wait" ? "Sell today" : "Stock Sale"),
+        data.current.calculation,
+        data.current.allocation,
+        kind === "wait" ? t("Sell today") : "",
+      );
+    if (data?.future)
+      calculation(
+        t("Sell on future date"),
+        data.future.calculation,
+        data.future.allocation,
+        t("Sell on future date"),
+      );
+    if (kind === "wait") {
+      add("Scenario results", [
+        ...rowsFor(data, [
+          ["difference", "Profit difference from selling today"],
+          ["equivalentChange", "Equivalent price change from today"],
+        ]),
+        ...rowsFor(data?.samePrice?.calculation?.result, [
+          ["netProfit", "Future profit at today's price"],
+        ]),
+      ]);
+      warn([
+        data?.sameTaxYear
+          ? "Both alternatives are in the same tax year."
+          : "The alternatives are in different tax years.",
+      ]);
+      candidate("Equivalent future selling price", data?.equivalent, "price");
+    }
+    if (kind === "break-even") {
+      add(
+        "Calculation output",
+        rowsFor(data, [["recoveryPercent", "Recovery needed %"]]),
+      );
+      candidate("Break-even selling price", data?.breakEven, "price");
+    }
+    if (["cash", "recover"].includes(kind)) {
+      add(
+        "Trade details",
+        rowsFor(data, [
+          [
+            "target",
+            data?.cashBasis === "broker"
+              ? "Broker proceeds target"
+              : "After-tax cash target",
+          ],
+        ]),
+      );
+      candidate("Required sale quantity", data?.found, "quantity");
+    }
+    if (data?.purchase) {
+      if (kind === "average") add("Trade details", tradeRows(inputs));
+      add(
+        "New purchase",
+        rowsFor({ ...data.purchase, transactionDate: data.purchase.date }, [
+          ["transactionDate", "Transaction date"],
+          ["quantity", "Quantity"],
+          ["value", "Buy value"],
+          ["fees", "Purchase charges"],
+          ["total", "Total acquisition cost"],
+        ]),
+      );
+      addCharges("Individual trading charges", data.purchase.items);
+      add(
+        "Calculation output",
+        rowsFor(data, [
+          ["existingQuantity", "Existing quantity"],
+          ["existingCost", "Existing cost"],
+          ["combinedQuantity", "Combined quantity"],
+          ["combinedCost", "Combined cost"],
+          ["averageCost", "Average cost per share"],
+          ["cashRemaining", "Cash remaining"],
+          ["afterReserve", "Cash after repurchase and tax reserve"],
+          ["sharesAfter", "Shares after repurchase"],
+        ]),
+      );
+    }
+  }
+  return {
+    kind,
+    title: t(name[0]),
+    time: reportTime(date),
+    sections,
+    notices: [
+      ...new Set([
+        t(disclaimer),
+        ...(data ? [t(excluded)] : []),
+        ...Array.from(notices, ([note, contexts]) =>
+          contexts.has("")
+            ? t(note)
+            : `${Array.from(contexts).join(" / ")}: ${t(note)}`,
+        ),
+      ]),
+    ],
+  };
+}
+
 // Prevent spreadsheet formula execution. Pure signed numbers remain numeric.
 export function csvCell(value) {
   const text = String(value ?? "");
