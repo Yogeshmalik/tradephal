@@ -2,7 +2,7 @@ export { origin } from "./site.js";
 const sale = {
   title: "Stock Sale Calculator | TradePhal",
   description:
-    "Estimate stock profit or loss, brokerage, STT, capital gains tax and break-even prices for Indian equity delivery trades.",
+    "TradePhal is a free Indian stock calculator. Estimate profit or loss, brokerage, STT, capital gains tax and break-even prices on delivery trades without signing in.",
   path: "/",
 };
 export const pages = {
@@ -33,7 +33,7 @@ export const pages = {
   "/how-it-works": {
     title: "How It Works | TradePhal",
     description:
-      "Understand stock trade costs, taxes and how to use the calculators.",
+      "TradePhal uses the figures you enter to estimate fees and taxes on Indian equity delivery trades. It never connects to your broker, places orders or recommends stocks.",
     path: "/how-it-works",
   },
   "/faq": {

@@ -93,6 +93,7 @@ function SiteHeader() {
   // Reset route-scoped menu state on navigation, including history traversal.
   if (menu.key !== location.key) setMenu({ key: location.key, open: false });
   const menuButton = useRef(null);
+  const navigationPanel = useRef(null);
   const closeMobileNav = () => setMenu({ key: location.key, open: false });
   // WebKit does not always focus buttons on pointer clicks. Listen at the
   // document level while the menu is open, not only inside the header.
@@ -104,8 +105,27 @@ function SiteHeader() {
       setMenu({ key: location.key, open: false });
       menuButton.current?.focus({ preventScroll: true });
     }
+    function close() {
+      setMenu({ key: location.key, open: false });
+    }
+    function dismissOutside(event) {
+      if (
+        !menuButton.current?.contains(event.target) &&
+        !navigationPanel.current?.contains(event.target)
+      )
+        close();
+    }
+    const desktop = globalThis.matchMedia("(min-width: 1025px)");
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
     document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", dismiss);
+    };
   }, [mobileNavOpen, location.key]);
   return (
     <header className="topbar">
@@ -142,6 +162,7 @@ function SiteHeader() {
           </button>
         </div>
         <nav
+          ref={navigationPanel}
           id="primary-navigation"
           className={`topbar__nav${mobileNavOpen ? " is-open" : ""}`}
           aria-label={t("Main navigation")}

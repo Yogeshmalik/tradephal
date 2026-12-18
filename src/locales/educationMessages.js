@@ -6,10 +6,11 @@ export const educationMessages = {
   Privacy: ["गोपनीयता", "Privacy"],
   Terms: ["उपयोग की शर्तें", "Terms"],
   "Help and policies": ["मदद और नीतियाँ", "Help aur policies"],
-  "Understand stock trade costs, taxes and how to use the calculators.": [
-    "शेयर ट्रेड के खर्च, टैक्स और कैलकुलेटर का इस्तेमाल समझें।",
-    "Stock trade costs, tax aur calculators ka use samjhein.",
-  ],
+  "TradePhal uses the figures you enter to estimate fees and taxes on Indian equity delivery trades. It never connects to your broker, places orders or recommends stocks.":
+    [
+      "TradePhal आपके दिए आँकड़ों से भारतीय शेयरों की डिलीवरी पर खर्च और टैक्स का अनुमान लगाता है। यह आपके ब्रोकर से नहीं जुड़ता, ऑर्डर नहीं देता और शेयरों की सिफ़ारिश नहीं करता।",
+      "TradePhal aapke diye hue numbers se Indian delivery trades ke charges aur tax ka estimate deta hai. Yeh broker se connect nahi karta, orders place nahi karta aur stocks recommend nahi karta.",
+    ],
   "Answers about equity delivery, charges, tax, FIFO and settlement.": [
     "इक्विटी डिलीवरी, शुल्क, टैक्स, FIFO और सेटलमेंट के जवाब।",
     "Equity delivery, charges, tax, FIFO aur settlement ke answers.",

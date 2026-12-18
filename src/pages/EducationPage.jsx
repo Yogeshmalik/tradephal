@@ -27,7 +27,8 @@ const pageTitles = {
   terms: "Terms",
 };
 const descriptions = {
-  guide: "Understand stock trade costs, taxes and how to use the calculators.",
+  guide:
+    "TradePhal uses the figures you enter to estimate fees and taxes on Indian equity delivery trades. It never connects to your broker, places orders or recommends stocks.",
   faq: "Answers about equity delivery, charges, tax, FIFO and settlement.",
   sources:
     "Official references, configured rule dates and calculation limitations.",

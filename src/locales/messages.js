@@ -633,10 +633,10 @@ export const messages = {
     "सही TradePhal कैलकुलेटर चुनें।",
     "Sahi TradePhal calculator chunien.",
   ],
-  "Estimate stock profit or loss, brokerage, STT, capital gains tax and break-even prices for Indian equity delivery trades.":
+  "TradePhal is a free Indian stock calculator. Estimate profit or loss, brokerage, STT, capital gains tax and break-even prices on delivery trades without signing in.":
     [
-      "भारतीय डिलीवरी शेयर ट्रेड में लाभ या हानि, ब्रोकरेज, एसटीटी, पूंजीगत लाभ कर और ब्रेक-ईवन भाव का अनुमान।",
-      "Indian equity delivery trades ke profit ya loss, brokerage, STT, capital gains tax aur break-even price ka estimate.",
+      "TradePhal पर बिना लॉगिन भारतीय डिलीवरी ट्रेड का मुनाफ़ा या नुकसान, ब्रोकरेज, एसटीटी, पूंजीगत लाभ कर और ब्रेक-ईवन भाव मुफ़्त में आँकें।",
+      "TradePhal par bina login Indian delivery trades ka profit ya loss, brokerage, STT, capital gains tax aur break-even price free mein calculate karein.",
     ],
   "Find the selling price needed to reach your desired net profit after estimated Indian equity trading charges and tax.":
     [
