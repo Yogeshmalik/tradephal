@@ -208,6 +208,68 @@ function Tip({ children }) {
     </>
   );
 }
+// Examples are display hints only. Never prefill amounts or turn blanks into zero.
+function exampleFor({ name, id, inputMode }) {
+  const key = (name || id || "").split(".").pop();
+  switch (key) {
+    case "buyOrders":
+    case "sellOrders":
+    case "newOrders":
+      return "1";
+    case "tradesPerYear":
+      return "24";
+    case "sellPrice":
+    case "futurePrice":
+      return "275.50";
+    case "buyPrice":
+    case "newPrice":
+      return "250.00";
+    case "buyValue":
+    case "taxBasis":
+      return "2500.00";
+    case "buyCharges":
+    case "deductibleBuyCharges":
+      return "3.50";
+    case "annualTaxableIncome":
+      return "800000";
+    case "cashTarget":
+      return "10000";
+    default:
+      return inputMode === "numeric" ? "10" : "500.00";
+  }
+}
+
+// iOS paints a native date button whose intrinsic width can exceed its grid.
+// Keep the real input for taps, VoiceOver and validation. Only its visible
+// face changes on iOS, with a date-only format independent of time zones.
+function DateControl({ control }) {
+  const { t } = useLanguage();
+  const value = control.props.value;
+  return (
+    <div className="date-control">
+      {control}
+      <span
+        aria-hidden="true"
+        className={value ? "date-face" : "date-face is-empty"}
+      >
+        {value ? value.split("-").reverse().join("/") : t("Choose date")}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        >
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7 3v4m10-4v4M3 10h18" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
 function Field({ label, children, hint, tip, error }) {
   const { t } = useLanguage();
   const id = useId();
@@ -229,10 +291,16 @@ function Field({ label, children, hint, tip, error }) {
     : validationError
       ? [validationError]
       : [];
+  const numeric =
+    children.type === "input" &&
+    ["numeric", "decimal"].includes(children.props.inputMode);
   const control =
     isValidElement(children) && typeof children.type !== "symbol"
       ? cloneElement(children, {
           id: controlId,
+          ...(numeric && !children.props.placeholder
+            ? { placeholder: `${t("e.g.")} ${exampleFor(children.props)}` }
+            : {}),
           "aria-invalid": Boolean(validationError),
           "aria-labelledby": `${id}-label`,
           onChange: (event) => {
@@ -269,7 +337,11 @@ function Field({ label, children, hint, tip, error }) {
         </label>
         {tip && <Tip>{tip}</Tip>}
       </div>
-      {control}
+      {children.props?.type === "date" ? (
+        <DateControl control={control} />
+      ) : (
+        control
+      )}
       <div className="field-feedback">
         {hint && <small id={`${id}-hint`}>{hint}</small>}
         {validationError && (

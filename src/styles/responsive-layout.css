@@ -35,7 +35,7 @@
    needs more breathing room. The native picker, validation and zoom stay intact. */
 @media (max-width: 620px), (any-pointer: coarse) {
   :is(.form-grid, .advanced-grid, .target-settings, .review-fields)
-    > .field:has(> input[type="date"]) {
+    > .field:has(> .date-control) {
     grid-column: 1 / -1;
   }
 }
@@ -45,7 +45,7 @@
 @supports (-webkit-touch-callout: none) {
   .workspace
     :is(.form-grid, .advanced-grid, .target-settings, .review-fields)
-    > .field:has(> input[type="date"]) {
+    > .field:has(> .date-control) {
     grid-column: 1 / -1;
   }
 }

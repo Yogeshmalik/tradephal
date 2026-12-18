@@ -1,5 +1,6 @@
 import Select from "./components/Select.jsx";
 import RouteScroll from "./components/RouteScroll.jsx";
+import PageJump from "./components/PageJump.jsx";
 import RepositoryLink from "./components/RepositoryLink.jsx";
 import ToolsDrawer from "./components/ToolsDrawer.jsx";
 import { useLanguage } from "./locales/Language.jsx";
@@ -267,6 +268,7 @@ function App() {
           </div>
         </div>
       </footer>
+      <PageJump />
     </BrowserRouter>
   );
 }

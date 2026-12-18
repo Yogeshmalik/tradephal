@@ -136,7 +136,6 @@
   transform: rotate(45deg);
 }
 .trade-settings > summary small {
-  margin-inline-start: auto;
   font-weight: 400;
   font-size: 0.72rem;
   color: #aab6c2;
@@ -144,11 +143,6 @@
 }
 .trade-settings .advanced-grid {
   margin-top: 6px;
-}
-@media (max-width: 620px) {
-  .trade-settings > summary small {
-    margin-inline-start: 0;
-  }
 }
 @media (any-pointer: coarse) {
   .app-select__option {

@@ -89,6 +89,16 @@ textarea::placeholder {
 }
 /* Native date controls have intrinsic sizing in WebKit. Keep that sizing
    from stretching a grid track or drawing over the adjacent field. */
+.date-control {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  height: var(--control-height);
+}
+.date-face {
+  display: none;
+}
 input[type="date"] {
   color-scheme: dark;
   display: block;
@@ -100,6 +110,54 @@ input[type="date"] {
 input[type="date"]::-webkit-date-and-time-value {
   text-align: left;
   min-height: 1.2em;
+}
+@supports (-webkit-touch-callout: none) {
+  .date-control {
+    overflow: hidden;
+    border-radius: 5px;
+  }
+  .date-control > input[type="date"] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    z-index: 1;
+  }
+  .date-face {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    height: 100%;
+    padding: 0 9px;
+    border: 1px solid #344250;
+    border-radius: inherit;
+    background: #0b0f14;
+    color: #f3f4f6;
+    font-size: var(--control-font-size);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .date-face.is-empty {
+    font-size: calc(0.88 * var(--control-font-size));
+    color: #8e9ba8;
+  }
+  .date-face svg {
+    color: #aab6c2;
+  }
+  .date-control:focus-within {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+  .field.has-error .date-face {
+    border-color: #ef4444;
+  }
+  .field.has-error .date-control:focus-within {
+    outline-color: #ef4444;
+  }
 }
 input:focus,
 select:focus,
@@ -183,7 +241,7 @@ main {
   overflow-wrap: anywhere;
 }
 .field-label label {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   padding-block: 1px;
 }

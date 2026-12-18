@@ -72,3 +72,72 @@ section.route-overview p {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Keep the arrow and text clickable without making blank row space a link. */
+details > summary,
+.education-search-label,
+.remember-inputs__label,
+.site-footer__resources a,
+.report-image-options label {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.page-jump {
+  position: fixed;
+  z-index: 35;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #142d2b;
+  color: #8ce6c1;
+  box-shadow: 0 3px 12px #0005;
+}
+.page-jump[data-direction="down"] svg {
+  transform: rotate(180deg);
+}
+.page-jump:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .page-jump:hover {
+    background: #1c4039;
+    border-color: #8ce6c1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-jump svg {
+    transition: transform 180ms ease-out;
+  }
+  .page-jump {
+    transition:
+      background 150ms,
+      border-color 150ms;
+  }
+}
+@media (max-width: 1500px) {
+  .site-footer__bottom {
+    padding-inline-end: calc(48px + env(safe-area-inset-right, 0px));
+  }
+}
+@media (any-pointer: coarse) {
+  body:has(input:focus, textarea:focus) .page-jump {
+    display: none;
+  }
+}
+body:has(.topbar__nav.is-open, .app-select__popup, dialog[open]) .page-jump {
+  display: none;
+}
+@media print {
+  .page-jump {
+    display: none;
+  }
+}

@@ -336,6 +336,7 @@ function Calculator({ kind = "sale" }) {
               >
                 <input
                   id="targetValue"
+                  placeholder={`${t("e.g.")} ${targetType === "percentage" ? "10" : "500"}`}
                   inputMode="decimal"
                   value={targetValue}
                   onChange={(event) => {
@@ -363,6 +364,7 @@ function Calculator({ kind = "sale" }) {
             >
               <input
                 id="targetValue"
+                placeholder={`${t("e.g.")} 10`}
                 inputMode="decimal"
                 value={targetValue}
                 onChange={(event) => {

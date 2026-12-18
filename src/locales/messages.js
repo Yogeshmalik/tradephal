@@ -8,6 +8,11 @@ import { planningMessages } from "./planningMessages.js";
 import { comparisonMessages } from "./comparisonMessages.js";
 import { educationMessages } from "./educationMessages.js";
 export const messages = {
+  "Scroll to top": ["ऊपर जाएँ", "Upar jaayen"],
+  "Scroll to bottom": ["नीचे जाएँ", "Neeche jaayen"],
+  "Choose date": ["तारीख चुनें", "Date chunein"],
+  "Search brokers": ["ब्रोकर खोजें", "Broker khojein"],
+  "e.g.": ["जैसे", "Jaise"],
   "View TradePhal on GitHub (opens in a new tab)": [
     "GitHub पर TradePhal देखें (नए टैब में खुलता है)",
     "GitHub par TradePhal dekhein (naye tab mein khulta hai)",

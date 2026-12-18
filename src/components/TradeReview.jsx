@@ -117,6 +117,7 @@ function StatementCheck({ calculation }) {
                     type="text"
                     inputMode="decimal"
                     maxLength={16}
+                    placeholder="0.00"
                     aria-label={`${t("Actual charge (₹)")} - ${t(row.label)}`}
                     value={entries[row.id] ?? ""}
                     onChange={(e) =>

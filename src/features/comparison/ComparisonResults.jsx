@@ -205,6 +205,7 @@ export default function ComparisonResults({
         <Field label={t("Search")}>
           <input
             type="search"
+            placeholder={t("Search brokers")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

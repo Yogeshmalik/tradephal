@@ -349,6 +349,7 @@
     display: flex;
   }
   .topbar .topbar__nav a {
+    align-self: flex-start;
     flex-shrink: 0;
     min-height: 46px;
     padding: 8px 12px;
@@ -517,9 +518,6 @@
   .site-footer__top {
     flex-wrap: nowrap;
     gap: 8px;
-  }
-  .site-footer__top .brand {
-    flex: 1 1 0;
   }
   .site-footer__top .repository-link {
     flex: 0 0 40px;
