@@ -1,5 +1,5 @@
 // Plain-language notices describing this repository, not a claim of legal certification.
-export const policyLastUpdated = "Dec-2026";
+export const policyLastUpdated = "2026-12-18";
 
 export const privacy = [
   [

@@ -2,7 +2,7 @@
 // Missing evidence is represented as null, never zero. Source dates are scoped.
 import { BROKERS } from "../../server/brokers/brokerRules.js";
 import { MARKET_RULES } from "../../server/rules/marketRules.js";
-const verified = "Dec-2026";
+const verified = "2026-12-18";
 const link = (name, url, lastVerified = verified) => ({
   name,
   url,
@@ -15,16 +15,16 @@ export const supplemental = {
     withdraw: "Instant ₹0 (eligibility applies); normal: check tariff",
     service: "Bank fees may apply to bank transfers.",
     sources: [
-      link("Zerodha pricing", "https://zerodha.com/charges/", "Dec-2026"),
+      link("Zerodha pricing", "https://zerodha.com/charges/", "2026-12-18"),
       link(
         "Zerodha fund transfer",
         "https://zerodha.com/fund-transfer",
-        "Dec-2026",
+        "2026-12-18",
       ),
       link(
         "Zerodha instant withdrawal",
         "https://zerodha.com/z-connect/business-updates/introducing-instant-withdrawals",
-        "Dec-2026",
+        "2026-12-18",
       ),
     ],
   },
@@ -37,13 +37,13 @@ export const supplemental = {
       link(
         "Groww AMC",
         "https://groww.in/help/stocks/sx-pricing/what-are-account-maintainance-charges",
-        "Dec-2026",
+        "2026-12-18",
       ),
       link(
         "Groww withdrawal availability",
         "https://groww.in/help/my-account/payments/why-am-i-unable-to-withdraw-the-amount-in--available-to-invest---94",
       ),
-      link("Groww pricing", "https://groww.in/pricing", "Dec-2026"),
+      link("Groww pricing", "https://groww.in/pricing", "2026-12-18"),
     ],
   },
   upstox: {
@@ -55,7 +55,7 @@ export const supplemental = {
       link(
         "Upstox charges",
         "https://upstox.com/brokerage-charges/",
-        "Dec-2026",
+        "2026-12-18",
       ),
     ],
   },
@@ -68,7 +68,7 @@ export const supplemental = {
       link(
         "Angel One AMC",
         "https://www.angelone.in/support/charges-and-cashbacks/account-maintenance-charges",
-        "Dec-2026",
+        "2026-12-18",
       ),
       link(
         "Angel One withdrawals",
@@ -82,11 +82,11 @@ export const supplemental = {
     withdraw: "₹0 platform fee",
     service: "Off-market debit ₹12.50 + GST per scrip; verify conditions.",
     sources: [
-      link("FYERS charges", "https://fyers.in/charges-list", "Dec-2026"),
+      link("FYERS charges", "https://fyers.in/charges-list", "2026-12-18"),
       link(
         "FYERS withdrawals",
         "https://support.fyers.in/portal/en/kb/articles/are-there-any-charges-for-withdrawing-funds-from-fyers",
-        "Dec-2026",
+        "2026-12-18",
       ),
     ],
   },
@@ -113,12 +113,12 @@ export const supplemental = {
       link(
         "5paisa pricing",
         "https://www.5paisa.com/brokerage-charges",
-        "Dec-2026",
+        "2026-12-18",
       ),
       link(
         "5paisa tariff sheet",
         "https://eaccount.5paisa.com/tariff_of_charges_5paisa.html",
-        "Dec-2026",
+        "2026-12-18",
       ),
     ],
   },

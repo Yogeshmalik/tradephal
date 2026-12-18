@@ -43,7 +43,7 @@ export const sourceGroups = [
       {
         name: "Finance Act 2026 - surcharge and health and education cess",
         url: "https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
       {
         name: "Income Tax Department - sale of shares and FIFO",
@@ -64,7 +64,7 @@ export const sourceGroups = [
       {
         name: "Income Tax Department - loss set-off and carry-forward",
         url: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses?mobile-app=1",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
     ],
   },
@@ -75,7 +75,7 @@ export const sourceGroups = [
       {
         name: "Income Tax Department - tax payments FAQ",
         url: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
     ],
   },
@@ -100,7 +100,7 @@ export const sourceGroups = [
       {
         name: "Zerodha - DP charges and funds statement",
         url: "https://support.zerodha.com/category/account-opening/resident-individual/ri-charges/articles/what-do-dp-charges-mean",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
     ],
   },
@@ -111,12 +111,12 @@ export const sourceGroups = [
       {
         name: "SEBI - optional T+0 alongside T+1",
         url: "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2024/1733829354031.pdf",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
       {
         name: "Zerodha - withdrawal timeline",
         url: "https://support.zerodha.com/category/funds/fund-withdrawal/withdrawal-timeline/articles/withdrawal-timeframe",
-        reviewed: "Dec-2026",
+        reviewed: "2026-12-18",
       },
     ],
   },

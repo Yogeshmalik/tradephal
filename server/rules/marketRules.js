@@ -67,7 +67,7 @@ export const MARKET_RULES = [
     source: source(
       "NSE - STT, SEBI fees and other levies",
       "https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies",
-      "Dec-2026",
+      "2026-12-18",
     ),
     sttRate: "0.001",
     stampDutyRate: "0.00015",
@@ -86,7 +86,7 @@ export const MARKET_RULES = [
     },
     exchanges: {
       NSE: {
-        lastVerified: "Dec-2026",
+        lastVerified: "2026-12-18",
         transactionRate: "0.000030699",
         ipftRate: "0.000000001",
         sourceUrl:
@@ -143,7 +143,7 @@ export function taxReference(date) {
     : {
         name: "Income-tax Act, 2025 (196 / 198)",
         url: "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",
-        lastVerified: "Dec-2026",
+        lastVerified: "2026-12-18",
       };
 }
 export const GST_SOURCE = {
