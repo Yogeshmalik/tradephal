@@ -1,6 +1,11 @@
 # Interface and maintenance review
 
-## Current compact workspace (V8)
+## Current layout refinement (V11)
+
+- Native date controls use a bounded, full-row layout on narrow/touch screens to avoid overlapping neighboring fields; the native picker and editable-text zoom safeguards remain.
+- Page-summary dividers align with the main content gutters, including narrower education pages. Explanations are localized and expanded for non-specialists. Calculation assumptions are closed initially, expandable on demand, and retained in the printable report; important warnings remain visible.
+
+## Compact workspace review (V8; superseded where noted)
 
 - Core controls share 32px desktop and 36px narrow/touch heights. Editable text is 13px desktop, 16px on narrow/touch/iOS; app combobox labels are 13/14px. Native date inputs, manual zoom and translated labels remain supported.
 - A single pre-mounted quick calculator dialog in the header replaces per-page copies and avoids the first-open loading/resize shift. Escape closes the drawer and focus returns to its trigger without scrolling. Mobile language labels use EN/HI/HNG (full labels above 620px). Footer metadata shares one size, mobile GitHub is icon-only, and route-summary dividers are full width. Financial warnings remain in the workspace and results rather than repeating in the footer. Help and FAQ links remain in the footer.
@@ -46,9 +51,9 @@ Reviewed the supplied current project, not a reconstructed earlier patch. This u
 
 ## Design options
 
-A. Compact split workspace - a narrow two-column input card on desktop, prominent result card alongside, mobile stacks, advanced options collapsed. Recommended incremental improvement.
-B. Guided workflow - Trade details → review assumptions → outcome; good for first-time users, less efficient for repeat calculations. Avoid hiding important inputs from keyboard or screen readers.
-C. Results dashboard - compact toolbar, input panel and three result metric cards plus a labelled waterfall. Best once calculation results are available; no fake chart or chart values before a result. All charts require a text equivalent and distinguish estimates from realised results.
+A. Compact split workspace — a narrow two-column input card on desktop, prominent result card alongside, mobile stacks, advanced options collapsed. Recommended incremental improvement.
+B. Guided workflow — Trade details → review assumptions → outcome; good for first-time users, less efficient for repeat calculations. Avoid hiding important inputs from keyboard or screen readers.
+C. Results dashboard — compact toolbar, input panel and three result metric cards plus a labelled waterfall. Best once calculation results are available; no fake chart or chart values before a result. All charts require a text equivalent and distinguish estimates from realised results.
 
 Do not add market tickers, price forecasts, external AI chat, live stock feeds or decorative charts just to fill space. These add latency, distraction, data/licensing obligations and accuracy concerns. The compact layout was subsequently approved for V5.
 

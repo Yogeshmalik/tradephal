@@ -144,7 +144,7 @@ test("new drafts use the current India date at midnight instead of the module-lo
   for (const factory of [freshInitial, plan, compare]) {
     const draft = factory(before);
     assert.equal(draft.transactionDate, "2026-12-17");
-    assert.equal(factory(after).transactionDate, "2026-12-18");
+    assert.equal(factory(after).transactionDate, "Dec-2026");
     assert.equal(draft.transactionDate, "2026-12-17");
   }
 });

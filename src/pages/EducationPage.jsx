@@ -15,7 +15,7 @@ import {
   example,
 } from "../content/education.js";
 import { sourceGroups, sourcePath } from "../content/educationSources.js";
-import { privacy, terms } from "../content/policies.js";
+import { privacy, terms, policyLastUpdated } from "../content/policies.js";
 import "../styles/education.css";
 import { reviewStatus, reviewRows } from "../utils/ruleFreshness.js";
 
@@ -405,7 +405,7 @@ function Policy({ kind }) {
     <>
       <p className="education-notice">
         {t("Policy draft for operator review")} · {t("Last updated")}:{" "}
-        <time dateTime="2026-11-27">2026-11-27</time>
+        <time dateTime={policyLastUpdated}>{policyLastUpdated}</time>
       </p>
       {(kind === "privacy" ? privacy : terms).map(([title, text]) => (
         <section className="education-section" key={title[0]}>

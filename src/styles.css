@@ -23,27 +23,40 @@
   color: #bdcbd4;
   line-height: 1.65;
 }
-/* Live route summaries share the footer's full-width divider and inner gutter. */
+/* The live section spans the shell, but its divider and text follow main's
+   content width and gutters (including the narrower education pages). */
 section.route-overview {
   width: 100%;
   max-width: none;
-  margin: 6px 0 0;
-  padding: 8px clamp(16px, 4vw, 64px);
+  margin: 6px 0 12px;
+  padding: 0 var(--page-gutter);
+  border-top: 0;
+}
+.education-page,
+.route-overview--education {
+  --page-max-width: 1120px;
 }
 section.route-overview > details {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(
+    var(--page-max-width) - var(--page-gutter) - var(--page-gutter)
+  );
   margin: 0 auto;
+  border-top: 1px solid #344250;
+  padding: 8px 0;
 }
-@media (max-width: 900px) {
-  section.route-overview {
-    padding-inline: 20px;
-  }
+section.route-overview summary {
+  min-height: var(--control-height);
+  align-content: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
-@media (max-width: 720px) {
-  section.route-overview {
-    padding-inline: 16px;
-  }
+section.route-overview p {
+  margin: 5px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 .route-overview h2,
 .route-overview summary {

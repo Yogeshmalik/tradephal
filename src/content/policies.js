@@ -1,4 +1,6 @@
 // Plain-language notices describing this repository, not a claim of legal certification.
+export const policyLastUpdated = "Dec-2026";
+
 export const privacy = [
   [
     [
@@ -27,17 +29,17 @@ export const privacy = [
   [
     ["Device storage", "डिवाइस स्टोरेज", "Device storage"],
     [
-      "Language preference is saved locally when storage is available. Optional trade-input memory is off unless enabled (or previously saved on that device). It stores selected broker, exchange, holding type, DP category, quantities, prices and order counts. It excludes dates, tax details, target settings and results.",
-      "स्टोरेज उपलब्ध होने पर भाषा पसंद स्थानीय रूप से सेव होती है। ट्रेड मेमोरी तब तक बंद रहती है जब तक चालू न करें (या पहले से सेव न हो)। इसमें चुने ब्रोकर, एक्सचेंज, होल्डिंग प्रकार, DP श्रेणी, संख्या, भाव और ऑर्डर संख्या रहती है। तारीखें, टैक्स जानकारी, लक्ष्य और नतीजे नहीं।",
-      "Storage available ho to language preference locally save hoti hai. Trade memory tab tak off hai jab tak enable na karein (ya pehle se saved na ho). Selected broker, exchange, holding type, DP category, quantity, prices aur order counts store hote hain; dates, tax details, targets aur results nahi.",
+      "Language preference is saved in this browser when storage is available. The main calculators can optionally remember selected broker, exchange, BSE category, holding type, DP category, quantities, prices and order counts. This is off by default. Dates, tax details, targets and results are excluded; planning and comparison drafts are not saved by the app.",
+      "स्टोरेज उपलब्ध होने पर भाषा की पसंद इसी ब्राउज़र में सेव होती है। मुख्य कैलकुलेटर में वैकल्पिक रूप से ब्रोकर, एक्सचेंज, BSE श्रेणी, होल्डिंग प्रकार, DP श्रेणी, संख्या, भाव और ऑर्डर संख्या याद रख सकते हैं। यह शुरू में बंद है। तारीखें, टैक्स जानकारी, लक्ष्य और नतीजे सेव नहीं होते; ऐप प्लानिंग और तुलना की भरी जानकारी भी सेव नहीं करता।",
+      "Storage available ho to language preference isi browser mein save hoti hai. Main calculators optionally broker, exchange, BSE category, holding type, DP category, quantities, prices aur order counts yaad rakh sakte hain. Yeh default off hai. Dates, tax details, targets aur results excluded hain; app planning aur comparison drafts save nahi karta.",
     ],
   ],
   [
     ["Reports and images", "रिपोर्ट और तस्वीरें", "Reports aur images"],
     [
-      "PDF print sheets, CSV and images are created in your browser without another API request. Reports may contain private financial and tax inputs. Only selected figures appear on shareable images. Keep downloaded files private. Scenario links, imports and history are no longer supported; the app attempts to remove its old history from browser storage on startup. Clear this site’s browser data if storage is blocked.",
-      "PDF प्रिंट शीट, CSV और तस्वीरें ब्राउज़र में बिना नए API अनुरोध के बनती हैं। रिपोर्ट में निजी वित्तीय और टैक्स जानकारी हो सकती है। शेयर की जाने वाली तस्वीर में केवल चुनी रकम होती है। डाउनलोड फ़ाइल निजी रखें। पुराने परिदृश्य लिंक, आयात और हिस्ट्री अब उपलब्ध नहीं हैं; ऐप शुरू होने पर पुरानी स्थानीय हिस्ट्री हटाने की कोशिश करता है। स्टोरेज बंद हो तो साइट का ब्राउज़र डेटा साफ़ करें।",
-      "PDF print sheets, CSV aur images browser mein bina naye API request ke bante hain. Reports mein private financial aur tax inputs ho sakte hain. Shareable image mein sirf selected figures hote hain. Downloaded files private rakhein. Scenario links, imports aur history ab supported nahi hain; app startup par purani local history hatane ki koshish karta hai. Storage blocked ho to site ka browser data clear karein.",
+      "Print/PDF reports, CSV files and optional result images are created in your browser without another calculation request. These downloads can contain financial information; the image includes only the fields you choose. Keep files private and share them only if you intend to disclose their contents. TradePhal does not keep a calculation history. If you used an earlier version, clearing this site’s browser data also removes any remaining old local records.",
+      "प्रिंट/PDF रिपोर्ट, CSV फ़ाइल और वैकल्पिक नतीजे की तस्वीर ब्राउज़र में बिना नए गणना अनुरोध के बनती हैं। इनमें वित्तीय जानकारी हो सकती है; तस्वीर में केवल आपके चुने फ़ील्ड आते हैं। फ़ाइल निजी रखें और जानकारी साझा करना चाहें तभी भेजें। TradePhal गणनाओं की हिस्ट्री नहीं रखता। पुराना संस्करण इस्तेमाल किया था तो इस साइट का ब्राउज़र डेटा साफ़ करने से बचे पुराने स्थानीय रिकॉर्ड भी हटते हैं।",
+      "Print/PDF reports, CSV files aur optional result images isi browser mein bina naye calculation request ke bante hain. In downloads mein financial information ho sakti hai; image mein sirf aapke chosen fields hote hain. Files private rakhein aur contents share karna chahte hain tabhi bhejein. TradePhal calculation history nahi rakhta. Earlier version use kiya tha to is site ka browser data clear karne se bache old local records bhi hat jaate hain.",
     ],
   ],
   [
@@ -47,9 +49,9 @@ export const privacy = [
       "Hosting aur retention",
     ],
     [
-      "This application has no dedicated financial-input database or analytics integration in the supplied source. API responses use no-store. Hosting infrastructure may process IP addresses, request metadata and operational logs; provider configuration and retention are not independently verified. No-store is not a guarantee of zero logging.",
-      "दिए गए सोर्स में वित्तीय जानकारी का अलग डेटाबेस या एनालिटिक्स नहीं है। API रिस्पॉन्स में no-store है। होस्टिंग सेवा IP, रिक्वेस्ट मेटाडेटा और ऑपरेशनल लॉग इस्तेमाल कर सकती है; उसकी सेटिंग और डेटा रखने की अवधि स्वतंत्र रूप से जाँची नहीं गई हैं। no-store का अर्थ शून्य लॉग नहीं है।",
-      "Supplied source mein dedicated financial-input database ya analytics integration nahi hai. API responses no-store hain. Hosting IP, request metadata aur operational logs process kar sakti hai; provider settings aur retention independently verified nahi. No-store zero logging ki guarantee nahi.",
+      "TradePhal does not implement a financial-input database or analytics tracking. Calculation responses instruct browsers and caches not to store them (no-store). Vercel and other hosting infrastructure may process IP addresses, request metadata and operational logs; their actual settings and retention periods have not been independently verified. No-store is not a guarantee of zero logging.",
+      "TradePhal में वित्तीय इनपुट का डेटाबेस या एनालिटिक्स ट्रैकिंग लागू नहीं है। गणना के जवाब ब्राउज़र और कैश को इन्हें स्टोर न करने का निर्देश देते हैं (no-store)। Vercel और अन्य होस्टिंग सेवाएँ IP, रिक्वेस्ट मेटाडेटा व ऑपरेशनल लॉग प्रोसेस कर सकती हैं; वास्तविक सेटिंग और डेटा रखने की अवधि स्वतंत्र रूप से जाँची नहीं गई हैं। no-store का अर्थ शून्य लॉग नहीं है।",
+      "TradePhal financial-input database ya analytics tracking implement nahi karta. Calculation responses browsers aur caches ko store na karne ka instruction dete hain (no-store). Vercel aur hosting infrastructure IP, request metadata aur operational logs process kar sakte hain; actual settings aur retention independently verify nahi hui hain. No-store zero logging ki guarantee nahi.",
     ],
   ],
   [
@@ -85,9 +87,9 @@ export const terms = [
       "Accuracy aur limitations",
     ],
     [
-      "Results depend on your inputs and configured rule dates. Full historical tariffs, multi-account FIFO, automatic corporate-action adjustments, special BSE settlement exceptions, full annual tax, rebate and marginal relief are not fully supported. Transfer fees, AMC and financing are excluded. Verify with broker statements and applicable official rules; seek qualified advice for tax filing.",
-      "नतीजे आपकी जानकारी और निर्धारित नियम तारीखों पर निर्भर हैं। पूरी पुरानी दरें, कई खातों का FIFO, स्वचालित कॉर्पोरेट एक्शन समायोजन, विशेष BSE सेटलमेंट अपवाद, पूरा सालाना टैक्स, रिबेट और मार्जिनल रिलीफ पूरी तरह समर्थित नहीं। ट्रांसफर शुल्क, AMC और फाइनेंसिंग शामिल नहीं। ब्रोकर स्टेटमेंट और आधिकारिक नियम जाँचें; टैक्स फाइलिंग के लिए योग्य सलाह लें।",
-      "Results inputs aur configured rule dates par depend hain. Full historical tariffs, multi-account FIFO, automatic corporate-action adjustments, special BSE settlement exceptions, full annual tax, rebate aur marginal relief fully supported nahi. Transfer fees, AMC aur financing excluded. Broker statements aur official rules verify karein; tax filing ke liye qualified advice lein.",
+      "Results depend on your inputs and configured rule dates. Full historical tariffs, multi-account FIFO, automatic corporate-action adjustments, special BSE settlement exceptions, full annual tax, rebate and marginal relief are not fully supported. Account maintenance, transfer and financing charges are excluded from trade estimates; the comparison page lists selected published service fees separately. Optional same-day settlement tariffs and non-standard broker plans are not modelled. Verify with broker statements and applicable official rules; seek qualified advice for tax filing.",
+      "नतीजे आपकी जानकारी और निर्धारित नियम तारीखों पर निर्भर हैं। पूरी पुरानी दरें, कई खातों का FIFO, स्वचालित कॉर्पोरेट एक्शन समायोजन, विशेष BSE सेटलमेंट अपवाद, पूरा सालाना टैक्स, रिबेट और मार्जिनल रिलीफ पूरी तरह समर्थित नहीं। ट्रेड अनुमान में खाता रखरखाव, ट्रांसफर और फाइनेंसिंग शुल्क शामिल नहीं; तुलना पेज कुछ प्रकाशित सेवा शुल्क अलग दिखाता है। वैकल्पिक उसी दिन के सेटलमेंट शुल्क और गैर-सामान्य ब्रोकर प्लान गणना में शामिल नहीं हैं। ब्रोकर स्टेटमेंट और आधिकारिक नियम जाँचें; टैक्स फाइलिंग के लिए योग्य सलाह लें।",
+      "Results inputs aur configured rule dates par depend hain. Full historical tariffs, multi-account FIFO, automatic corporate-action adjustments, special BSE settlement exceptions, full annual tax, rebate aur marginal relief fully supported nahi. Trade estimates mein AMC, transfer aur financing charges excluded hain; comparison page kuch published service fees separately dikhata hai. Optional same-day settlement tariffs aur non-standard broker plans model nahi hote. Broker statements aur official rules verify karein; tax filing ke liye qualified advice lein.",
     ],
   ],
   [

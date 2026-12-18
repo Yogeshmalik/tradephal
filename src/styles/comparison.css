@@ -164,8 +164,8 @@
   .comparison-grid > .field > .field-label {
     min-height: 0;
   }
-  /* Long option labels and date picker internals must not size the grid. */
-  .comparison-grid > .field > :is(.app-select, input[type="date"]) {
+  /* Date controls use the shared containment rule. */
+  .comparison-grid > .field > .app-select {
     contain: inline-size;
   }
   .comparison-statutory > div {

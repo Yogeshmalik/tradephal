@@ -173,97 +173,97 @@ export const brandMessages = {
     "भारतीय शेयर मुनाफ़ा और घाटा कैलकुलेटर",
     "Indian stock profit aur loss calculator",
   ],
-  "TradePhal helps you estimate the net result of an equity delivery sale before you trade. Enter quantity, buy price, expected selling price, broker and exchange to estimate transaction charges, capital gains tax and what you keep. Compare your estimated net profit and break-even price before placing an order.":
+  "Find out how much you would actually make or lose when selling shares you own. Enter the number of shares, what you paid per share, the selling price, broker and exchange. TradePhal estimates the buying and selling fees, tax and final profit or loss. The break-even price tells you roughly what you need to sell at to recover your total cost.":
     [
-      "TradePhal डिलीवरी शेयर बेचने से पहले शुद्ध नतीजे का अनुमान देता है। मात्रा, खरीद भाव, संभावित बिक्री भाव, ब्रोकर और एक्सचेंज भरकर शुल्क, पूँजीगत लाभ कर और बची रकम का अनुमान लगाएँ। ऑर्डर देने से पहले अनुमानित शुद्ध मुनाफ़ा और लागत बराबर होने का भाव देखें।",
-      "TradePhal equity delivery sale se pehle net result ka estimate deta hai. Quantity, buy price, expected sell price, broker aur exchange daal kar charges, capital gains tax aur bachi rakam ka estimate dekhein. Order se pehle net profit aur break-even price compare karein.",
+      "जानें कि अपने शेयर बेचने पर आपको असल में कितना मुनाफ़ा या नुकसान हो सकता है। शेयरों की संख्या, प्रति शेयर खरीद भाव, बिक्री भाव, ब्रोकर और एक्सचेंज भरें। TradePhal खरीद-बिक्री शुल्क, टैक्स और अंतिम मुनाफ़े या नुकसान का अनुमान देता है। ब्रेक-ईवन भाव बताता है कि पूरी लागत वापस पाने के लिए लगभग किस भाव पर बेचना होगा।",
+      "Apne shares bechne par asal mein kitna profit ya loss ho sakta hai, jaaniye. Shares ki quantity, per-share buy price, sell price, broker aur exchange daalein. TradePhal buy/sell fees, tax aur final profit ya loss estimate karta hai. Break-even price batata hai ki poori cost recover karne ke liye roughly kis price par sell karna hoga.",
     ],
   "Calculate a target selling price": [
     "लक्ष्य बिक्री भाव निकालें",
     "Target selling price calculate karein",
   ],
-  "Start with your purchase price, quantity and desired net profit. Estimate the selling price needed to reach your goal after configured brokerage, trading charges and capital gains tax. Results are estimates, not price predictions.":
+  "Start with the shares you own, their purchase price and the profit you want to keep. Enter your goal in rupees or as a percentage of the total purchase cost, including buying fees. TradePhal estimates the selling price per share needed after fees and tax. It is a planning estimate, not a prediction of the market price.":
     [
-      "खरीद भाव, मात्रा और चाहा गया शुद्ध मुनाफ़ा भरें। निर्धारित ब्रोकरेज, ट्रेडिंग शुल्क और पूँजीगत लाभ कर के बाद लक्ष्य पाने के लिए ज़रूरी बिक्री भाव का अनुमान लगाएँ। नतीजे अनुमान हैं, भाव की भविष्यवाणी नहीं।",
-      "Buy price, quantity aur desired net profit daalein. Configured brokerage, trading charges aur capital gains tax ke baad target ke liye required sell price ka estimate dekhein. Yeh estimates hain, price predictions nahi.",
+      "अपने शेयरों की संख्या, खरीद भाव और कितना मुनाफ़ा बचाना चाहते हैं, भरें। लक्ष्य रुपये में या खरीद शुल्क समेत पूरी खरीद लागत के प्रतिशत में दें। TradePhal शुल्क और टैक्स के बाद लक्ष्य पाने के लिए प्रति शेयर ज़रूरी बिक्री भाव का अनुमान देता है। यह योजना का अनुमान है, बाजार भाव की भविष्यवाणी नहीं।",
+      "Apne shares ki quantity, buy price aur kitna profit rakhna hai, daalein. Goal rupees mein ya buy fees samet total purchase cost ke percent mein dein. TradePhal fees aur tax ke baad target paane ke liye per-share sell price estimate karta hai. Yeh planning estimate hai, market price ka prediction nahi.",
     ],
   "Calculate a maximum buying price": [
     "अधिकतम खरीद भाव निकालें",
     "Maximum buy price calculate karein",
   ],
-  "Enter your expected selling price and target return to estimate the maximum purchase price for an Indian equity delivery trade. The calculation accounts for configured charges and tax assumptions.":
+  "If you already have a possible selling price in mind, use this tool to estimate how much you could pay per share and still meet your chosen return after fees and tax. Enter the quantity, expected selling price and desired return. The future selling price is your own assumption, not a recommendation or guarantee.":
     [
-      "भारतीय डिलीवरी ट्रेड के लिए अधिकतम खरीद भाव का अनुमान लगाने हेतु संभावित बिक्री भाव और लक्ष्य रिटर्न भरें। गणना में निर्धारित शुल्क और कर संबंधी मान्यताएँ शामिल हैं।",
-      "Expected sell price aur target return daalein aur Indian equity delivery trade ka maximum buy price estimate karein. Calculation configured charges aur tax assumptions ko dhyan mein rakhti hai.",
+      "अगर आपके मन में संभावित बिक्री भाव है, तो जानें कि शुल्क और टैक्स के बाद चाहा गया रिटर्न पाने के लिए प्रति शेयर अधिकतम कितना देना उचित होगा, गणना की मान्यताओं के अनुसार। शेयरों की संख्या, संभावित बिक्री भाव और लक्ष्य रिटर्न भरें। भविष्य का बिक्री भाव आपका अनुमान है, सलाह या गारंटी नहीं।",
+      "Agar aapke mind mein possible sell price hai, to estimate karein ki fees aur tax ke baad chosen return paane ke liye per share maximum kitna pay kar sakte hain. Quantity, expected sell price aur desired return daalein. Future sell price aapka assumption hai, recommendation ya guarantee nahi.",
     ],
   "Plan equity delivery sales": [
     "डिलीवरी शेयर बिक्री की योजना",
     "Equity delivery sale plan karein",
   ],
-  "Model multiple purchase lots, FIFO allocation and hypothetical selling prices. Compare estimated proceeds and capital gains tax before deciding how much to sell.":
+  "Bought the same stock at different prices and dates? Enter the remaining purchase lots in one demat account. TradePhal uses FIFO, meaning the shares credited first are counted as sold first, and estimates the cost and tax of the shares being sold. Other planning modes let you explore quantities, prices, holding dates and separate annual tax estimates.":
     [
-      "अलग-अलग खरीद लॉट, FIFO आवंटन और काल्पनिक बिक्री भाव का हिसाब देखें। कितने शेयर बेचें तय करने से पहले अनुमानित प्राप्त रकम और पूँजीगत लाभ कर की तुलना करें।",
-      "Multiple buy lots, FIFO allocation aur hypothetical sell prices model karein. Kitna bechna hai decide karne se pehle estimated proceeds aur capital gains tax compare karein.",
+      "एक ही शेयर अलग भाव और तारीखों पर खरीदा है? एक डीमैट खाते में बची खरीद की लॉट भरें। TradePhal FIFO का इस्तेमाल करता है, यानी खाते में पहले आए शेयर पहले बिके माने जाते हैं, और बेचे जाने वाले शेयरों की लागत व टैक्स का अनुमान देता है। अन्य विकल्पों में संख्या, भाव, होल्डिंग तारीखें और अलग सालाना टैक्स अनुमान देख सकते हैं।",
+      "Same stock alag prices aur dates par kharida hai? Ek demat account ke remaining buy lots daalein. TradePhal FIFO use karta hai, yani account mein pehle credit hue shares pehle sold count hote hain, aur sold shares ki cost aur tax estimate karta hai. Baaki planning modes mein quantity, price, holding dates aur separate annual tax estimate explore kar sakte hain.",
     ],
   "Compare selling today with a future date": [
     "आज और भविष्य की तारीख में बिक्री की तुलना",
     "Aaj aur future date ki sale compare karein",
   ],
-  "Explore hypothetical sale dates and prices, including changes to holding periods and estimated tax. A future price is a scenario, not a forecast.":
+  "Compare an estimated sale now with a sale on a later date using prices you enter yourself. The holding period can affect capital gains tax, but a change in the market price or your annual tax situation can change the outcome. The tool shows possible outcomes; it cannot tell you when to sell or predict the future price.":
     [
-      "काल्पनिक बिक्री तारीखों और भावों में शेयर रखने की अवधि और अनुमानित कर का बदलाव देखें। भविष्य का भाव केवल एक मान लिया गया विकल्प है, भविष्यवाणी नहीं।",
-      "Hypothetical sale dates aur prices par holding period aur estimated tax ka change dekhein. Future price sirf scenario hai, forecast nahi.",
+      "अभी की बिक्री के अनुमान की तुलना बाद की तारीख में बिक्री से करें, अपने दिए हुए भावों पर। शेयर रखने की अवधि से पूंजीगत लाभ का टैक्स बदल सकता है, लेकिन बाजार भाव या सालाना टैक्स की स्थिति बदलने पर नतीजा भी बदल सकता है। टूल संभावित नतीजे दिखाता है, बेचने का समय या भविष्य का भाव नहीं बताता।",
+      "Apne entered prices par abhi ki sale aur later date ki sale compare karein. Holding period se capital gains tax badal sakta hai, lekin market price ya annual tax situation badalne par result bhi badlega. Tool possible outcomes dikhata hai; kab sell karein ya future price kya hoga, nahi batata.",
     ],
   "Compare Indian brokers and exchange charges": [
     "भारतीय ब्रोकर और एक्सचेंज शुल्क की तुलना",
     "Indian brokers aur exchange charges compare karein",
   ],
-  "Compare configured equity delivery tariffs and estimated transaction costs across supported brokers and exchanges. Review brokerage, STT and other charges; confirm final amounts against your broker contract note.":
+  "See how much the same delivery trade could cost with different supported brokers and exchanges. Enter the trade once and compare estimated brokerage, government and exchange charges, demat fees and net profit. Account maintenance and transfer fees are listed separately where available. A cheaper estimate is not a recommendation; check the actual broker plan and stock category.":
     [
-      "समर्थित ब्रोकर और एक्सचेंज के निर्धारित डिलीवरी शुल्क तथा अनुमानित ट्रेड खर्च की तुलना करें। ब्रोकरेज, STT और अन्य शुल्क देखें; अंतिम रकम ब्रोकर के कॉन्ट्रैक्ट नोट से जाँचें।",
-      "Supported brokers aur exchanges ke configured delivery tariffs aur estimated trade costs compare karein. Brokerage, STT aur baaki charges dekhein; final amounts broker contract note se verify karein.",
+      "देखें कि एक ही डिलीवरी ट्रेड पर अलग-अलग समर्थित ब्रोकर और एक्सचेंज में कितना खर्च हो सकता है। ट्रेड की जानकारी एक बार भरें और ब्रोकरेज, सरकारी व एक्सचेंज शुल्क, डीमैट शुल्क और शुद्ध मुनाफ़े के अनुमान की तुलना करें। खाता रखरखाव व ट्रांसफर शुल्क उपलब्ध होने पर अलग दिए हैं। कम खर्च का अनुमान सलाह नहीं है; वास्तविक ब्रोकर प्लान और शेयर श्रेणी जाँचें।",
+      "Dekhein ki same delivery trade par alag supported brokers aur exchanges mein kitna kharcha ho sakta hai. Trade details ek baar daalein aur estimated brokerage, government/exchange charges, demat fees aur net profit compare karein. Account maintenance aur transfer fees available hon to separately listed hain. Cheaper estimate recommendation nahi; actual plan aur stock category check karein.",
     ],
   "Understand equity delivery costs": [
     "डिलीवरी ट्रेड के खर्च समझें",
     "Equity delivery costs samjhein",
   ],
-  "Learn how buy and sell amounts, brokerage, securities transaction tax, exchange charges, GST, stamp duty and capital gains tax affect estimated net returns. Use the calculator guides and worked example to understand the result.":
+  "Learn what happens to your money from buying shares to selling them and setting aside tax. The guide explains each fee, who charges it and when it applies. Try the worked example to understand the difference between the amount you receive from your broker and the profit you actually keep.":
     [
-      "समझें कि खरीद-बिक्री रकम, ब्रोकरेज, प्रतिभूति लेनदेन कर (STT), एक्सचेंज शुल्क, GST, स्टाम्प ड्यूटी और पूँजीगत लाभ कर शुद्ध रिटर्न के अनुमान पर कैसे असर डालते हैं। गाइड और उदाहरण से नतीजा समझें।",
-      "Samjhein ki buy/sell amounts, brokerage, STT, exchange charges, GST, stamp duty aur capital gains tax estimated net return ko kaise affect karte hain. Guide aur example se result samjhein.",
+      "शेयर खरीदने से बेचने और टैक्स के लिए रकम रखने तक आपके पैसे का हिसाब समझें। गाइड बताती है कि हर शुल्क क्या है, कौन लेता है और कब लगता है। उदाहरण से समझें कि ब्रोकर से मिलने वाली रकम और आपके पास बचने वाले मुनाफ़े में क्या अंतर है।",
+      "Shares kharidne se bechne aur tax ke liye amount rakhne tak apne paise ka hisaab samjhein. Guide batati hai har fee kya hai, kaun leta hai aur kab lagti hai. Worked example se broker se milne wali rakam aur aapke paas bache profit ka difference samjhein.",
     ],
   "Common questions about stock trading charges": [
     "शेयर ट्रेडिंग शुल्क पर आम सवाल",
     "Stock trading charges ke common sawaal",
   ],
-  "Find answers about equity delivery, brokerage, taxes, FIFO, settlement and the limits of TradePhal estimates. Use the questions to understand inputs and interpret calculator results.":
+  "Find simple answers to common questions: why fees apply even with zero brokerage, how holding time affects tax, which shares count as sold first, and when money may be available to withdraw. The answers explain how these estimates work and link to official references for more detail.":
     [
-      "डिलीवरी ट्रेड, ब्रोकरेज, कर, FIFO, सेटलमेंट और TradePhal के अनुमानों की सीमाओं पर जवाब देखें। इन सवालों से इनपुट और कैलकुलेटर के नतीजे समझें।",
-      "Equity delivery, brokerage, taxes, FIFO, settlement aur TradePhal estimates ki limits ke answers dekhein. Sawaalon se inputs aur calculator results samjhein.",
+      "आम सवालों के आसान जवाब पाएँ: शून्य ब्रोकरेज पर भी शुल्क क्यों लगता है, होल्डिंग अवधि से टैक्स कैसे बदलता है, कौन से शेयर पहले बिके माने जाते हैं और पैसे कब निकाल सकते हैं। जवाब बताते हैं कि अनुमान कैसे बनते हैं और अधिक जानकारी के लिए आधिकारिक स्रोतों के लिंक देते हैं।",
+      "Common questions ke simple answers paayein: zero brokerage par bhi fees kyun lagti hain, holding time se tax kaise badalta hai, kaun se shares pehle sold count hote hain aur paise kab withdraw ho sakte hain. Answers estimates kaise bante hain samjhate hain aur detail ke liye official references link karte hain.",
     ],
   "Financial rules and reference sources": [
     "वित्तीय नियम और संदर्भ स्रोत",
     "Financial rules aur reference sources",
   ],
-  "Review official sources, broker tariffs, configured rule dates and limitations used by TradePhal. Check the applicable rules and contract note before relying on a calculation.":
+  "See the government, exchange and broker references behind the estimates, including which rule dates are configured and when individual sources were reviewed. A review date means that particular reference was checked, not that every account or trade is covered. Use the original sources and your broker statement to confirm charges and tax.":
     [
-      "TradePhal के आधिकारिक स्रोत, ब्रोकर शुल्क, निर्धारित नियमों की तारीखें और सीमाएँ देखें। गणना पर भरोसा करने से पहले लागू नियम और कॉन्ट्रैक्ट नोट जाँचें।",
-      "TradePhal ke official sources, broker tariffs, configured rule dates aur limitations dekhein. Calculation par rely karne se pehle applicable rules aur contract note check karein.",
+      "अनुमानों के पीछे सरकारी, एक्सचेंज और ब्रोकर के स्रोत देखें, साथ में लागू निर्धारित नियमों और अलग-अलग स्रोतों की समीक्षा तारीखें। समीक्षा तारीख का अर्थ है कि उस स्रोत को जाँचा गया, यह नहीं कि हर खाता या ट्रेड शामिल है। शुल्क और टैक्स की पुष्टि मूल स्रोतों और ब्रोकर स्टेटमेंट से करें।",
+      "Estimates ke peeche government, exchange aur broker references dekhein, saath hi configured rule dates aur individual review dates. Review date ka matlab particular source check hua hai, har account ya trade covered nahi. Actual source aur broker statement se charges aur tax confirm karein.",
     ],
   "Your calculation data and preferences": [
     "आपकी गणना की जानकारी और पसंद",
     "Aapka calculation data aur preferences",
   ],
-  "TradePhal processes entered calculation values through its same-origin API. Optional device storage and language preferences are explained in the privacy notice. No broker login is required.":
+  "Your trade details are sent to TradePhal's calculation service when you calculate. You do not need an account or broker login. If you choose to remember your trade inputs, selected fields stay in this browser. The privacy notice explains what is processed, what stays on your device and how to remove saved preferences.":
     [
-      "TradePhal भरी गई गणना की जानकारी उसी वेबसाइट के API से प्रोसेस करता है। वैकल्पिक डिवाइस स्टोरेज और भाषा की पसंद का विवरण गोपनीयता नीति में है। ब्रोकर लॉगिन की जरूरत नहीं है।",
-      "TradePhal entered calculation values ko same website ke API se process karta hai. Optional device storage aur language preferences privacy notice mein samjhayi gayi hain. Broker login required nahi hai.",
+      "गणना करने पर ट्रेड की जानकारी TradePhal की गणना सेवा को भेजी जाती है। खाते या ब्रोकर लॉगिन की जरूरत नहीं। ट्रेड इनपुट याद रखने का विकल्प चालू करने पर चुनी जानकारी इसी ब्राउज़र में रहती है। गोपनीयता सूचना बताती है कि क्या प्रोसेस होता है, क्या डिवाइस पर रहता है और सेव पसंद कैसे हटाएँ।",
+      "Calculate karne par trade details TradePhal ki calculation service ko jaati hain. Account ya broker login ki zaroorat nahi. Remember trade inputs enable karein to selected fields isi browser mein rehte hain. Privacy notice batati hai kya process hota hai, kya device par rehta hai aur saved preferences kaise hatayein.",
     ],
   "Scope and limitations": ["दायरा और सीमाएँ", "Scope aur limitations"],
-  "TradePhal provides independent estimates for educational and planning purposes. Calculations are not investment recommendations or a guarantee of returns. Review the terms and verify applicable charges and tax rules.":
+  "TradePhal is an independent estimation tool for Indian listed-company equity delivery trades. It helps you understand possible costs and net outcomes, but it does not trade for you, recommend investments or produce a complete tax return. Read the limitations and confirm important amounts against applicable official rules and your broker's actual charges.":
     [
-      "TradePhal सीखने और योजना बनाने के लिए स्वतंत्र अनुमान देता है। गणनाएँ निवेश की सलाह या रिटर्न की गारंटी नहीं हैं। शर्तें पढ़ें और लागू शुल्क व कर नियम जाँचें।",
-      "TradePhal learning aur planning ke liye independent estimates deta hai. Calculations investment recommendations ya guaranteed returns nahi hain. Terms padhein aur applicable charges aur tax rules verify karein.",
+      "TradePhal भारतीय सूचीबद्ध कंपनियों के डिलीवरी शेयरों के लिए स्वतंत्र अनुमान टूल है। यह संभावित खर्च और शुद्ध नतीजे समझने में मदद करता है, लेकिन आपके लिए ट्रेड नहीं करता, निवेश की सलाह नहीं देता और पूरा टैक्स रिटर्न नहीं बनाता। सीमाएँ पढ़ें और ज़रूरी रकम आधिकारिक नियमों व ब्रोकर के वास्तविक शुल्क से जाँचें।",
+      "TradePhal Indian listed-company equity delivery trades ke liye independent estimate tool hai. Yeh possible costs aur net outcome samajhne mein help karta hai, lekin aapke liye trade, investment recommendation ya complete tax return nahi banata. Limitations padhein aur important amounts official rules aur actual broker fees se confirm karein.",
     ],
   "TradePhal brand identity": [
     "TradePhal ब्रांड पहचान",

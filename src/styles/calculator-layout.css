@@ -10,6 +10,8 @@
   --button-font-size: 0.8rem;
   --field-gap: 4px;
   --focus-color: #65c8ef;
+  --page-max-width: 1440px;
+  --page-gutter: 4vw;
 }
 @media (max-width: 980px), (any-pointer: coarse) {
   :root {
@@ -85,6 +87,16 @@ textarea::placeholder {
   opacity: 1;
   font-size: 0.88em;
 }
+/* Native date controls have intrinsic sizing in WebKit. Keep that sizing
+   from stretching a grid track or drawing over the adjacent field. */
+input[type="date"] {
+  color-scheme: dark;
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  contain: inline-size;
+}
 input[type="date"]::-webkit-date-and-time-value {
   text-align: left;
   min-height: 1.2em;
@@ -100,9 +112,9 @@ main {
   flex: 1 0 auto;
   width: 100%;
   min-width: 0;
-  max-width: 1440px;
+  max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 26px 4vw 38px;
+  padding: 26px var(--page-gutter) 38px;
 }
 .page-title p {
   color: #9ca3af;

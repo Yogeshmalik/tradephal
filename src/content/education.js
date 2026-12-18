@@ -1,5 +1,17 @@
 // Educational content. Examples are hypothetical, not a second financial engine.
 // Each text tuple is English, Hindi, Hinglish. Keep financial meanings equivalent.
+import { MARKET_RULES } from "../../server/rules/marketRules.js";
+
+const market = MARKET_RULES.at(-1);
+const percent = (rate) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "percent",
+    maximumFractionDigits: 3,
+  }).format(Number(rate));
+const stcgRate = percent(market.tax.stcgRate);
+const ltcgRate = percent(market.tax.ltcgRate);
+const ltcgThreshold = `₹${Number(market.tax.ltcgExemption).toLocaleString("en-IN")}`;
+const cessRate = percent(market.cessRate);
 export const local = (language, tuple) =>
   tuple[language === "hi" ? 1 : language === "hinglish" ? 2 : 0];
 export const guideCards = [
@@ -52,9 +64,9 @@ export const journey = [
   ],
   ["Settle and withdraw", "सेटलमेंट और निकासी", "Settlement aur withdrawal"],
   [
-    "Settlement is usually the next trading day (T+1); some trades qualify for T+0. Bank withdrawal also depends on broker rules and holidays.",
-    "सेटलमेंट आम तौर पर अगले कारोबारी दिन (T+1) होता है; कुछ ट्रेड T+0 के योग्य हैं। बैंक निकासी ब्रोकर नियम और छुट्टियों पर भी निर्भर है।",
-    "Settlement usually next trading day (T+1) hai; kuch trades T+0 ke eligible hain. Bank withdrawal broker rules aur holidays par bhi depend hai.",
+    "Settlement normally happens one working settlement day after the trade (T+1). An optional same-day (T+0) cycle is available for eligible trades; its different tariffs are not modelled. Withdrawals depend on your broker’s withdrawable balance and holidays.",
+    "सेटलमेंट आम तौर पर ट्रेड के एक कामकाजी सेटलमेंट दिन बाद (T+1) होता है। योग्य ट्रेड के लिए वैकल्पिक उसी दिन (T+0) का सेटलमेंट है; उसकी अलग दरें गणना में शामिल नहीं। निकासी ब्रोकर की निकासी योग्य रकम और छुट्टियों पर निर्भर है।",
+    "Settlement normally trade ke ek working settlement day baad (T+1) hota hai. Eligible trades ke liye optional same-day (T+0) cycle hai; uski different tariffs model nahi hoti. Withdrawal broker ke withdrawable balance aur holidays par depend hai.",
   ],
   [
     "Reserve and pay tax",
@@ -285,9 +297,9 @@ export const faqs = [
     id: "stcg",
     q: ["What is STCG?", "STCG क्या है?", "STCG kya hai?"],
     a: [
-      "Short-term capital gain (STCG) is the taxable gain from a qualifying listed share held for 12 months or less. The gain is not always just the price difference.",
-      "12 महीने या कम रखे योग्य सूचीबद्ध शेयर का कर योग्य लाभ STCG है। लाभ हमेशा केवल भाव का अंतर नहीं होता।",
-      "12 months ya kam held eligible listed share ka taxable gain STCG hai. Gain hamesha sirf price difference nahi hota.",
+      `Short-term capital gain (STCG) is the gain on a qualifying listed share held for 12 months or less. For supported delivery trades the base tax rate is ${stcgRate}, plus applicable surcharge and ${cessRate} cess. Taxable gain is not simply the sale price minus the buy price: eligible expenses and losses can affect it.`,
+      `12 महीने या कम रखे योग्य सूचीबद्ध शेयर का लाभ STCG है। समर्थित डिलीवरी ट्रेड में मूल दर ${stcgRate} है, साथ में लागू अधिभार और ${cessRate} उपकर। कर योग्य लाभ सिर्फ खरीद और बिक्री भाव का अंतर नहीं; योग्य खर्च और नुकसान से भी बदल सकता है।`,
+      `12 months ya kam held qualifying listed share ka gain STCG hai. Supported delivery trades mein base tax rate ${stcgRate}, applicable surcharge aur ${cessRate} cess hai. Taxable gain sirf buy/sell price ka difference nahi; eligible expenses aur losses se bhi badal sakta hai.`,
     ],
     source: "tax",
   },
@@ -295,9 +307,9 @@ export const faqs = [
     id: "ltcg",
     q: ["What is LTCG?", "LTCG क्या है?", "LTCG kya hai?"],
     a: [
-      "Long-term capital gain (LTCG) generally requires eligible listed shares held for more than 12 months, not exactly 12. Other tax conditions must also be met.",
-      "LTCG के लिए योग्य सूचीबद्ध शेयर आम तौर पर 12 महीने से अधिक रखने होते हैं, ठीक 12 नहीं। बाकी टैक्स शर्तें भी पूरी हों।",
-      "LTCG ke liye eligible listed shares generally 12 months se zyada hold karne hain, exactly 12 nahi. Baaki tax conditions bhi poori honi chahiye.",
+      `Long-term capital gain (LTCG) generally means the gain on eligible listed shares held for more than 12 months, not exactly 12. For qualifying gains, the base tax rate is ${ltcgRate} on the amount above the annual ${ltcgThreshold} threshold, plus applicable surcharge and ${cessRate} cess. Other tax conditions and annual gains must also be considered.`,
+      `LTCG के लिए योग्य सूचीबद्ध शेयर आम तौर पर 12 महीने से अधिक रखने होते हैं, ठीक 12 नहीं। योग्य लाभ में सालाना ${ltcgThreshold} से ऊपर की रकम पर मूल दर ${ltcgRate} है, साथ में लागू अधिभार और ${cessRate} उपकर। बाकी टैक्स शर्तें और साल के सारे लाभ भी देखें।`,
+      `LTCG ke liye eligible listed shares generally 12 months se zyada hold karne hain, exactly 12 nahi. Qualifying gains mein annual ${ltcgThreshold} threshold ke upar ki rakam par base rate ${ltcgRate}, applicable surcharge aur ${cessRate} cess hai. Baaki tax conditions aur annual gains bhi dekhein.`,
     ],
     source: "tax",
   },
@@ -309,9 +321,9 @@ export const faqs = [
       "Kya LTCG allowance har stock ya broker ke liye alag hai?",
     ],
     a: [
-      "No. The annual qualifying LTCG limit is shared across all eligible gains and accounts. Enter what you have already used; do not claim it again per trade.",
-      "नहीं। सालाना योग्य LTCG सीमा सभी खातों और योग्य लाभों पर कुल मिलाकर है। पहले इस्तेमाल हुई रकम भरें; हर ट्रेड में दोबारा न लें।",
-      "Nahi. Annual eligible LTCG limit sab accounts aur eligible gains par combined hai. Already used amount daalein; har trade mein dobara claim na karein.",
+      `No. The annual ${ltcgThreshold} qualifying LTCG threshold is shared across eligible gains for the entire tax year, across stocks and brokers. For example, if you have already used part of it, enter that amount in Advanced inputs so the same allowance is not counted twice.`,
+      `नहीं। सालाना ${ltcgThreshold} की योग्य LTCG सीमा सभी शेयरों और ब्रोकर के योग्य लाभों पर कुल मिलाकर है। उदाहरण के लिए, कुछ सीमा पहले इस्तेमाल कर चुके हैं तो उन्नत इनपुट में वह रकम भरें ताकि एक छूट दोबारा न गिनी जाए।`,
+      `Nahi. Annual ${ltcgThreshold} qualifying LTCG threshold sab stocks, brokers aur eligible gains par combined hai. Agar kuch allowance use kar chuke hain, Advanced inputs mein woh rakam daalein taaki same allowance do baar count na ho.`,
     ],
     source: "tax",
   },
@@ -337,9 +349,9 @@ export const faqs = [
       "Kaun se shares pehle sold maane jaate hain (FIFO)?",
     ],
     a: [
-      "FIFO means first in, first out. If you buy 10 shares, then 10 more, selling 12 generally counts the first 10 and then 2 newer shares. Trade Planning uses remaining lots for one stock in one demat account. Stock Sale uses the quantities you enter.",
-      "FIFO में पहले आए शेयर पहले बिके माने जाते हैं। पहले 10, फिर 10 शेयर खरीदे और 12 बेचे, तो आम तौर पर पुराने 10 और नए 2 गिने जाते हैं। Trade Planning एक शेयर और एक डीमैट खाते की बची लॉट से FIFO निकालता है। Stock Sale में संख्या खुद भरें।",
-      "FIFO mein pehle aaye shares pehle sold count hote hain. Pehle 10, phir 10 buy kiye aur 12 sell kiye, to normally old 10 aur new 2 count honge. Trade Planning ek stock aur ek demat account ke remaining lots use karta hai. Stock Sale mein quantity khud daalein.",
+      "FIFO means first in, first out. If 10 shares are credited to your demat account and then 10 more, selling 12 generally counts the first 10 and 2 of the next lot. Trade Planning uses remaining lots of one stock in one demat account and their credit order; purchase dates determine the holding period. Stock Sale uses the quantities you enter.",
+      "FIFO में डीमैट खाते में पहले आए शेयर पहले बिके माने जाते हैं। पहले 10, फिर 10 शेयर खाते में आए और 12 बेचे, तो आम तौर पर पुराने 10 और अगले 2 गिने जाते हैं। Trade Planning एक शेयर और एक डीमैट खाते की बची लॉट व क्रेडिट क्रम इस्तेमाल करता है; खरीद तारीख से होल्डिंग अवधि तय होती है। Stock Sale में संख्या खुद भरें।",
+      "FIFO mein demat account mein pehle credit hue shares pehle sold count hote hain. Pehle 10, phir 10 credit hue aur 12 sell kiye, to normally pehle 10 aur next 2 count honge. Trade Planning ek stock aur ek demat account ke remaining lots aur credit order use karta hai; buy date holding period decide karti hai. Stock Sale mein quantity khud daalein.",
     ],
     source: "tax",
   },
@@ -435,9 +447,9 @@ export const faqs = [
       "Kya meri financial inputs save hoti hain?",
     ],
     a: [
-      "Inputs go to the app’s API for calculation. Optional memory keeps selected trade fields in this browser, not dates, annual tax details, targets or results. Turn it off or clear site data. See Privacy for hosting details.",
-      "गणना के लिए जानकारी ऐप के API को जाती है। वैकल्पिक मेमोरी कुछ ट्रेड फ़ील्ड इसी ब्राउज़र में रखती है, तारीखें, सालाना टैक्स, लक्ष्य और नतीजे नहीं। बंद करें या साइट डेटा मिटाएँ। होस्टिंग के लिए Privacy देखें।",
-      "Inputs calculation ke liye app API ko jaate hain. Optional memory selected trade fields isi browser mein rakhti hai, dates, annual tax, targets ya results nahi. Off karein ya site data clear karein. Hosting details Privacy mein dekhein.",
+      "Inputs go to TradePhal’s calculation service. Optional memory in the main calculators keeps selected trade fields in this browser, not dates, annual tax details, targets or results. Planning and comparison drafts are not saved by the app. Turn memory off or clear site data. See Privacy for hosting details.",
+      "गणना की जानकारी TradePhal की गणना सेवा को जाती है। मुख्य कैलकुलेटर की वैकल्पिक मेमोरी कुछ ट्रेड फ़ील्ड इसी ब्राउज़र में रखती है, तारीखें, सालाना टैक्स, लक्ष्य और नतीजे नहीं। ऐप प्लानिंग और तुलना की भरी जानकारी सेव नहीं करता। मेमोरी बंद करें या साइट डेटा मिटाएँ। होस्टिंग के लिए Privacy देखें।",
+      "Inputs TradePhal ki calculation service ko jaate hain. Main calculators ki optional memory selected trade fields isi browser mein rakhti hai, dates, annual tax, targets ya results nahi. App planning aur comparison drafts save nahi karta. Memory off karein ya site data clear karein. Hosting details Privacy mein dekhein.",
     ],
     source: "privacy",
   },

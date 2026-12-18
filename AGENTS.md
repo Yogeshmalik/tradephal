@@ -22,7 +22,7 @@ The established stack is JavaScript (ES modules), React, React Router, Vite, Exp
 | Area                        | Files / responsibility                                                                                                                                            |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Application entry           | `index.html`, `src/main.jsx`, `src/App.jsx`, `src/components/PageLoader.jsx`, `src/styles/page-loader.css` - app shell, routing, navigation, loading and recovery |
-| Calculators                 | `src/pages/CalculatorPage.jsx`, `src/components/TradeInputs.jsx`, `FormField.jsx`, `RouteOverview.jsx`, `Results.jsx`, `ResultRows.jsx`, `TradeReview.jsx`        |
+| Calculators                 | `src/pages/CalculatorPage.jsx`, `src/components/TradeInputs.jsx`, `FormField.jsx`, `RouteOverview.jsx`, `Results.jsx`, `ResultRows.jsx`, `TradeReview.jsx`            |
 | Presentation utilities      | `src/utils/calculatorHelpers.js`, `formatters.js`, `initialValues.js`, `bseCategories.js`, `savedInputs.js`                                                       |
 | Branding and error pages    | `src/components/Brand.jsx`, `AppErrorBoundary.jsx`, `PageMetadata.jsx`, `src/pages/NotFoundPage.jsx`, `public/` assets                                            |
 | Financial engine            | `server/calculators/engine.js`, `charges.js`, `money.js`, `request.js`                                                                                            |
@@ -31,19 +31,19 @@ The established stack is JavaScript (ES modules), React, React Router, Vite, Exp
 | Local API                   | `server/index.js` (Express); `vite.config.js` proxies `/api` to port 3001; client port 5173                                                                       |
 | Production API              | `api/health.js`, `api/calculations/[calculation].js` (Vercel functions)                                                                                           |
 | Deployment                  | `vercel.json`, `vite.config.js`, `package.json`                                                                                                                   |
-| Tests                       | `tests/setup.js`, `tests/unit/` (Vitest), `tests/smoke/*.check.mjs` (six responsibility-based Node smoke suites)                                                  |
+| Tests                       | `tests/setup.js`, `tests/unit/` (Vitest), `tests/smoke/*.check.mjs` (six responsibility-based Node smoke suites)                                                                     |
 
 This map reflects the latest supplied source and subsequent upgrade packages; verify which patches have actually been applied. If a file is absent, do not recreate it solely because it is named here. Update this map when an authorized structural change is made.
 
 ### Route and API contract
 
-| Calculator     | Page URL                           | API (POST)                            |
-| -------------- | ---------------------------------- | ------------------------------------- |
-| Stock Sale     | `/` and `/calculator`              | `/api/calculations/sale`              |
-| Target Profit  | `/target-profit`                   | `/api/calculations/target-profit`     |
-| Maximum Buy    | `/maximum-buy-price`               | `/api/calculations/maximum-buy-price` |
-| Trade Planning | `/trade-planning`, `/sell-or-wait` | `/api/calculations/planning`          |
-| Compare        | `/compare`                         | `/api/calculations/compare`           |
+| Calculator    | Page URL              | API (POST)                            |
+| ------------- | --------------------- | ------------------------------------- |
+| Stock Sale    | `/` and `/calculator` | `/api/calculations/sale`              |
+| Target Profit | `/target-profit`      | `/api/calculations/target-profit`     |
+| Maximum Buy   | `/maximum-buy-price`  | `/api/calculations/maximum-buy-price` |
+| Trade Planning | `/trade-planning`, `/sell-or-wait` | `/api/calculations/planning` |
+| Compare | `/compare` | `/api/calculations/compare` |
 
 `GET /api/health` is a lightweight health endpoint. Keep same-origin API requests and the existing JSON success/error envelope (`success`, `data` or `error`). Keep error codes, HTTP status semantics and field errors compatible. Check both Express and Vercel implementations whenever API behavior changes; they share the engine but have separate handlers. Do not fix one environment and leave the other broken.
 
@@ -184,7 +184,7 @@ Keep this root `AGENTS.md` as the shared repository guidance rather than maintai
 - Review and exports: use actual API results, not a second engine. Contract-note reconciliation distinguishes signed buy/sell differences, ignores blank/invalid values; local estimates are not proof of overcharging. Calendar reminders are generic and local; preserve explicit assumptions for purchasing power. Print/Save as PDF uses the browser; mount the print portal before printing. PDF is a concise, explicitly selected financial statement with essential trade details, charge/tax breakdown and material warnings; CSV retains the complete audit data. Keep compact export controls inside results panels, side by side on desktop and stacked on phones. CSV must neutralize formulas, PNG is opt-in/field-selected, no statement or benchmark inputs exported or sent to APIs. Do not restore retired scenario history, import/export or share links; keep narrow legacy cleanup without parsing private scenario content.
 - Education: preserve the 15 FAQs, charge glossary, hypothetical example, all three language versions, official links, local search and disclosures. Unknown official/server text remains unchanged. Legal text is draft; never invent operator contacts, regulatory approvals or provider retention promises.
 - Reliability: preserve shared 20 KiB request boundary, same-origin, no-store, no financial-input logging, versioned storage and server error envelopes. Retain freshness metadata (effective versus review dates), the CI quality and financial-source review workflows, and optional online-only installation. Never claim financial/legal/source or browser certification on static checks alone.
-- Keep manual pinch zoom, accessible native date controls, shared app comboboxes and portal tooltips (hover/focus/tap, Escape). Never hide warnings to make a compact layout. Preserve English, Hindi and Hinglish including exported text. Use stable dictionary keys; `plainLanguageMessages.js` owns migrated display copy.
+- Keep manual pinch zoom, accessible native date controls, shared app comboboxes and portal tooltips (hover/focus/tap, Escape). Keep calculation assumptions in a native, initially closed disclosure across results; preserve all distinct messages, the visible estimate disclaimer, and warnings in printable reports. Never remove material warnings to make a compact layout. Preserve English, Hindi and Hinglish including exported text. Use stable dictionary keys; `plainLanguageMessages.js` owns migrated display copy.
 
 ## Brand resources and localized route summaries
 
@@ -201,9 +201,10 @@ Keep `/brand` in footer navigation only, with stable downloadable asset URLs. Us
 
 - Keep `RouteScroll` inside the route Suspense boundary; every new navigation key returns to the page start unless there is a valid fragment. Use the actual sticky header height for anchor offset. Preserve native scrolling and keyboard focus, not scroll hijacking. No separate page-local scroll handler.
 - Header: restrained translucent gradient, readable contrast, shared language combobox and one tools drawer, mobile menu with Escape, keyboard focus and active aliases. Preserve desktop/mobile DOM order. Footer: brand and readable tagline on all sizes, footer-only Brand/Help/FAQ links, single GitHub repository link, optional installation disclosure, secondary motto, one copyright and one creator credit. How It Works may link to the repository; do not claim an open-source license unless verified.
-- Use `Select.jsx` for every single-choice dropdown. Preserve native hidden value/required validity, accessible combobox/listbox semantics, keyboard navigation, touch, viewport-clamped popup, Escape, focus and forced-colors support. Use shared 32px desktop and 36px narrow/touch controls; actual editable text 13px desktop and 16px narrow/iOS, button choices 13/14px. Native date picker remains. Planning/Compare use `ValidatedForm` for localized inline required/constraint errors; server validation remains authoritative. `TradeSettings` collapses date and DP (and applicable planning order/tick values) without resetting them; keep annual tax date and conditional BSE selection visible. Footer metadata places copyright before motto, creator at right. Use CSS or inline SVG for restrained, meaningful illustrations and one-shot motion; respect reduced-motion/transparency, print and low-end devices. No fake market data, autoplay, large external artwork or new animation dependency without measured benefit.
+- Use `Select.jsx` for every single-choice dropdown. Preserve native hidden value/required validity, accessible combobox/listbox semantics, keyboard navigation, touch, viewport-clamped popup, Escape, focus and forced-colors support. Use shared 32px desktop and 36px narrow/touch controls; actual editable text 13px desktop and 16px narrow/iOS, button choices 13/14px. Native date picker remains; constrain its intrinsic inline size and give date fields a full grid row at narrow/touch widths. Keep route-summary dividers and text aligned to the same content width and gutters as main (including education pages). Planning/Compare use `ValidatedForm` for localized inline required/constraint errors; server validation remains authoritative. `TradeSettings` collapses date and DP (and applicable planning order/tick values) without resetting them; keep annual tax date and conditional BSE selection visible. Footer metadata places copyright before motto, creator at right. Use CSS or inline SVG for restrained, meaningful illustrations and one-shot motion; respect reduced-motion/transparency, print and low-end devices. No fake market data, autoplay, large external artwork or new animation dependency without measured benefit.
 - Testing: organize by current responsibility, not stage number. Consolidate exact duplicate checks only after verifying coverage; preserve financial, privacy, API, accessibility and browser invariants. Use the smoke suites, Vitest and one existing multi-engine browser runner. Do not bypass test failures.
 - Before handing off, read README, financial rules, release checklist and current source; update AGENTS only when the approved contract changes. Historical stage notes are in `docs/DEVELOPMENT_HISTORY.md`, not active tasks.
+
 
 ## Current planning, validation and footer refinements
 

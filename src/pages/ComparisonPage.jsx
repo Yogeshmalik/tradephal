@@ -348,7 +348,9 @@ export default function ComparisonPage() {
                     {
                       name: "NSE",
                       url: market.exchanges.NSE.sourceUrl,
-                      lastVerified: market.lastVerified,
+                      lastVerified:
+                        market.exchanges.NSE.lastVerified ??
+                        market.lastVerified,
                     },
                     {
                       name: "BSE",

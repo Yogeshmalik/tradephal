@@ -18,18 +18,18 @@ export default function EstimateNotice() {
   );
 }
 
-export function ResultWarnings({ warnings = [], shared = [], heading = true }) {
+export function ResultWarnings({ warnings = [], shared = [] }) {
   const { t } = useLanguage();
   const items = remainingWarnings(warnings, shared);
   if (!items.length) return null;
   return (
-    <aside className="result-warnings">
-      {heading && <strong>{t("Calculation assumptions")}</strong>}
+    <details className="result-warnings" key={JSON.stringify(items)}>
+      <summary>{t("Calculation assumptions")}</summary>
       <ul>
         {items.map((warning) => (
           <li key={warning}>{t(warning)}</li>
         ))}
       </ul>
-    </aside>
+    </details>
   );
 }

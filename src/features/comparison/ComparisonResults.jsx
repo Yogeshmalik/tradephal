@@ -379,7 +379,9 @@ export default function ComparisonResults({
                               >
                                 NSE
                               </a>{" "}
-                              · {market.lastVerified}
+                              ·{" "}
+                              {market.exchanges.NSE.lastVerified ??
+                                market.lastVerified}
                             </small>
                           </>
                         ) : (
