@@ -10,137 +10,177 @@ button.privacy-link {
   text-underline-offset: 3px;
 }
 button.privacy-link:hover {
-  color: #8ce6c1;
+  color: #c8d9ef;
   text-decoration: underline;
 }
 .privacy-dialog {
   position: fixed;
+  color-scheme: dark;
   box-sizing: border-box;
-  width: min(450px, calc(100vw - 28px));
+  width: min(440px, calc(100% - 28px));
   max-width: none;
-  max-height: 88vh;
-  max-height: 88dvh;
+  max-height: 80dvh;
   overflow: auto;
-  overscroll-behavior: contain;
-  border: 1px solid #40535d;
+  background: rgba(19, 31, 49, 0.91);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #edf3ff;
+  box-shadow:
+    0 -6px 32px #09142424,
+    0 14px 50px #06122536;
+  border: 0;
   border-radius: 18px;
-  background: #101c26f5;
-  color: #edf6fa;
-  padding: 20px;
-  box-shadow: 0 20px 80px #0008;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  padding: 22px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   text-align: left;
+  white-space: normal;
+}
+.privacy-dialog[open] {
+  display: grid;
+  gap: 16px;
 }
 .privacy-dialog::backdrop {
-  background: #030911a8;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: #07101b70;
+  backdrop-filter: blur(4px);
 }
-@supports (
-  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-) {
-  .privacy-dialog {
-    background: #10202aee;
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-  }
-}
-body:has(.privacy-dialog[open]) {
-  overflow: hidden;
-}
-.privacy-dialog :is(h2, h3),
-.site-footer .privacy-dialog p {
+.privacy-dialog.privacy-welcome {
+  background: rgba(14, 24, 35, 0.93);
+  z-index: 80;
+  inset: auto 0 0;
+  width: 100%;
   margin: 0;
-}
-.privacy-dialog h2 {
-  font-size: 1.15rem;
-}
-.privacy-heading,
-.privacy-dialog h3 {
-  display: flex;
+  padding: 9px max(24px, calc((100vw - 1100px) / 2))
+    calc(9px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  grid-template-columns: minmax(0, 1fr) auto 36px;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
-.privacy-dialog h3 {
-  font-size: 0.91rem;
+.privacy-copy {
+  min-width: 0;
 }
-.privacy-dialog h3 span,
-.privacy-dialog a {
-  color: #8ce6c1;
+.site-footer .privacy-dialog h2 {
+  margin: 0 34px 3px 0;
+  color: #f0f4ff;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 .site-footer .privacy-dialog p {
-  margin-block: 10px;
-  color: #c9d6df;
-}
-.privacy-dialog section {
-  padding: 12px;
-  background: #0a151d99;
-  border: 1px solid #374c56;
-  border-radius: 10px;
-}
-.privacy-dialog section p:last-child {
-  margin-bottom: 0;
-}
-.privacy-dialog button {
   margin: 0;
-  min-height: 44px;
-  background: #193535;
-  color: #b3f7da;
-  border: 1px solid #47756b;
-  border-radius: 9px;
-  font-size: 0.86rem;
+  color: #dbe3ef;
+  font: inherit;
 }
-.privacy-dialog button:hover {
-  background: #234b45;
+.site-footer .privacy-dialog a {
+  white-space: nowrap;
+  width: fit-content;
+  min-height: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  color: #c3daff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.privacy-dialog .privacy-heading button {
-  width: 44px;
-  font-size: 1.35rem;
-  border: 0;
-  background: transparent;
-  color: #c9d6df;
+.privacy-dialog:modal .privacy-copy p + p {
+  margin-top: 8px;
 }
 .privacy-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
-  gap: 8px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.privacy-dialog button {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #f3f7ff;
+  background: #304257;
+  padding: 8px 16px;
+  min-height: 38px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px #10243d14;
+  white-space: normal;
+}
+.privacy-actions button:last-child {
+  background: #dce8fa;
+  color: #152b48;
+}
+.privacy-dialog button:hover {
+  filter: brightness(0.94);
+}
+.privacy-dialog button:disabled {
+  opacity: 0.55;
+}
+.privacy-dialog button.privacy-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  background: transparent;
+  color: #c8d9ef;
+  padding: 0;
+  width: 36px;
+  box-shadow: none;
+}
+.privacy-welcome button.privacy-close {
+  position: static;
+}
+.privacy-dialog :focus-visible {
+  outline: 2px solid #bdd6ff;
+  outline-offset: 3px;
+}
+html {
+  scroll-padding-bottom: var(--consent-height, 0px);
+}
+.site-footer:has(.privacy-welcome[open]) {
+  margin-bottom: var(--consent-height, 0px);
+}
+body:has(.privacy-welcome[open]) .page-jump {
+  visibility: hidden;
+}
+body:has(.privacy-dialog:modal) {
+  overflow: hidden;
+}
+@media (max-width: 800px) {
+  .privacy-dialog.privacy-welcome {
+    width: min(480px, calc(100% - 20px));
+    margin: 0 auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    border-radius: 16px;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 10px 12px;
+  }
+  .privacy-welcome .privacy-copy {
+    padding-right: 32px;
+  }
+  .privacy-welcome button.privacy-close {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+  }
+  .privacy-dialog button {
+    min-height: 42px;
+    padding-inline: 6px;
+  }
+  .privacy-copy {
+    font-size: 0.79rem;
+  }
+  .site-footer:has(.privacy-welcome[open]) {
+    margin-bottom: calc(var(--consent-height, 0px) + 24px);
+  }
 }
 @media print {
-  .privacy-dialog,
+  .privacy-dialog[open],
   button.privacy-link {
     display: none;
   }
-}
-
-.privacy-dialog.privacy-welcome {
-  inset: auto 0 max(14px, env(safe-area-inset-bottom));
-  margin: 0 auto;
-  width: min(660px, calc(100vw - 28px));
-  padding: 12px 20px 18px;
-  max-height: 84dvh;
-}
-.privacy-welcome::backdrop {
-  background: #03091166;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-}
-.site-footer .privacy-welcome p {
-  margin-top: 2px;
-}
-.site-footer .privacy-dialog .privacy-preview {
-  color: #8ce6c1;
-  font-size: 0.8rem;
-}
-.privacy-welcome .privacy-actions {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 12px;
-}
-.privacy-welcome .privacy-actions button {
-  min-width: 0;
-  padding-inline: 6px;
-  white-space: normal;
-  overflow-wrap: anywhere;
 }

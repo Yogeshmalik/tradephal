@@ -5,6 +5,19 @@ import { origin } from "../content/site.js";
 import { pages } from "../content/pageMetadata.js";
 import "./privacy-settings.css";
 
+// Shared across React remounts, cleared by a real document reload.
+let visitRequest;
+let analyticsSent = false;
+async function totalForPage(active) {
+  const response = await fetch("/api/visitors", {
+    method: active ? "POST" : "GET",
+    headers: active ? { "X-TradePhal-Visit": "visit-v1" } : {},
+    credentials: "omit",
+    referrerPolicy: active ? "origin" : "no-referrer",
+  });
+  return response.status === 200 ? response.json() : null;
+}
+
 const key = "tradephal.privacy.v1";
 const lifetime = 180 * 86400000;
 function read() {
@@ -30,12 +43,14 @@ export default function PrivacySettings({ setCount }) {
     language === "hi" ? hi : language === "hinglish" ? hng : en;
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(
+    globalThis.location?.hostname,
+  );
+  const stats = path === "/stats";
   const active =
     globalThis.location?.origin === origin && Object.hasOwn(pages, path);
   const localPreview =
-    ["localhost", "127.0.0.1", "[::1]"].includes(
-      globalThis.location?.hostname,
-    ) &&
+    local &&
     (import.meta.env.DEV ||
       new globalThis.URLSearchParams(globalThis.location.search).get(
         "privacy",
@@ -76,38 +91,42 @@ export default function PrivacySettings({ setCount }) {
     };
   }, [choice]);
   useEffect(() => {
-    if (!active) return;
+    if (!active && (!local || stats)) return;
     const controller = new AbortController();
     async function load() {
       if (document.visibilityState !== "visible" || document.prerendering)
         return;
       document.removeEventListener("visibilitychange", load);
-      const id =
-        !privateMode &&
-        choice?.id &&
-        choice.until > Date.now() &&
-        read()?.id === choice.id
-          ? choice.id
-          : null;
       try {
-        const response = await fetch("/api/visitors", {
-          method: id ? "POST" : "GET",
-          headers: id
-            ? { "X-Tradephal-Visit": "consent-v1", "X-Visitor-Id": id }
-            : {},
-          credentials: "omit",
-          referrerPolicy: "no-referrer",
-          signal: controller.signal,
-        });
-        if (response.status !== 200) return;
-        const result = await response.json();
+        const result = await (active
+          ? (visitRequest ??= totalForPage(true))
+          : totalForPage(false));
         if (
-          !controller.signal.aborted &&
-          Number.isSafeInteger(result.total) &&
-          result.total >= 0
+          controller.signal.aborted ||
+          !Number.isSafeInteger(result?.total) ||
+          result.total < 0
+        )
+          return;
+        setReady(true);
+        setCount(result.total);
+        if (
+          active &&
+          !analyticsSent &&
+          !privateMode &&
+          choice?.id &&
+          choice.until > Date.now() &&
+          read()?.id === choice.id
         ) {
-          setReady(true);
-          setCount(result.total);
+          analyticsSent = true;
+          await fetch("/api/visitors", {
+            method: "POST",
+            headers: {
+              "X-TradePhal-Visit": "consent-v1",
+              "X-Visitor-Id": choice.id,
+            },
+            credentials: "omit",
+            referrerPolicy: "origin",
+          });
         }
       } catch {
         /* The calculator works without the counter. */
@@ -119,12 +138,42 @@ export default function PrivacySettings({ setCount }) {
       controller.abort();
       document.removeEventListener("visibilitychange", load);
     };
-  }, [active, choice?.id, choice?.until, privateMode, setCount]);
+  }, [active, local, stats, choice?.id, choice?.until, privateMode, setCount]);
   useEffect(() => {
     const node = dialog.current;
-    if (show && !node.open) node.showModal();
-    else if (!show && node.open) node.close();
-  }, [show]);
+    if (!show) return;
+    if (manual) {
+      node.showModal();
+      return () => node.close();
+    }
+    // The first visit bar leaves the calculator usable.
+    node.setAttribute("open", "");
+    const root = document.documentElement;
+    let frame;
+    const observer = new globalThis.ResizeObserver(() => {
+      globalThis.cancelAnimationFrame(frame);
+      frame = globalThis.requestAnimationFrame(() => {
+        root.style.setProperty("--consent-height", node.offsetHeight + "px");
+      });
+    });
+    observer.observe(node);
+    function escape(event) {
+      if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !document.querySelector(":modal")
+      )
+        setDismissed(true);
+    }
+    globalThis.addEventListener("keydown", escape);
+    return () => {
+      globalThis.removeEventListener("keydown", escape);
+      observer.disconnect();
+      globalThis.cancelAnimationFrame(frame);
+      root.style.removeProperty("--consent-height");
+      node.close();
+    };
+  }, [show, manual]);
   function close() {
     setManual(false);
     setDismissed(true);
@@ -165,93 +214,50 @@ export default function PrivacySettings({ setCount }) {
           close();
         }}
       >
-        <div className="privacy-heading">
-          <h2 id="privacy-title">{label}</h2>
-          <button
-            type="button"
-            aria-label={t("Close", "बंद करें", "Band karein")}
-            onClick={close}
+        <div className="privacy-copy">
+          <h2
+            className={manual ? undefined : "request-status"}
+            id="privacy-title"
           >
-            ×
-          </button>
-        </div>
-        {!manual ? (
+            {manual ? label : t("Your privacy", "आपकी निजता", "Aapki privacy")}
+          </h2>
           <p>
             {t(
-              "The calculator works either way. If you’re 18 or older, you can allow a random browser ID for 180 days. We send it and your approximate country, state and city to Upstash Redis for public, grouped visitor counts. No trade details. Change your choice in Cookie settings anytime.",
-              "कैलकुलेटर दोनों तरह से चलता है। अगर आप 18 वर्ष या अधिक के हैं तो 180 दिनों के लिए रैंडम ब्राउज़र आईडी की अनुमति दे सकते हैं। सार्वजनिक सामूहिक आँकड़ों के लिए आईडी और अनुमानित देश, राज्य व शहर Upstash Redis को भेजे जाते हैं। ट्रेड विवरण नहीं। कुकी सेटिंग्स में अपना चुनाव कभी भी बदलें।",
-              "Calculator dono tarah se chalta hai. Agar aap 18+ hain toh 180 din ke liye random browser ID allow kar sakte hain. Public grouped counts ke liye ID aur approximate country, state aur city Upstash Redis ko bhejte hain. Trade details nahi. Cookie settings mein kabhi bhi badlein.",
+              "We save your preferences on this device. Optional analytics help us improve TradePhal.",
+              "हम आपकी पसंद इस डिवाइस पर सहेजते हैं। वैकल्पिक विश्लेषण से हमें TradePhal बेहतर बनाने में मदद मिलती है।",
+              "Aapki settings isi device par save hoti hain. Optional analytics se humein TradePhal behtar banane mein madad milti hai.",
             )}{" "}
             <Link to="/privacy" onClick={close}>
               {t("Privacy policy", "गोपनीयता नीति", "Privacy policy")}
             </Link>
           </p>
-        ) : (
-          <>
-            {" "}
+          {manual && (
+            <p>
+              {t("Analytics", "विश्लेषण", "Analytics")} ·{" "}
+              {choice?.id && !privateMode
+                ? t("On", "चालू", "On")
+                : t("Off", "बंद", "Off")}
+            </p>
+          )}
+          {privateMode && (
             <p>
               {t(
-                "The calculator works either way. TradePhal uses browser storage for language, your privacy choice and any trade inputs you separately choose to save.",
-                "कैलकुलेटर दोनों विकल्पों में चलता है। भाषा, गोपनीयता का चुनाव और आपकी अनुमति से चुने ट्रेड इनपुट इसी ब्राउज़र में रहते हैं।",
-                "Calculator dono options mein chalta hai. Language, privacy choice aur alag se save kiye trade inputs isi browser mein rehte hain.",
+                "Your browser privacy signal keeps statistics off.",
+                "ब्राउज़र के गोपनीयता संकेत से आँकड़े बंद हैं।",
+                "Browser privacy signal se stats off hain.",
               )}
             </p>
-            <section>
-              <h3>
-                {t("Visitor statistics", "विज़िटर आँकड़े", "Visitor stats")}{" "}
-                <span>
-                  {choice?.id && !privateMode
-                    ? t("On", "चालू", "On")
-                    : t("Off", "बंद", "Off")}
-                </span>
-              </h3>
-              <p>
-                {t(
-                  "With your permission, we store a random browser ID for 180 days and send it with your approximate country, region and city to Upstash Redis to estimate audience size. Only grouped statistics are public. No trade values or GPS.",
-                  "अनुमति पर 180 दिन की रैंडम ब्राउज़र आईडी और अनुमानित देश, राज्य व शहर Upstash Redis को भेजे जाते हैं ताकि विज़िटर गिने जा सकें। केवल सामूहिक आँकड़े सार्वजनिक हैं। ट्रेड राशि या GPS नहीं।",
-                  "Permission par 180 din ke liye random browser ID save hoti hai. Audience estimate ke liye ID aur approximate country, state aur city Upstash Redis ko bhejte hain. Sirf grouped stats public hain. Trade values ya GPS nahi.",
-                )}
-              </p>
-            </section>
-            <p>
+          )}
+          {blocked && (
+            <p role="alert">
               {t(
-                "Only allow if you are 18 or older. Change your choice here anytime. Closing leaves it unchanged.",
-                "केवल 18 वर्ष या अधिक होने पर अनुमति दें। यहाँ कभी भी चुनाव बदलें। बंद करने पर चुनाव नहीं बदलता।",
-                "Sirf 18+ hain toh allow karein. Yahin kabhi bhi choice badlein. Close karne se choice nahi badlegi.",
-              )}{" "}
-              <Link to="/privacy" onClick={close}>
-                {t("Privacy policy", "गोपनीयता नीति", "Privacy policy")}
-              </Link>
+                "Could not save. Optional analytics are off. Clear site data to remove any previous choice.",
+                "सेव नहीं हुआ। वैकल्पिक विश्लेषण बंद है। पुराना चुनाव हटाने के लिए साइट डेटा मिटाएँ।",
+                "Save nahi hua. Analytics off hain. Purani choice ke liye site data clear karein.",
+              )}
             </p>
-          </>
-        )}
-        {localPreview && (
-          <p className="privacy-preview">
-            {t(
-              "Local preview only. No visit is counted.",
-              "यह केवल स्थानीय प्रीव्यू है। विज़िट नहीं गिनी जाएगी।",
-              "Local preview hai. Visit count nahi hogi.",
-            )}
-          </p>
-        )}
-        {privateMode && (
-          <p>
-            {t(
-              "Your browser privacy signal keeps statistics off.",
-              "ब्राउज़र के गोपनीयता संकेत से आँकड़े बंद हैं।",
-              "Browser privacy signal se stats off hain.",
-            )}
-          </p>
-        )}
-        {blocked && (
-          <p role="alert">
-            {t(
-              "Could not save. Counting is off for this visit. Clear site data to remove any previous choice.",
-              "सेव नहीं हुआ। इस बार गिनती बंद है। पुराना चुनाव हटाने के लिए साइट डेटा मिटाएँ।",
-              "Save nahi hua. Is visit mein counting off hai. Purani choice ke liye site data clear karein.",
-            )}
-          </p>
-        )}
+          )}
+        </div>
         <div className="privacy-actions">
           <button type="button" onClick={() => save(false)}>
             {t("Essential only", "केवल आवश्यक", "Sirf zaroori")}
@@ -261,13 +267,17 @@ export default function PrivacySettings({ setCount }) {
             disabled={!!privateMode}
             onClick={() => save(true)}
           >
-            {t(
-              "Allow statistics",
-              "आँकड़ों की अनुमति दें",
-              "Stats allow karein",
-            )}
+            {t("Accept all", "सभी स्वीकार करें", "Sab accept karein")}
           </button>
         </div>
+        <button
+          type="button"
+          className="privacy-close"
+          aria-label={t("Close", "बंद करें", "Band karein")}
+          onClick={close}
+        >
+          ×
+        </button>
       </dialog>
     </>
   );

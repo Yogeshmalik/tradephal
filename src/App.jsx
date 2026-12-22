@@ -243,7 +243,7 @@ function App() {
               />
             }
           />
-          <Route path="/stats" element={<StatsPage />} />
+          <Route path="/stats" element={<StatsPage setCount={setCount} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <RouteScroll />
@@ -285,7 +285,6 @@ function App() {
               </div>
             </div>
             <div className="footer-signature">
-              <VisitorCount count={count} />
               <a
                 className="site-footer__credit"
                 href="https://instagram.com/thesixftperspective"
@@ -300,6 +299,7 @@ function App() {
                   {t("Made by")} <strong>Yogesh SM</strong>
                 </span>
               </a>
+              <VisitorCount count={count} />
             </div>
           </div>
         </div>

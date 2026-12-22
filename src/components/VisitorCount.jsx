@@ -4,12 +4,12 @@ export default function VisitorCount({ count }) {
   if (count === null) return null;
   const label =
     language === "hi"
-      ? "अनुमानित कुल विज़िटर"
+      ? "कुल विज़िट"
       : language === "hinglish"
-        ? "Kul visitors ka estimate"
-        : "Estimated total visitors";
+        ? "Kul visits"
+        : "Total visits";
   return (
-    <span className="visitor-count" dir="ltr">
+    <span className="visitor-count" dir="ltr" title={label}>
       <span className="request-status">{label} </span>
       {count.toLocaleString("en-IN")}
     </span>

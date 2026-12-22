@@ -605,3 +605,27 @@
   letter-spacing: 0.03em;
   font-size: inherit;
 }
+.footer-signature .visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  line-height: 1;
+}
+.footer-signature .visitor-count::before {
+  content: "";
+  background: currentColor;
+  opacity: 0.38;
+  width: 1px;
+  height: 12px;
+}
+@media (max-width: 620px) {
+  .footer-signature {
+    width: 100%;
+    justify-content: space-between;
+    padding-right: 44px;
+  }
+  .footer-signature .visitor-count::before {
+    display: none;
+  }
+}

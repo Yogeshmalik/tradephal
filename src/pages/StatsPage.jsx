@@ -1,3 +1,4 @@
+import PageLoader from "../components/PageLoader.jsx";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../locales/Language.jsx";
 import "./stats.css";
@@ -50,7 +51,7 @@ const names = {
   city: ["Cities", "शहर", "Shehar"],
 };
 const number = (n) => n.toLocaleString("en-IN");
-export default function StatsPage() {
+export default function StatsPage({ setCount }) {
   const { language } = useLanguage();
   const pick = (a, b, c) =>
     language === "hi" ? b : language === "hinglish" ? c : a;
@@ -63,12 +64,17 @@ export default function StatsPage() {
       referrerPolicy: "no-referrer",
     })
       .then((r) => (r.status === 200 ? r.json() : null))
-      .then((d) => setData(Array.isArray(d?.days) ? d : null))
+      .then((d) => {
+        if (controller.signal.aborted) return;
+        if (Number.isSafeInteger(d?.total) && d.total >= 0) setCount(d.total);
+        setData(Array.isArray(d?.days) ? d : null);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setData(null);
       });
     return () => controller.abort();
-  }, []);
+  }, [setCount]);
+  if (data === undefined) return <PageLoader />;
   const days = data?.days || [];
   const max = Math.max(1, ...days.map((d) => d.count));
   const countries = new Intl.DisplayNames([language === "hi" ? "hi" : "en"], {
@@ -84,21 +90,32 @@ export default function StatsPage() {
       <h1>{pick("Visitor statistics", "विज़िटर आँकड़े", "Visitor stats")}</h1>
       {!data ? (
         <p role="status">
-          {data === undefined
-            ? pick("Loading...", "लोड हो रहा है...", "Load ho raha hai...")
-            : pick(
-                "Statistics unavailable.",
-                "आँकड़े उपलब्ध नहीं हैं।",
-                "Stats available nahi hain.",
-              )}
+          {pick(
+            "Statistics unavailable.",
+            "आँकड़े उपलब्ध नहीं हैं।",
+            "Stats available nahi hain.",
+          )}
         </p>
       ) : (
         <>
           <div className="stats-grid">
             {[
+              [pick("Total visits", "कुल विज़िट", "Kul visits"), data.total],
               [
-                pick("Total visitors", "कुल विज़िटर", "Kul visitors"),
-                data.total,
+                pick("Unique browsers", "अलग ब्राउज़र", "Unique browsers"),
+                data.unique,
+              ],
+              [
+                pick("Repeat visits", "दोबारा विज़िट", "Repeat visits"),
+                data.repeat,
+              ],
+              [
+                pick(
+                  "Unclassified visits",
+                  "बिना वर्गीकरण की विज़िट",
+                  "Unclassified visits",
+                ),
+                data.unclassified,
               ],
               [pick("Today", "आज", "Aaj"), days[0]?.count],
               [pick("Yesterday", "कल", "Kal"), days[1]?.count],
@@ -112,17 +129,17 @@ export default function StatsPage() {
           <p>
             {data.since && date(data.since) + " · "}
             {pick(
-              "Estimates in India time. Repeat visitors can appear on multiple days. Location is approximate.",
-              "भारतीय समय के अनुसार अनुमान। एक विज़िटर अलग दिनों में दिख सकता है। स्थान अनुमानित है।",
-              "IST estimates. Ek visitor kai din dikh sakta hai. Location approximate hai.",
+              "Each page load counts once. Unique and repeat estimates cover browsers that allow analytics. Other visits are unclassified. Times are in IST.",
+              "हर पेज लोड एक विज़िट है। अलग और दोबारा आने वाले ब्राउज़र का अनुमान केवल अनुमति देने वालों के लिए है। बाकी विज़िट का वर्गीकरण नहीं होता। समय भारतीय मानक समय में है।",
+              "Har page load ek visit hai. Unique aur repeat estimates sirf analytics allow karne walon ke hain. Baaki visits unclassified hain. Time IST mein hai.",
             )}
           </p>
           <section>
             <h2>
               {pick(
-                "Daily visitors · Last 30 days",
-                "दैनिक विज़िटर · पिछले 30 दिन",
-                "Daily visitors · Pichhle 30 din",
+                "Daily visits · Last 30 days",
+                "दैनिक विज़िट · पिछले 30 दिन",
+                "Daily visits · Pichhle 30 din",
               )}
             </h2>
             {days.map((d) => (
