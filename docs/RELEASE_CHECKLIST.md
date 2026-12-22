@@ -20,7 +20,7 @@ This is an operator checklist, not a certification. The Stage 13 review was prep
 
 ## Security and legal review preparation
 
-Existing design: no dedicated financial database or analytics integration, optional local input memory, server-side validation, bounded calculations, same-origin API, no-store, security response headers and browser-local reports. No-store does not mean no hosting logs. No distributed rate limiter or enforcing CSP has been introduced. Confirm actual hosting settings and plan limits; if abuse protection or CSP is needed, test it in preview first.
+Existing design: no dedicated financial database, optional production-only visitor estimates via Upstash Redis, optional local input memory, server-side validation, bounded calculations, same-origin API, no-store, security response headers and browser-local reports. No-store does not mean no hosting logs. No distributed rate limiter or enforcing CSP has been introduced. Confirm actual hosting settings and plan limits; if abuse protection or CSP is needed, test it in preview first.
 
 - [ ] Confirm operator identity, reliable privacy contact, hosting log retention/deletion, data-processing arrangements and procedures for user requests. Review the draft Privacy and Terms with counsel under applicable Indian law, including relevant data-protection and securities rules. Do not promise regulatory approval or legal immunity.
 - [ ] Confirm scope is independent educational estimates, not personalised advice, trade execution or licensed live market-data redistribution. Review broker-name usage, trademark clearance, third-party dependencies, fonts, and branding licences. Keep reports and marketing free of guaranteed-return or government-certified claims.
@@ -43,3 +43,8 @@ npm install --prefix .browser-tools --no-package-lock --no-audit --no-fund playw
 Linux/macOS: `.browser-tools/node_modules/.bin/playwright install chromium firefox webkit` (CI may require `--with-deps`). Windows PowerShell: `& .\.browser-tools\node_modules\.bin\playwright.cmd install chromium firefox webkit`.
 
 In separate terminals run `npm start`, `npm run preview -- --port 4173 --strictPort`, and `npm run test:browser`. Tests use local servers and synthetic data. Physical Safari, native print and actual Vercel response checks remain manual release gates.
+
+## Visitor counter
+
+- Keep Redis REST credentials server-side. Verify opt-in, withdrawal and browser privacy signals before activation. Check the production domain and privacy notice before activation.
+- Confirm repeated loads do not inflate counts, low-volume locations are hidden, and calculator data never enters the counter request. Confirm the unlisted dashboard stays out of navigation and the sitemap.

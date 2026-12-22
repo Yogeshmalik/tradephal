@@ -16,18 +16,23 @@ export default function PageMetadata() {
   useLayoutEffect(() => {
     const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
     const page = Object.hasOwn(pages, path) ? pages[path] : null;
-    const title =
-      translate(
-        language,
-        (page?.title ?? "Page not found | TradePhal").replace(
-          " | TradePhal",
-          "",
-        ),
-      ) + " | TradePhal";
-    const description = translate(
-      language,
-      page?.description ?? "Find the right TradePhal calculator.",
-    );
+    const stats = path === "/stats";
+    const title = stats
+      ? (language === "hi" ? "विज़िटर आँकड़े" : "Visitor statistics") +
+        " | TradePhal"
+      : translate(
+          language,
+          (page?.title ?? "Page not found | TradePhal").replace(
+            " | TradePhal",
+            "",
+          ),
+        ) + " | TradePhal";
+    const description = stats
+      ? title
+      : translate(
+          language,
+          page?.description ?? "Find the right TradePhal calculator.",
+        );
     document.title = title;
     setMeta("name", "description", description);
     setMeta("name", "robots", page ? "index, follow" : "noindex, follow");

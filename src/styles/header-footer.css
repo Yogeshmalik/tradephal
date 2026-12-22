@@ -197,8 +197,8 @@
   font-size: 1.3rem;
 }
 
-.brand--footer .brand__tagline {
-  font-size: 0.72rem;
+.site-footer .brand__tagline {
+  font-size: inherit;
   letter-spacing: 0;
   text-transform: none;
   font-weight: 500;
@@ -591,4 +591,17 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+.footer-signature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.visitor-count {
+  font-variant-numeric: tabular-nums;
+  color: #b9c5ce;
+  letter-spacing: 0.03em;
+  font-size: inherit;
 }

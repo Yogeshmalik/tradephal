@@ -1,7 +1,15 @@
 // Plain-language notices describing this repository, not a claim of legal certification.
-export const policyLastUpdated = "2026-12-18";
+export const policyLastUpdated = "2026-12-22";
 
 export const privacy = [
+  [
+    ["Visitor estimates", "विज़िटर अनुमान", "Visitor estimates"],
+    [
+      "TradePhal uses local storage rather than tracking cookies. Only if you allow statistics and are 18 or older, a random browser ID helps count repeat visits. Your choice lasts 180 days. Vercel derives approximate country, region and city from network information. Our server sends the ID and location to Upstash Redis to estimate audience size. No raw IP address, trade details, GPS or advertising profiles enter the counter database. Public totals include only participating browsers. Locations appear from five estimated visitors. Daily counters expire after 32 days. Lifetime aggregates remain until reset. Cookie settings lets you withdraw at any time. Essential only deletes the ID and stops future counting. Earlier aggregate counts cannot be separated by individual. Global Privacy Control and Do Not Track override permission.",
+      "TradePhal ट्रैकिंग कुकी की जगह लोकल स्टोरेज का उपयोग करता है। 18 वर्ष या अधिक आयु के उपयोगकर्ता की अनुमति पर एक रैंडम ब्राउज़र आईडी दोबारा आने वालों को गिनने में मदद करती है। चुनाव 180 दिन रहता है। Vercel नेटवर्क से देश, राज्य व शहर का अनुमान लगाता है। हमारा सर्वर गिनती के लिए आईडी और अनुमानित स्थान Upstash Redis को भेजता है। काउंटर में मूल आईपी, ट्रेड, GPS या विज्ञापन प्रोफ़ाइल नहीं जाते। केवल अनुमति देने वाले ब्राउज़र गिने जाते हैं। पाँच अनुमानित विज़िटर से स्थान सार्वजनिक है। दैनिक आँकड़े 32 दिन बाद मिटते हैं। कुल आँकड़े रीसेट तक रहते हैं। कुकी सेटिंग्स में केवल आवश्यक चुनने पर आईडी हटती है और आगे गिनती बंद होती है। पुराने सामूहिक आँकड़ों में व्यक्ति अलग नहीं किया जा सकता। Global Privacy Control या Do Not Track पर गिनती बंद रहती है।",
+      "Tracking cookies ki jagah local storage use hota hai. 18+ users ki permission par random browser ID se repeat visits estimate hote hain. Choice 180 din rehti hai. Vercel network se approximate country, state aur city deta hai. Server ID aur location Upstash Redis ko bhejta hai. Counter mein raw IP, trades, GPS ya ad profiles nahi jaate. Sirf opt-in browsers count hote hain. 5 estimated visitors se locations public hain. Daily counts 32 din, total reset tak rehta hai. Cookie settings mein Sirf zaroori se ID delete aur counting band hoti hai. Purane totals se individual alag nahi ho sakta. Global Privacy Control aur Do Not Track counting rok dete hain.",
+    ],
+  ],
   [
     [
       "Trade review and reminders",
@@ -49,9 +57,9 @@ export const privacy = [
       "Hosting aur retention",
     ],
     [
-      "TradePhal does not implement a financial-input database or analytics tracking. Calculation responses instruct browsers and caches not to store them (no-store). Vercel and other hosting infrastructure may process IP addresses, request metadata and operational logs; their actual settings and retention periods have not been independently verified. No-store is not a guarantee of zero logging.",
-      "TradePhal में वित्तीय इनपुट का डेटाबेस या एनालिटिक्स ट्रैकिंग लागू नहीं है। गणना के जवाब ब्राउज़र और कैश को इन्हें स्टोर न करने का निर्देश देते हैं (no-store)। Vercel और अन्य होस्टिंग सेवाएँ IP, रिक्वेस्ट मेटाडेटा व ऑपरेशनल लॉग प्रोसेस कर सकती हैं; वास्तविक सेटिंग और डेटा रखने की अवधि स्वतंत्र रूप से जाँची नहीं गई हैं। no-store का अर्थ शून्य लॉग नहीं है।",
-      "TradePhal financial-input database ya analytics tracking implement nahi karta. Calculation responses browsers aur caches ko store na karne ka instruction dete hain (no-store). Vercel aur hosting infrastructure IP, request metadata aur operational logs process kar sakte hain; actual settings aur retention independently verify nahi hui hain. No-store zero logging ki guarantee nahi.",
+      "TradePhal does not keep a database of financial inputs. Calculation responses instruct browsers and caches not to store them (no-store). Vercel and other hosting infrastructure may process IP addresses, request metadata and operational logs; their actual settings and retention periods have not been independently verified. No-store is not a guarantee of zero logging.",
+      "TradePhal वित्तीय इनपुट का डेटाबेस नहीं रखता। गणना के जवाब ब्राउज़र और कैश को इन्हें स्टोर न करने का निर्देश देते हैं (no-store)। Vercel और अन्य होस्टिंग सेवाएँ IP, रिक्वेस्ट मेटाडेटा व ऑपरेशनल लॉग प्रोसेस कर सकती हैं; वास्तविक सेटिंग और डेटा रखने की अवधि स्वतंत्र रूप से जाँची नहीं गई हैं। no-store का अर्थ शून्य लॉग नहीं है।",
+      "TradePhal financial inputs ka database nahi rakhta. Calculation responses browsers aur caches ko store na karne ka instruction dete hain (no-store). Vercel aur hosting infrastructure IP, request metadata aur operational logs process kar sakte hain; actual settings aur retention independently verify nahi hui hain. No-store zero logging ki guarantee nahi.",
     ],
   ],
   [
@@ -65,9 +73,9 @@ export const privacy = [
   [
     ["Questions and requests", "सवाल और अनुरोध", "Questions aur requests"],
     [
-      "Use the developer contact link in the footer for feedback or privacy questions. Do not send sensitive documents or credentials through that channel. A formal privacy contact and retention policy should be confirmed by the operator before broader release.",
-      "फीडबैक या गोपनीयता सवालों के लिए फुटर का डेवलपर संपर्क लिंक इस्तेमाल करें। संवेदनशील दस्तावेज़ या लॉगिन जानकारी न भेजें। बड़े स्तर पर रिलीज़ से पहले संचालक औपचारिक गोपनीयता संपर्क और डेटा अवधि तय करे।",
-      "Feedback ya privacy questions ke liye footer ka developer contact use karein. Sensitive documents ya credentials na bhejein. Broader release se pehle operator formal privacy contact aur retention policy confirm kare.",
+      "Contact the operator privately for access, correction, deletion, nomination or a grievance. Do not send broker credentials or financial documents. If unresolved after the grievance process, you may approach the Data Protection Board of India where applicable. Clear site data to remove local choices and saved inputs.",
+      "जानकारी पाने, सुधार, हटाने, नामांकन या शिकायत के लिए संचालक से निजी संपर्क करें। ब्रोकर पासवर्ड या वित्तीय दस्तावेज़ न भेजें। शिकायत प्रक्रिया के बाद भी समाधान न मिले तो लागू होने पर भारत के डेटा संरक्षण बोर्ड से संपर्क करें। स्थानीय चुनाव व इनपुट हटाने के लिए साइट डेटा मिटाएँ।",
+      "Access, correction, deletion, nomination ya complaint ke liye operator ko privately contact karein. Broker credentials ya financial documents na bhejein. Grievance process ke baad bhi issue rahe toh applicable hone par Data Protection Board of India se sampark karein. Local choices aur inputs hatane ke liye site data clear karein.",
     ],
   ],
 ];

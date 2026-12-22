@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 /** Shared TradePhal wordmark for the responsive header and footer. */
 export default function Brand({ location = "header", onClick }) {
   const { t } = useLanguage();
-  const isFooter = location === "footer";
 
   return (
     <Link
@@ -18,11 +17,6 @@ export default function Brand({ location = "header", onClick }) {
         <span className="brand__name">
           Trade<span>Phal</span>
         </span>
-        {isFooter && (
-          <span className="brand__tagline">
-            {t("Know the outcome before you trade.")}
-          </span>
-        )}
       </span>
     </Link>
   );

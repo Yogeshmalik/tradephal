@@ -97,6 +97,18 @@ export async function generateSeo(directory = "dist") {
       `<script type="application/ld+json">${schema}</script></head>`,
     ),
   );
+  // Keep the unlisted dashboard out of canonical links and the sitemap.
+  const stats = html
+    .replace(
+      /<title>[^<]*<\/title>/i,
+      "<title>Visitor statistics | TradePhal</title>",
+    )
+    .replace(
+      /<meta name="robots"[^>]*>/i,
+      '<meta name="robots" content="noindex, nofollow">',
+    )
+    .replace(/<link rel="canonical"[^>]*>/i, "");
+  await writeFile(resolve(folder, "stats.html"), stats);
   const missing = renderStaticBody(html, null)
     .replace(
       /<title>[^<]*<\/title>/i,

@@ -26,6 +26,9 @@ import PageLoader from "./components/PageLoader.jsx";
 import RouteOverview from "./components/RouteOverview.jsx";
 import InstallApp from "./components/InstallApp.jsx";
 
+import PrivacySettings from "./components/PrivacySettings.jsx";
+import VisitorCount from "./components/VisitorCount.jsx";
+const StatsPage = lazy(() => import("./pages/StatsPage.jsx"));
 const BrandPage = lazy(() => import("./pages/BrandPage.jsx"));
 
 const PlanningPage = lazy(() => import("./pages/PlanningPage.jsx"));
@@ -187,6 +190,7 @@ function SiteHeader() {
   );
 }
 function App() {
+  const [count, setCount] = useState(null);
   const { t } = useLanguage();
   return (
     <BrowserRouter>
@@ -231,7 +235,15 @@ function App() {
             path="/terms"
             element={<EducationPage key="terms" kind="terms" />}
           />
-          <Route path="/brand" element={<BrandPage />} />
+          <Route
+            path="/brand"
+            element={
+              <BrandPage
+                secondaryTagline={t("Calculate first. Trade later.")}
+              />
+            }
+          />
+          <Route path="/stats" element={<StatsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <RouteScroll />
@@ -268,24 +280,27 @@ function App() {
               <span className="site-footer__separator" aria-hidden="true">
                 ·
               </span>
-              <p className="site-footer__motto">
-                {t("Calculate first. Trade later.")}
-              </p>
+              <div className="site-footer__motto">
+                <PrivacySettings setCount={setCount} />
+              </div>
             </div>
-            <a
-              className="site-footer__credit"
-              href="https://instagram.com/thesixftperspective"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t(
-                "Made by Yogesh SM on Instagram (opens in a new tab)",
-              )}
-            >
-              <InstagramIcon />
-              <span>
-                {t("Made by")} <strong>Yogesh SM</strong>
-              </span>
-            </a>
+            <div className="footer-signature">
+              <VisitorCount count={count} />
+              <a
+                className="site-footer__credit"
+                href="https://instagram.com/thesixftperspective"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(
+                  "Made by Yogesh SM on Instagram (opens in a new tab)",
+                )}
+              >
+                <InstagramIcon />
+                <span>
+                  {t("Made by")} <strong>Yogesh SM</strong>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>

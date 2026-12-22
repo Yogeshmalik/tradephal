@@ -1,0 +1,54 @@
+.stats-page {
+  width: 100%;
+  max-width: 1080px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px;
+}
+.stats-page section {
+  background: #111820;
+  border: 1px solid #26313d;
+  padding: 16px;
+  border-radius: 10px;
+  min-width: 0;
+}
+.stats-page h2 {
+  font-size: 0.95rem;
+  margin: 0 0 10px;
+}
+.stats-page strong {
+  font-size: 1.6rem;
+  color: #8ce6c1;
+}
+.stats-page p {
+  color: #b9c5ce;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.stats-day,
+.stats-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.stats-day time {
+  width: 8em;
+}
+.stats-day meter {
+  flex: 1;
+  min-width: 20px;
+}
+.stats-day b {
+  text-align: right;
+  min-width: 3em;
+}
+.stats-place {
+  border-top: 1px solid #26313d;
+}

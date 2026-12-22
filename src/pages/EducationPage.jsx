@@ -401,6 +401,8 @@ function Sources() {
   );
 }
 function Policy({ kind }) {
+  const contact = import.meta.env.VITE_PRIVACY_EMAIL?.trim();
+  const operator = import.meta.env.VITE_PRIVACY_CONTACT?.trim() || "Yogesh SM";
   const { language, t } = useLanguage();
   return (
     <>
@@ -408,6 +410,27 @@ function Policy({ kind }) {
         {t("Policy draft for operator review")} · {t("Last updated")}:{" "}
         <time dateTime={policyLastUpdated}>{policyLastUpdated}</time>
       </p>
+      {kind === "privacy" && (
+        <p className="education-notice">
+          {language === "hi"
+            ? "गोपनीयता और शिकायत संपर्क"
+            : language === "hinglish"
+              ? "Privacy aur complaint contact"
+              : "Privacy and grievance contact"}{" "}
+          · {operator} ·{" "}
+          {contact && /^[^@\s?]+@[^@\s?]+\.[^@\s?]+$/.test(contact) ? (
+            <a href={`mailto:${contact}`}>{contact}</a>
+          ) : (
+            <a
+              href="https://instagram.com/thesixftperspective"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram DM
+            </a>
+          )}
+        </p>
+      )}
       {(kind === "privacy" ? privacy : terms).map(([title, text]) => (
         <section className="education-section" key={title[0]}>
           <h2>{local(language, title)}</h2>

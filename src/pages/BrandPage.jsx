@@ -36,7 +36,7 @@ function AssetCard({ item, png = false }) {
     </article>
   );
 }
-export default function BrandPage() {
+export default function BrandPage({ secondaryTagline }) {
   const { t } = useLanguage();
   const [notice, setNotice] = useState(null);
   async function copyColor(hex) {
@@ -197,7 +197,7 @@ export default function BrandPage() {
           <strong>{t("Primary:")}</strong> {t(brandTagline)}
           <br />
           <strong>{t("Secondary:")}</strong>
-          {t("Calculate first. Trade later.")}
+          {secondaryTagline}
           <br />
           <strong>{t("Descriptor:")}</strong>
           {t(
